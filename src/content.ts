@@ -46,7 +46,7 @@ export const work = {
 	id: 'work',
 	title: 'Work',
 	menu: 'Work',
-	note: 'The first one’s written up, and more are on the way.',
+	note: 'Two are written up, and more are on the way.',
 	slots: 3, // the grid always shows at least this many: my case studies, then placeholders
 	slotLabel: 'Case study',
 	slotStatus: 'Coming soon',

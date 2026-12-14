@@ -92,7 +92,7 @@ each time; nothing is random.
 
 | Cousin | Where | How it's revealed |
 | --- | --- | --- |
-| The Handlebar | Behind the second case study | Its eyebrows always poke over the top. Hover over the card (or tap it) and it pops up. |
+| The Handlebar | Behind the third case study's spot (a placeholder, so a tap on a phone brings it out instead of opening a study) | Its eyebrows always poke over the top. Hover over the card (or tap it) and it pops up. |
 | The Dalí | On my workbench shelf, in Experience | Only its eyes show in the dark. Pull the lamp cord (or click the lamp) and there it is. |
 | The Pencil | On the top line of my facts in About, above "Columbia, SC" | Keep that line on screen and it rises slowly over it, fully up after three seconds. Scroll it away and it ducks back under (it's clipped at the line, so nothing shows while it's down). |
 | The Horseshoe | Behind the dark card in Say hello | A whisker always pokes out. Hover over the card (or tap it) and it leans out. |

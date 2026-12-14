@@ -23,6 +23,13 @@ function webpSize(file: string): [number, number] {
 	throw new Error(`${file} isn't a WebP I can read`)
 }
 
+/** An SVG's width and height, from the attributes on its <svg>. */
+function svgSize(file: string): [number, number] {
+	const root = /<svg[^>]*>/.exec(readFileSync(file, 'utf8'))?.[0] ?? ''
+	const size = (name: string) => Number(new RegExp(` ${name}="(\\d+)"`).exec(root)?.[1])
+	return [size('width'), size('height')]
+}
+
 describe.each(caseStudies.map((study) => [study.title, study] as const))('%s', (_, study) => {
 	const figures: Figure[] = [study.cover, ...study.story.flatMap((section) => section.figures ?? [])]
 
@@ -50,9 +57,10 @@ describe.each(caseStudies.map((study) => [study.title, study] as const))('%s', (
 		for (const figure of figures) {
 			expect(figure.src.startsWith(`/work/${study.slug}/`), figure.src).toBe(true)
 			expect(existsSync(publicFile(figure.src)), figure.src).toBe(true)
-			if (figure.src.endsWith('.webp')) {
-				expect(webpSize(publicFile(figure.src)), figure.src).toEqual([figure.width, figure.height])
-			}
+			const file = publicFile(figure.src)
+			const size = figure.src.endsWith('.webp') ? webpSize(file) : figure.src.endsWith('.svg') ? svgSize(file) : null
+			expect(size, `${figure.src}: a WebP or an SVG`).not.toBeNull()
+			expect(size, figure.src).toEqual([figure.width, figure.height])
 		}
 	})
 

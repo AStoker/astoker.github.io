@@ -11,8 +11,9 @@ const slots = Array.from({ length: Math.max(work.slots, caseStudies.length) }, (
 	num: String(i + 1).padStart(2, '0'),
 	study: caseStudies[i],
 }))
-// The spot the Handlebar hides behind
-const HANDLEBAR_SLOT = '02'
+// The spot the Handlebar hides behind. It stays behind a placeholder: on a phone, a tap on a
+// placeholder brings it out, but a tap on a case study's card opens the case study instead.
+const HANDLEBAR_SLOT = '03'
 </script>
 
 <template>
