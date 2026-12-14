@@ -227,7 +227,7 @@ export const cousins: readonly Cousin[] = [
 		kind: 'handlebar',
 		name: 'The Handlebar',
 		clue: 'A big fan of my work. Always reading over the top of it.',
-		found: 'Caught reading over a case study’s shoulder.',
+		found: 'Caught peeking over the top of my work.',
 		label: 'Someone is hiding here. Click to find them.',
 	},
 	{

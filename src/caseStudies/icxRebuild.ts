@@ -1,5 +1,5 @@
 // Rebuilding ICX: the old database-shaped GUI I helped rebuild in Angular at Swampfox, now
-// what our Zorro application uses. It's work software, so no screenshots: the pictures are
+// the GUI for Zorro, our speech engine. It's work software, so no screenshots: the pictures are
 // diagrams I drew of the ideas, in public/work/icx-rebuild/.
 import type { CaseStudy, Figure } from './types.ts'
 
@@ -16,7 +16,7 @@ export const icxRebuild: CaseStudy = {
 	title: 'Rebuilding ICX',
 	what: 'A database-shaped GUI, rebuilt in Angular around tasks',
 	summary:
-		'Pages that stay put when you refresh, and screens built around what people came to do instead of the tables underneath. It’s the GUI our Zorro application uses today.',
+		'Pages that stay put when you refresh, and screens built around what people came to do instead of the tables underneath. Today it’s the GUI for Zorro, our speech engine.',
 	tags: ['Angular', 'UX architecture', 'Accessibility'],
 	cover: picture(
 		'cover.svg',
@@ -28,7 +28,11 @@ export const icxRebuild: CaseStudy = {
 		{ label: 'Where', value: 'Swampfox' },
 		{ label: 'My role', value: 'I designed the new GUI’s navigation and routing, and helped shape its screens around tasks.' },
 		{ label: 'Built with', value: 'Angular and TypeScript, on a new service layer' },
-		{ label: 'Where it is', value: 'In use today, as the GUI for our Zorro application' },
+		{ label: 'Where it is', value: 'In use today, as the GUI for Zorro, our speech engine' },
+		{
+			label: 'About the name',
+			value: '“Zorro” is Spanish for “fox”, a nod to Swampfox. It’s a speech engine that speaks more than one language, so a name from another one fits.',
+		},
 	],
 
 	story: [
@@ -79,7 +83,7 @@ export const icxRebuild: CaseStudy = {
 			part: 'result',
 			heading: 'Where it landed',
 			paragraphs: [
-				'The new GUI is what our Zorro application uses today. A refresh keeps you where you were, and its screens start from the job you came to do instead of the tables it touches.',
+				'The new GUI is what we use for Zorro today. A refresh keeps you where you were, and its screens start from the job you came to do instead of the tables it touches.',
 			],
 		},
 		{

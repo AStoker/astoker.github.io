@@ -78,7 +78,7 @@ describe('the portrait wall', () => {
 		await wait(0)
 		expect(cousinFrames(wrapper)[0].find('.actor').exists()).toBe(true)
 		expect(cousinFrames(wrapper)[0].classes()).toContain('found')
-		expect(tile(wrapper, 0).attributes('aria-label')).toBe('The Handlebar. Found! Caught reading over a case study’s shoulder.')
+		expect(tile(wrapper, 0).attributes('aria-label')).toBe('The Handlebar. Found! Caught peeking over the top of my work.')
 	})
 
 	it('an empty frame says it’s hiding, and shows its name once it’s found', async () => {
