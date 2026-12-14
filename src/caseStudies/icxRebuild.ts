@@ -1,6 +1,7 @@
-// Rebuilding ICX: the database-shaped GUI I helped rebuild in Angular at Swampfox, designed
-// to grow. It's work software, so no screenshots: the pictures are diagrams I drew of the
-// ideas, in public/work/icx-rebuild/.
+// Rebuilding ICX: turning an engineer-first GUI at Swampfox into a user-first one. The story
+// is the rethinking: sorting the interactions that cost people from the ones that helped.
+// It's work software, so no screenshots: the pictures are diagrams I drew of the ideas, in
+// public/work/icx-rebuild/.
 import type { CaseStudy, Figure } from './types.ts'
 
 const picture = (file: string, alt: string, caption?: string, width = 1434, height = 660): Figure => ({
@@ -14,13 +15,13 @@ const picture = (file: string, alt: string, caption?: string, width = 1434, heig
 export const icxRebuild: CaseStudy = {
 	slug: 'icx-rebuild',
 	title: 'Rebuilding ICX',
-	what: 'A historically database-shaped GUI, rebuilt in Angular around tasks',
+	what: 'An engineer-first GUI, rebuilt in Angular around its users',
 	summary:
-		'Pages that stay put when you refresh, screens built around what people came to do, and shared patterns that make the next feature, or the next product, easy to add.',
-	tags: ['Angular', 'UX architecture', 'Accessibility'],
+		'We rethought how ICX had always worked, keeping the interactions that helped people and cutting the ones that only cost them.',
+	tags: ['User-first design', 'UX architecture', 'Angular'],
 	cover: picture(
 		'cover.svg',
-		'An illustration of a screen built around tasks: the page’s own address in the address bar, a highlighted place in the navigation, and the heading “What do you need to do?” over three task cards.',
+		'An illustration of a screen built around tasks: a highlighted place in the navigation, and the heading “What do you need to do?” over three task cards.',
 	),
 	shareImage: '/work/icx-rebuild/og.jpg',
 
@@ -28,7 +29,7 @@ export const icxRebuild: CaseStudy = {
 		{ label: 'Where', value: 'Swampfox' },
 		{
 			label: 'My role',
-			value: 'I designed the new GUI’s navigation and routing, and helped shape its screens around tasks and shared patterns.',
+			value: 'I designed the new GUI’s navigation and routing, and helped reshape its screens around tasks and shared patterns.',
 		},
 		{ label: 'Built with', value: 'Angular and TypeScript, on a new service layer' },
 		{ label: 'Where it is', value: 'In use today, with a whole new product added since' },
@@ -37,26 +38,27 @@ export const icxRebuild: CaseStudy = {
 	story: [
 		{
 			part: 'goal',
-			heading: 'Easy to find your way, and ready to grow',
+			heading: 'User first, not engineer first',
 			paragraphs: [
-				'The old ICX GUI was finicky to get around. Refresh a page and you’d often land back on the home screen, wherever you’d been. And because it was built as a layer over the database, it asked people to think in tables.',
-				'We rebuilt it in Angular with the emphasis on four things: clearer navigation; recoverability, so you can always get back to where you were; discoverability, so you can find what the app can do; and accessibility, so everyone can use it. And we built it for what would come next, not just for what it did then.',
+				'ICX was built the way engineers saw the system. Its screens followed the database underneath, and getting around it was finicky. It worked, as long as you already knew how it was built.',
+				'Rebuilding it in Angular could have meant the same thing with a fresh coat of paint. Instead, we turned it around: start from the people using it and what they came to do, and make the system bend to them.',
 			],
 		},
 		{
 			part: 'decision',
-			heading: 'Every page gets an address',
+			heading: 'Every interaction has to earn its place',
 			paragraphs: [
-				'One of the first things I designed was a proper routing table: every screen in the GUI gets its own address. Refresh at any point, and you land on the same page you were on, not back at the start.',
-				'It sounds small. It was huge for usability, and for recovering when something goes wrong: a refresh is no longer a reason to start over. And because every page has an address, a link to it can be bookmarked or sent to a teammate, and it opens right where you meant.',
+				'First, we had to work out what was actually helping people, and what was quietly costing them. We went through the old GUI one interaction at a time and asked the same question: does this move someone toward what they came to do, or is it only there because of how the system was built?',
+				'A lot of it was a drain. Simple jobs took many steps, because each step matched a table, not a task. Screens expected people to know how the data was stored. Small things added up too: refresh a page and you’d often land back on the home screen, and have to find your way back.',
+				'Other things genuinely helped, and those were worth keeping and spreading: starting from the job in hand, never losing your place, and screens that work the way the last one did.',
 			],
 			tradeoff:
-				'Every screen has to be able to rebuild itself from its address alone, instead of leaning on whatever was already in memory. That’s more thought up front for each screen, and it pays off every time someone hits refresh.',
+				'It’s slower than rebuilding what was already there, and it means letting go of steps people were used to, even ones that cost more than they gave.',
 			figures: [
 				picture(
-					'refresh.svg',
-					'Two rows of browser windows. Before: refreshing a page deep in the old ICX lands on the home screen, marked “Back at the start”. Now: the same page has its own address, and after a refresh it’s still there, marked “Right where you were”.',
-					'Before, a refresh deep in the old GUI often sent you back to the start. Now every page has its own address, and a refresh keeps you on it.',
+					'ledger.svg',
+					'Interactions that cost the user, crossed out, each pointing to what replaced it: thinking in tables becomes starting from the task, many steps for one job becomes fewer steps, and losing your place becomes staying where you were.',
+					'Every interaction got the same question: does it help, or does it only cost? What only cost went; what helped spread.',
 				),
 			],
 		},
@@ -64,9 +66,8 @@ export const icxRebuild: CaseStudy = {
 			part: 'decision',
 			heading: 'Tasks, not tables',
 			paragraphs: [
-				'The old GUI was pretty much a layer over database actions, and the experience mirrored that. Its screens were shaped like the tables underneath, so a simple job often took many steps.',
-				'The hard part wasn’t the code. It was breaking out of that database mindset: starting every screen from what a person came to do, not from which table it changes.',
-				'To make that possible, we designed a proper service layer between the GUI and the database. The screens ask for tasks, and the service layer works out which tables to change. People think in jobs to get done, and now the GUI does too.',
+				'The biggest drain was the shape of the GUI itself. ICX was pretty much a layer over database actions, so its screens mirrored the tables underneath, and a simple job often took many steps.',
+				'So we designed a proper service layer between the GUI and the database. The screens ask for tasks, and the service layer works out which tables to change. The complexity didn’t disappear. It moved from the person to the system, where it belongs.',
 			],
 			tradeoff:
 				'A service layer is more to build and maintain than screens that write straight to the tables. In return, a job that took many steps takes far fewer, and the database can change without every screen changing with it.',
@@ -80,11 +81,10 @@ export const icxRebuild: CaseStudy = {
 		},
 		{
 			part: 'decision',
-			heading: 'Built to grow',
+			heading: 'Learn it once',
 			paragraphs: [
-				'We designed the new GUI with the future in mind, so it could take on new features, and whole new products, without starting over.',
-				'The way to do that was patterns. Every screen is built from the same few: the same navigation, the same layouts, the same way of getting a task done. People learn them once, and every new screen already feels familiar. For us, adding a feature mostly means putting known pieces together, not designing from scratch.',
-				'It’s already paid off. A whole new product has been added since, built from the same patterns as everything else.',
+				'One of the things that helped most was familiarity, so we built every screen from the same small set of patterns: the same navigation, the same layouts, the same way of getting a task done. Learn one screen, and you know how the next one works.',
+				'It made the GUI easier to grow, too. We designed it with the future in mind, and adding a feature now mostly means putting known pieces together, not designing from scratch. A whole new product has been added since, built from the same patterns, so its users start out on familiar ground.',
 			],
 			tradeoff:
 				'Patterns ask for restraint. When a screen wants to be different, either it fits the pattern or the pattern grows for everyone. That takes more care up front, and it’s why the next feature is easy.',
@@ -97,17 +97,25 @@ export const icxRebuild: CaseStudy = {
 			],
 		},
 		{
+			part: 'challenge',
+			heading: 'Unlearning how it had always been done',
+			paragraphs: [
+				'The hardest part wasn’t technical. It was breaking out of the database mindset, ours included. When you know how a system is built, its tables start to feel like the natural way to do the work. For the person using it, they aren’t.',
+				'So we kept coming back to one question: who is this for? If the honest answer was “the system”, then the system should carry it, not the person.',
+			],
+		},
+		{
 			part: 'result',
 			heading: 'Where it landed',
 			paragraphs: [
-				'The new GUI is in use today. A refresh keeps you where you were, screens start from the job you came to do, and the patterns underneath have already carried a whole new product.',
+				'The new GUI is in use today. It starts from what people came to do, not from how the data is stored, and it works the same way from one screen to the next, so there’s less to learn. Because it was designed to grow, a whole new product has already been added to it.',
 			],
 		},
 		{
 			part: 'next',
 			heading: 'What I’d do next',
 			paragraphs: [
-				'Measure it. I’d like real numbers on how many steps the common jobs take now against how many they took in the old GUI, and to keep looking for the next screen that still feels like a database.',
+				'Measure it. I’d like real numbers on how many steps the common jobs take now against the old GUI, and to keep asking “who is this for?” of every new screen.',
 			],
 		},
 	],
