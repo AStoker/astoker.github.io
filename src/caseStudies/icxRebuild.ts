@@ -14,7 +14,7 @@ const picture = (file: string, alt: string, caption?: string, width = 1434, heig
 export const icxRebuild: CaseStudy = {
 	slug: 'icx-rebuild',
 	title: 'Rebuilding ICX',
-	what: 'A database-shaped GUI, rebuilt in Angular around tasks',
+	what: 'A historically database-shaped GUI, rebuilt in Angular around tasks',
 	summary:
 		'Pages that stay put when you refresh, screens built around what people came to do, and shared patterns that make the next feature, or the next product, easy to add.',
 	tags: ['Angular', 'UX architecture', 'Accessibility'],
