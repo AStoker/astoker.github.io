@@ -34,7 +34,7 @@ const titleId = `${section.id}-title`
 		<HidingStache v-if="cousin" :id="cousin.id" class="head-hider" from="top" :at="cousin.at" :size="132">
 			<header class="section-head">
 				<p class="section-num" aria-hidden="true">{{ num }}</p>
-				<h2 :id="titleId" class="section-title">{{ section.title }}</h2>
+				<h2 :id="titleId" class="section-title display">{{ section.title }}</h2>
 				<div v-if="$slots.note" class="section-note"><slot name="note" /></div>
 			</header>
 		</HidingStache>
