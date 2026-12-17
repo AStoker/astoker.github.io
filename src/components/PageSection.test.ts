@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import PageSection from './PageSection.vue'
+import HidingStache from './HidingStache.vue'
 import { sections, work, about, contact } from '../content'
 
 describe('PageSection', () => {
@@ -29,5 +30,16 @@ describe('PageSection', () => {
 
 	it('leaves the note out when there isn’t one', () => {
 		expect(mount(PageSection, { props: { section: about } }).find('.section-note').exists()).toBe(false)
+	})
+
+	it('can hide a cousin behind its heading', () => {
+		const wrapper = mount(PageSection, { props: { section: work, cousin: { id: 'handlebar', at: '84%' } } })
+		const spot = wrapper.findComponent(HidingStache)
+		expect(spot.props()).toMatchObject({ id: 'handlebar', from: 'top', at: '84%' })
+		expect(spot.find('header.section-head h2').text()).toBe('Work')
+	})
+
+	it('hides no one unless asked', () => {
+		expect(mount(PageSection, { props: { section: work } }).findComponent(HidingStache).exists()).toBe(false)
 	})
 })
