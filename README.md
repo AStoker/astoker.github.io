@@ -173,6 +173,11 @@ as `<html data-era="2003">`, and that year's stylesheet takes it from there. The
 in sessionStorage, so it lasts for the visit (onto a case study and back) and the next visit
 starts from today. Where the browser can, the old look cross-fades into the new one.
 
+The year is in the address too, as `?era=2003` (and nothing in today), so a link can take
+someone straight to a year, on any page. A year in a link wins over the one the visit was in,
+except when Back or Forward brings up an older address: then the year the visit is in now
+wins, and the address catches up.
+
 So the years can restyle everything from a few places, my styles share some tokens and
 classes:
 

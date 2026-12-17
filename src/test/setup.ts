@@ -32,5 +32,6 @@ afterEach(async () => {
 	resetMedia()
 	localStorage.clear()
 	sessionStorage.clear()
+	history.replaceState(null, '', '/') // the time machine puts the year in the address
 	document.body.innerHTML = ''
 })

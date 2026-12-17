@@ -127,6 +127,74 @@ describe('the time machine', () => {
 	})
 })
 
+describe('the year in the address', () => {
+	const search = () => new URLSearchParams(location.search).get('era')
+
+	it('follows the time machine, and goes away back in today', async () => {
+		await setEra('2003')
+		expect(search()).toBe('2003')
+		await setEra('2010')
+		expect(search()).toBe('2010')
+		await setEra('now')
+		expect(location.search).toBe('')
+	})
+
+	it('keeps the rest of the address, and adds no history', async () => {
+		history.replaceState(null, '', '/work/fly-island/#decisions')
+		const before = history.length
+		await setEra('1996')
+		expect(location.pathname).toBe('/work/fly-island/')
+		expect(location.hash).toBe('#decisions')
+		expect(search()).toBe('1996')
+		expect(history.length).toBe(before)
+	})
+
+	it('takes someone straight to the year in a link they were sent', async () => {
+		history.replaceState(null, '', '/?era=2014')
+		const { era } = await freshEra()
+		expect(era.value).toBe('2014')
+		expect(sessionStorage.getItem('era')).toBe('2014') // and the rest of the visit stays there
+	})
+
+	it('wins over the year the visit was already in', async () => {
+		sessionStorage.setItem('era', '2003')
+		history.replaceState(null, '', '/?era=1991')
+		const { era } = await freshEra()
+		expect(era.value).toBe('1991')
+	})
+
+	it('shows the year a visit is already in, so a copied address does too', async () => {
+		sessionStorage.setItem('era', '2010')
+		history.replaceState(null, '', '/work/icx-rebuild/')
+		await freshEra()
+		expect(location.href).toContain('/work/icx-rebuild/?era=2010')
+	})
+
+	it('gives way to the year the visit is in, coming Back to an older address', async () => {
+		sessionStorage.setItem('era', '2014')
+		history.replaceState(null, '', '/?era=2003#work')
+		vi.spyOn(performance, 'getEntriesByType').mockReturnValue([{ type: 'back_forward' } as unknown as PerformanceEntry])
+		const { era } = await freshEra()
+		expect(era.value).toBe('2014')
+		expect(location.href).toContain('/?era=2014#work')
+	})
+
+	it('catches up when the browser brings a page back from its Back cache', async () => {
+		await setEra('2003')
+		sessionStorage.setItem('era', '2010') // the visit moved on, on another page
+		window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
+		expect(era.value).toBe('2010')
+		expect(new URLSearchParams(location.search).get('era')).toBe('2010')
+	})
+
+	it("ignores a year it doesn't know, and takes it out of the address", async () => {
+		history.replaceState(null, '', '/?era=1987')
+		const { era } = await freshEra()
+		expect(era.value).toBe('now')
+		expect(location.search).toBe('')
+	})
+})
+
 describe('the oldest years', () => {
 	// Fresh copies of both, so the visitor hasn't used the motion switch yet
 	async function fresh() {

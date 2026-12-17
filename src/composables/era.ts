@@ -3,25 +3,62 @@
 // it from there.
 //
 // A trip lasts for the visit (it's kept in sessionStorage, so it follows you onto a case study
-// and back), but the next visit starts from today again.
+// and back), but the next visit starts from today again. The year is in the address too
+// (`?era=2003`), so a link can take someone straight there, on any page.
 import { ref, readonly, computed, nextTick, watchEffect } from 'vue'
 import { timeMachine } from '../content'
 import type { Era, EraId } from '../types'
 import { holdStill, prefersReducedMotion } from './media'
 
-const ERA_KEY = 'era'
+const ERA_KEY = 'era' // in sessionStorage, and in the address
 const IDS: readonly EraId[] = ['now', ...timeMachine.eras.map((e) => e.id)]
 
 const isEraId = (id: unknown): id is EraId => IDS.includes(id as EraId)
 
-// What's saved comes from the visitor's browser, so I check it's still a year I know.
-function loadEra(): EraId {
+function remember(id: EraId) {
 	try {
-		const saved = sessionStorage.getItem(ERA_KEY)
-		return isEraId(saved) ? saved : 'now'
+		sessionStorage.setItem(ERA_KEY, id)
 	} catch {
-		return 'now'
+		// Storage blocked: the trip lasts until the next page.
 	}
+}
+
+// Both come from outside, so I check it's a year I know.
+function saved(): EraId | null {
+	try {
+		const id = sessionStorage.getItem(ERA_KEY)
+		return isEraId(id) ? id : null
+	} catch {
+		return null
+	}
+}
+
+const linked = (): EraId | null => {
+	const id = new URLSearchParams(location.search).get(ERA_KEY)
+	return isEraId(id) ? id : null
+}
+
+// Back and Forward bring back an address from earlier in the visit, with the year it had then
+const cameBack = () =>
+	(performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward'
+
+// A year in the address wins (someone shared a link), then the year this visit is already in.
+// Except on Back and Forward, where the visit's year wins over the one in the old address.
+function loadEra(): EraId {
+	const fromLink = linked()
+	if (fromLink && !(cameBack() && saved())) {
+		remember(fromLink)
+		return fromLink
+	}
+	return saved() ?? 'now'
+}
+
+/** Puts the year in the address, without a new history entry: `?era=2003`, and nothing in today. */
+function showInAddress(id: EraId) {
+	const url = new URL(location.href)
+	if (id === 'now') url.searchParams.delete(ERA_KEY)
+	else url.searchParams.set(ERA_KEY, id)
+	if (url.href !== location.href) history.replaceState(history.state, '', url)
 }
 
 const current = ref<EraId>(loadEra())
@@ -44,11 +81,7 @@ export const year = computed<Era | undefined>(() => timeMachine.eras.find((e) =>
  */
 export async function setEra(id: EraId, { anchor }: { anchor?: Element | null } = {}): Promise<void> {
 	if (id === current.value) return
-	try {
-		sessionStorage.setItem(ERA_KEY, id)
-	} catch {
-		// Storage blocked: the trip lasts until the next page.
-	}
+	remember(id)
 
 	// Scroll the anchor back to where it was on screen
 	const before = anchor?.getBoundingClientRect().top
@@ -77,12 +110,20 @@ export async function setEra(id: EraId, { anchor }: { anchor?: Element | null } 
 	document.fonts?.ready.then(() => window.scrollY === settled && keepAnchor())
 }
 
+// A page the browser kept for Back and Forward comes back as it was left, but the visit may
+// have gone to another year since
+window.addEventListener('pageshow', (e) => {
+	const now = saved()
+	if (e.persisted && now && now !== current.value) current.value = now
+})
+
 // Synchronous, so the new year is on the page the moment it's set (and inside the cross-fade).
-// The oldest years hold still too (see `still` in content.ts).
+// The oldest years hold still too (see `still` in content.ts), and the address follows along.
 watchEffect(
 	() => {
 		document.documentElement.dataset.era = current.value
 		holdStill(year.value?.still ?? false)
+		showInAddress(current.value)
 	},
 	{ flush: 'sync' },
 )
