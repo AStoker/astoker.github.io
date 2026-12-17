@@ -65,3 +65,20 @@ export interface Section {
 	/** Its label in the header menu. Usually the same as the title; "Contact" for Say hello. */
 	menu: string
 }
+
+/**
+ * Where the time machine in my footer has taken my site: `now` for my site as it is, or a
+ * year it might have looked like. Each year has its words in `timeMachine` in content.ts and
+ * its look in `src/styles/eras/<year>.css`.
+ */
+export type EraId = 'now' | '1996' | '2003' | '2010' | '2014'
+
+/** A year the time machine can visit, as described in content.ts. */
+export interface Era {
+	/** The year, which is also its label on the time machine. */
+	id: Exclude<EraId, 'now'>
+	/** What the web was like then, in a few words: "The wild web". */
+	name: string
+	/** A sentence or two about it, on the banner at the top of the page while it's on. */
+	note: string
+}

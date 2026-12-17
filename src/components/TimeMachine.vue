@@ -1,0 +1,141 @@
+<script setup lang="ts">
+// The time machine in my footer: a little timeline of years to dress my site in, oldest first,
+// with today at the end. They're radio buttons underneath, so the arrow keys step through time.
+import { useTemplateRef } from 'vue'
+import { timeMachine } from '../content'
+import { era, setEra } from '../composables/era'
+import type { EraId } from '../types'
+
+const stops: { id: EraId; label: string }[] = [
+	...timeMachine.eras.map(({ id }) => ({ id, label: id })),
+	{ id: 'now', label: timeMachine.today },
+]
+
+// The page changes height with each year, so the time machine stays put under the pointer.
+const machine = useTemplateRef<HTMLElement>('machine')
+const travel = (id: EraId) => setEra(id, { anchor: machine.value })
+</script>
+
+<template>
+	<fieldset ref="machine" class="time-machine" aria-describedby="time-machine-why">
+		<legend class="kicker title">{{ timeMachine.title }}</legend>
+		<div class="stops">
+			<label v-for="stop in stops" :key="stop.id" class="stop">
+				<input
+					type="radio"
+					name="era"
+					class="dial"
+					:value="stop.id"
+					:checked="era === stop.id"
+					@change="travel(stop.id)"
+				/>
+				<span class="year">{{ stop.label }}</span>
+			</label>
+		</div>
+		<p id="time-machine-why" class="why">{{ timeMachine.why }}</p>
+	</fieldset>
+</template>
+
+<style scoped>
+.time-machine {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 20px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* Floated, so it lines up with the timeline like any other item instead of sitting in a border */
+.title {
+	float: left;
+	padding: 0;
+}
+
+/* The stops sit on a line, joined dot to dot */
+.stops {
+	position: relative;
+	display: flex;
+}
+
+.stops::before {
+	content: '';
+	position: absolute;
+	top: 13px;
+	left: 28px;
+	right: 28px;
+	border-top: var(--line) solid var(--rule-strong);
+}
+
+.stop {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	width: 56px;
+	padding: 6px 0 4px;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	color: var(--ink-soft);
+	border-radius: var(--radius-small);
+	cursor: pointer;
+}
+
+.stop:hover,
+.stop:has(:checked) {
+	color: var(--ink);
+}
+
+.stop:has(:checked) {
+	font-weight: 600;
+}
+
+/* The radio button, drawn as a dot on the line: filled for the year you're in */
+.dial {
+	appearance: none;
+	width: 14px;
+	height: 14px;
+	margin: 0;
+	background: var(--paper);
+	border: var(--line) solid var(--ink);
+	border-radius: 50%;
+	cursor: pointer;
+	transition:
+		background-color 160ms,
+		transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dial:checked {
+	background: var(--red);
+	border-color: var(--ink);
+	transform: scale(1.2);
+}
+
+.stop:hover .dial:not(:checked) {
+	transform: scale(1.15);
+}
+
+/* The ring goes round the whole stop, not just the dot */
+.dial:focus-visible {
+	outline: none;
+}
+
+.stop:has(.dial:focus-visible) {
+	outline: var(--focus-width) var(--focus-style) var(--focus);
+	outline-offset: 0;
+}
+
+.why {
+	flex: 1 1 24ch;
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--ink-soft);
+}
+
+:root.reduce-motion .dial {
+	transition: none;
+}
+</style>

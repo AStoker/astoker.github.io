@@ -49,3 +49,10 @@ describe('the note about Clarity', () => {
 		expect(tracking.value).toBe(true)
 	})
 })
+
+describe('the time machine', () => {
+	it('sits at the bottom of the footer', () => {
+		const wrapper = mount(SiteFooter)
+		expect(wrapper.find('fieldset.time-machine').exists()).toBe(true)
+	})
+})

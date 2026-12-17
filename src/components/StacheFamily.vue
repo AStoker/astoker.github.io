@@ -459,6 +459,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 .me .tag {
 	left: 7%;
 	bottom: 5%;
+	font-family: var(--font-display); /* over .tag's own */
 	font-size: 1.25rem;
 	font-weight: 700;
 	letter-spacing: 0;

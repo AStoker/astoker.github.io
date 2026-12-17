@@ -1,0 +1,373 @@
+/* ---------- 1996: the first homepages ----------
+   What a page looked like with hardly any CSS at all: the browser's grey, Times New Roman,
+   blue underlined links, bevelled buttons, and an etched line between everything. No hover
+   effects, no rounded corners, and a hit counter (well, a cousin counter) in the corner. */
+
+:root[data-era='1996'] {
+	color-scheme: light;
+
+	--paper: #c0c0c0;
+	--paper-raised: #c0c0c0;
+	--ink: #000;
+	--ink-soft: #2b2b2b;
+	--red: #f00;
+	--red-text: #800000;
+	--on-red: #000;
+	--card: #000080; /* Say hello, in title-bar navy */
+	--on-card: #fff;
+	--focus: #000;
+	--focus-style: dotted;
+	--rule: #808080;
+	--rule-strong: #808080;
+	--hatch: transparent;
+	--link: #0000ee;
+	--visited: #551a8b;
+
+	--font-display: 'Times New Roman', Times, serif;
+	--font-body: 'Times New Roman', Times, serif;
+	--font-mono: 'Courier New', Courier, monospace;
+	--font-ui: Arial, Helvetica, sans-serif; /* buttons used the system's font, not the page's */
+
+	--line: 2px;
+	--radius-small: 0;
+	--radius: 0;
+	--radius-large: 0;
+	--radius-round: 0;
+
+	/* The bevels: light from the top left, so raised things have a white top edge */
+	--raised: #fff #808080 #808080 #fff;
+	--sunken: #808080 #fff #fff #808080;
+	--button: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+	--button-pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+
+	scroll-behavior: auto;
+}
+
+:root[data-era='1996'] body {
+	-webkit-font-smoothing: auto;
+	font-size: 1.0625rem;
+}
+
+/* No paper grain: the grey was the whole background */
+:root[data-era='1996'] body::after {
+	display: none;
+}
+
+:root[data-era='1996'] ::selection {
+	color: #fff;
+	background: #000080;
+}
+
+/* Every link blue and underlined, and purple once you've been */
+:root[data-era='1996'] a:not(.btn, .brand, .hunt, .skip-link) {
+	color: var(--link);
+	text-decoration: underline;
+}
+
+:root[data-era='1996'] a:not(.btn, .brand, .hunt, .skip-link):visited {
+	color: var(--visited);
+}
+
+:root[data-era='1996'] .display {
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
+:root[data-era='1996'] .kicker {
+	letter-spacing: 0;
+	color: var(--ink);
+}
+
+:root[data-era='1996'] .chip {
+	padding: 1px 6px;
+	letter-spacing: 0;
+	color: var(--ink);
+	background: #fff;
+	border-width: 1px;
+	border-color: var(--sunken);
+}
+
+/* Buttons from a dialog box */
+:root[data-era='1996'] .btn {
+	gap: 6px;
+	padding: 0.55em 1.2em;
+	font-family: var(--font-ui);
+	font-weight: 400;
+	color: #000;
+	background: #c0c0c0;
+	border: 0;
+	box-shadow: var(--button);
+	transition: none;
+}
+
+:root[data-era='1996'] .btn:hover {
+	transform: none;
+	box-shadow: var(--button);
+}
+
+:root[data-era='1996'] .btn:active {
+	box-shadow: var(--button-pressed);
+}
+
+:root[data-era='1996'] .btn:focus-visible {
+	outline-offset: -6px;
+}
+
+/* ---------- The banner: under construction ---------- */
+
+:root[data-era='1996'] .era-banner {
+	background: #ffd800;
+	border: 0;
+	border-block: 10px solid;
+	border-image: repeating-linear-gradient(-45deg, #000 0 10px, #ffd800 10px 20px) 10;
+}
+
+:root[data-era='1996'] .era-banner .text {
+	color: #000;
+}
+
+:root[data-era='1996'] .era-banner .note {
+	color: #000;
+}
+
+/* <blink>, but only five times, and never with motion reduced */
+:root[data-era='1996'] .era-banner .name {
+	font-size: 1.15rem;
+	text-transform: uppercase;
+	animation: era-1996-blink 1s step-end 5;
+}
+
+@keyframes era-1996-blink {
+	50% {
+		visibility: hidden;
+	}
+}
+
+:root[data-era='1996'].reduce-motion .era-banner .name {
+	animation: none;
+}
+
+/* ---------- Header ---------- */
+
+:root[data-era='1996'] .site-header {
+	background: #c0c0c0;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border-bottom: 2px solid;
+	border-color: var(--raised);
+	box-shadow: 0 1px 0 #000;
+}
+
+:root[data-era='1996'] .site-header .nav a {
+	font-weight: 400;
+}
+
+/* A hit counter, as every homepage had */
+:root[data-era='1996'] .site-header .hunt {
+	padding: 3px 8px;
+	font-family: var(--font-mono);
+	color: #0f0;
+	background: #000;
+	border: 2px solid;
+	border-color: var(--sunken);
+}
+
+:root[data-era='1996'] .site-header .hunt-icon {
+	color: #0f0;
+}
+
+:root[data-era='1996'] .site-header .nav ul {
+	box-shadow: none;
+	border-color: var(--raised);
+}
+
+/* ---------- Sections: an etched <hr> over each one ---------- */
+
+:root[data-era='1996'] .section-head {
+	border-top: 1px solid #808080;
+	box-shadow: inset 0 1px 0 #fff;
+}
+
+:root[data-era='1996'] .site-footer .inner {
+	border-top: 1px solid #808080;
+	box-shadow: inset 0 1px 0 #fff;
+}
+
+:root[data-era='1996'] .site-footer .time-machine {
+	border-top-style: solid;
+	border-top-color: #808080;
+	box-shadow: inset 0 1px 0 #fff;
+}
+
+/* ---------- Hero and my portrait wall ---------- */
+
+:root[data-era='1996'] #top .lede,
+:root[data-era='1996'] #top .format {
+	color: var(--ink);
+}
+
+:root[data-era='1996'] #family .tile {
+	border: 2px solid;
+	border-color: var(--raised);
+	transition: none;
+}
+
+:root[data-era='1996'] #family .tile:hover {
+	transform: none;
+}
+
+:root[data-era='1996'] #family .frame.found .tile,
+:root[data-era='1996'] #family .frame.active .tile {
+	border-style: solid;
+	border-color: var(--sunken);
+	background: #fff;
+}
+
+:root[data-era='1996'] #family .me .tile {
+	border: 2px solid;
+	border-color: var(--raised);
+}
+
+:root[data-era='1996'] #family .tag {
+	letter-spacing: 0;
+	color: var(--ink);
+}
+
+:root[data-era='1996'] #family .again {
+	background: #c0c0c0;
+}
+
+/* ---------- Work: the empty slots are under construction ---------- */
+
+:root[data-era='1996'] .slots .card {
+	border: 2px solid;
+	border-color: var(--raised);
+	transition: none;
+}
+
+:root[data-era='1996'] .slots .card:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+:root[data-era='1996'] .slots .card:hover .shot img {
+	scale: 1;
+}
+
+:root[data-era='1996'] .slots .shot {
+	border-bottom: 2px solid #808080;
+}
+
+:root[data-era='1996'] .slots .slot {
+	background: #c0c0c0;
+	border: 10px solid;
+	border-image: repeating-linear-gradient(-45deg, #000 0 10px, #ffd800 10px 20px) 10;
+}
+
+:root[data-era='1996'] .slots .slot-num {
+	color: #404040;
+}
+
+:root[data-era='1996'] .slots .slot-status {
+	color: #000;
+	background: #ffd800;
+	border: 2px solid #000;
+}
+
+/* ---------- Experience, About and Say hello ---------- */
+
+:root[data-era='1996'] .workshop {
+	border: 2px solid;
+	border-color: var(--sunken);
+}
+
+:root[data-era='1996'] #about .facts {
+	background: #fff;
+	border: 2px solid;
+	border-color: var(--sunken);
+}
+
+:root[data-era='1996'] #about .fact {
+	padding-inline: 10px;
+	border-bottom: 1px solid #c0c0c0;
+}
+
+:root[data-era='1996'] #contact .card {
+	border: 2px solid;
+	border-color: var(--raised);
+	--focus: #fff;
+}
+
+:root[data-era='1996'] #contact .btn {
+	--focus: #000;
+}
+
+/* ---------- Footer: the switches become a checkbox, the time machine real radio buttons ---------- */
+
+:root[data-era='1996'] .site-footer .switch {
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border: 2px solid;
+	border-color: var(--sunken);
+}
+
+:root[data-era='1996'] .site-footer .knob {
+	top: 1px;
+	left: 3px;
+	width: 5px;
+	height: 9px;
+	background: none;
+	border: solid transparent;
+	border-width: 0 2px 2px 0;
+	border-radius: 0;
+	transform: rotate(45deg);
+	transition: none;
+}
+
+:root[data-era='1996'] .site-footer .toggle[aria-pressed='true'] .switch {
+	background: #fff;
+}
+
+:root[data-era='1996'] .site-footer .toggle[aria-pressed='true'] .knob {
+	background: none;
+	border-color: #000;
+	transform: rotate(45deg);
+}
+
+:root[data-era='1996'] .time-machine .dial {
+	appearance: auto;
+	accent-color: #000;
+	transform: none;
+	transition: none;
+}
+
+:root[data-era='1996'] .time-machine .stops::before {
+	border-top-color: #808080;
+}
+
+/* ---------- The toast: a dialog box ---------- */
+
+:root[data-era='1996'] .region .toast {
+	color: #000;
+	background: #c0c0c0;
+	box-shadow: var(--button);
+	--focus: #000;
+}
+
+:root[data-era='1996'] .region .toast a {
+	color: var(--link);
+}
+
+/* ---------- A case study's own page ---------- */
+
+:root[data-era='1996'] .study .frame,
+:root[data-era='1996'] .study .glance {
+	border: 2px solid;
+	border-color: var(--raised);
+}
+
+:root[data-era='1996'] .study .tradeoff {
+	background: #fff;
+	border-left-color: #000080;
+}

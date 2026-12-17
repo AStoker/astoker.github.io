@@ -2,6 +2,7 @@
 // A case study's own page, at /work/<slug>/. Every study follows the same outline (see
 // src/caseStudies/types.ts): the story on the right, a small label on the left saying
 // which part of it you're reading.
+import EraBanner from './EraBanner.vue'
 import SiteHeader from './SiteHeader.vue'
 import SiteFooter from './SiteFooter.vue'
 import { caseStudies, studyNumber, studyPath, type CaseStudy, type StorySection } from '../caseStudies'
@@ -22,6 +23,7 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 
 <template>
 	<a class="skip-link" href="#main">{{ nav.skipLink }}</a>
+	<EraBanner />
 	<SiteHeader home="/" here="work" />
 	<main id="main">
 		<article class="study" aria-labelledby="study-title">

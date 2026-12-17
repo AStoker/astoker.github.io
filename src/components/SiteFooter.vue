@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import NappingStache from './NappingStache.vue'
+import TimeMachine from './TimeMachine.vue'
 import { profile, footer, tracking as words } from '../content'
 import { reducedMotion, setReducedMotion } from '../composables/media'
 import { tracking, setTracking } from '../composables/tracking'
@@ -56,6 +57,8 @@ const trackingNoteOpen = ref(false)
 						{{ words.switch }}
 					</button>
 				</div>
+				<!-- My site as it might have looked in years gone by -->
+				<TimeMachine class="time-machine" />
 			</div>
 		</div>
 	</footer>
@@ -122,6 +125,14 @@ const trackingNoteOpen = ref(false)
 	color: inherit;
 	text-decoration-color: var(--red);
 	text-underline-offset: 3px;
+}
+
+/* On a line of its own at the very bottom, like a little secret */
+.time-machine {
+	flex-basis: 100%;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px dashed var(--rule-strong);
 }
 
 .toggle {

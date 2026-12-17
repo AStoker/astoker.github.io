@@ -65,7 +65,7 @@ const { study } = defineProps<{ study: CaseStudy }>()
 }
 
 .card:has(.link:focus-visible) {
-	outline: 2px solid var(--focus);
+	outline: var(--focus-width) var(--focus-style) var(--focus);
 	outline-offset: 3px;
 }
 

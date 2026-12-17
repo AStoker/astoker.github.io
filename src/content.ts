@@ -1,6 +1,6 @@
 // Every word on my site lives here, so I can rewrite things without digging through components.
 // The facts come from my resume and GitHub profile.
-import type { Cousin, Profile, Section } from './types'
+import type { Cousin, Era, Profile, Section } from './types'
 
 export const profile: Profile = {
 	firstName: 'Andrew',
@@ -290,6 +290,40 @@ export const devConsole = {
 export const footer = {
 	note: 'Built with Vue and a little mustache wax.',
 	motion: 'Reduce motion', // the switch that stills every animation on the page
+}
+
+// The time machine at the bottom of my page: the same site, dressed the way it might have been
+// in years gone by. Only the styles change, one stylesheet per year in src/styles/eras/.
+// A new year needs its id added to `EraId` in types.ts, and its own stylesheet.
+export const timeMachine = {
+	title: 'Time machine',
+	why: 'It’s good to remember where the web came from, and how much fun it was.',
+	today: 'Today', // the stop for my site as it is now
+	visiting: (year: string) => `This is my site as it might have looked in ${year}.`,
+	back: 'Back to today',
+	// Oldest first, the order they sit along the time machine
+	eras: [
+		{
+			id: '1996',
+			name: 'The first homepages',
+			note: 'Grey backgrounds, Times New Roman and blue links. Every page was under construction, and anyone could make one. That was the magic.',
+		},
+		{
+			id: '2003',
+			name: 'The wild web',
+			note: 'Flash cartoons, virtual pets, tiled backgrounds and Comic Sans. Nothing matched and nobody minded. Every page was a playground.',
+		},
+		{
+			id: '2010',
+			name: 'Skeuomorphism',
+			note: 'Screens dressed up as the real world: stitched leather, linen, glossy buttons and letterpress type. A good look for a woodworker.',
+		},
+		{
+			id: '2014',
+			name: 'Flat design',
+			note: 'We stripped out the gloss and the shadows, and found big bold blocks, thin type and plenty of room to breathe.',
+		},
+	] satisfies Era[],
 }
 
 // Microsoft Clarity, behind the link in my footer

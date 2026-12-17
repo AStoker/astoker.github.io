@@ -1,0 +1,469 @@
+/* ---------- 2014: flat design ----------
+   We took out the gloss, the stitching and the shadows, and kept the colour. Solid blocks
+   from the Flat UI palette, thin type, ghost buttons, an iOS 7 switch, square tiles that
+   fill with colour as you find my cousins, and the one shadow we did allow: the long one. */
+
+@import '@fontsource/lato/300.css';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+
+:root[data-era='2014'] {
+	color-scheme: light;
+
+	--paper: #fff;
+	--paper-raised: #ecf0f1; /* "clouds" */
+	--ink: #2c3e50; /* "midnight blue" */
+	--ink-soft: #546475;
+	--red: #e74c3c; /* "alizarin" */
+	--red-text: #c0392b;
+	--on-red: #fff;
+	--card: #34495e; /* "wet asphalt" */
+	--on-card: #fff;
+	--focus: #2980b9;
+	--rule: #dfe6e9;
+	--rule-strong: #bdc3c7;
+	--hatch: transparent;
+
+	--turquoise: #1abc9c;
+	--teal: #0e6b58; /* turquoise, deep enough for white text */
+	--long-shadow-color: #f0f3f4;
+
+	--font-display: Lato, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-body: Lato, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+	--font-mono: Lato, 'Helvetica Neue', 'Segoe UI', Roboto, Arial, sans-serif;
+
+	--line: 2px;
+	--radius-small: 3px;
+	--radius: 4px;
+	--radius-large: 6px;
+	--radius-round: 4px;
+}
+
+:root[data-era='2014'] body::after {
+	display: none;
+}
+
+:root[data-era='2014'] ::selection {
+	color: var(--ink);
+	background: var(--turquoise);
+}
+
+:root[data-era='2014'] .display {
+	font-weight: 300;
+	letter-spacing: -0.01em;
+}
+
+:root[data-era='2014'] .kicker {
+	font-weight: 700;
+	letter-spacing: 0.1em;
+}
+
+:root[data-era='2014'] .chip {
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	background: var(--paper-raised);
+	border: 0;
+}
+
+/* Flat buttons: a solid block, or a ghost with a thin outline */
+:root[data-era='2014'] .btn {
+	font-size: 0.9rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	transition:
+		background-color 150ms,
+		color 150ms;
+}
+
+:root[data-era='2014'] .btn:hover,
+:root[data-era='2014'] .btn:active {
+	transform: none;
+	box-shadow: none;
+}
+
+:root[data-era='2014'] .btn-solid {
+	color: #fff;
+	background: var(--teal);
+	border-color: var(--teal);
+}
+
+:root[data-era='2014'] .btn-solid:hover {
+	background: #0b5546;
+	border-color: #0b5546;
+}
+
+:root[data-era='2014'] .btn-ghost:hover {
+	color: #fff;
+	background: var(--ink);
+}
+
+:root[data-era='2014'] .btn-inverse {
+	color: var(--ink);
+	background: #fff;
+	border-color: #fff;
+}
+
+:root[data-era='2014'] .btn-inverse-ghost {
+	border-color: #fff;
+}
+
+:root[data-era='2014'] .btn-inverse-ghost:hover {
+	color: var(--ink);
+	background: #fff;
+}
+
+/* ---------- The banner: one block of turquoise ---------- */
+
+:root[data-era='2014'] .era-banner {
+	color: var(--ink);
+	background: var(--turquoise);
+	border: 0;
+	--focus: var(--ink);
+}
+
+:root[data-era='2014'] .era-banner .name {
+	font-size: 0.8rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+:root[data-era='2014'] .era-banner .note {
+	color: var(--ink);
+}
+
+:root[data-era='2014'] .era-banner .back {
+	background: transparent;
+}
+
+:root[data-era='2014'] .era-banner .back:hover {
+	color: var(--turquoise);
+	background: var(--ink);
+}
+
+/* ---------- Header: a solid bar ---------- */
+
+:root[data-era='2014'] .site-header {
+	--ink: #fff;
+	--paper-raised: #2c3e50; /* the menu that folds down from it, too */
+	--focus: var(--turquoise);
+	background: #2c3e50;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+	border: 0;
+}
+
+:root[data-era='2014'] .site-header .brand-name {
+	font-weight: 400;
+}
+
+:root[data-era='2014'] .site-header .nav a {
+	font-weight: 400;
+}
+
+:root[data-era='2014'] .site-header .indicator {
+	color: var(--turquoise);
+}
+
+:root[data-era='2014'] .site-header .hunt {
+	color: #2c3e50;
+	background: var(--turquoise);
+	border-color: var(--turquoise);
+}
+
+:root[data-era='2014'] .site-header .hunt-icon {
+	color: #2c3e50;
+}
+
+:root[data-era='2014'] .site-header .nav ul {
+	border: 0;
+	box-shadow: none;
+}
+
+/* ---------- Sections: lower-case and light, the number on a little block ---------- */
+
+:root[data-era='2014'] .section-head {
+	border-top: 0;
+}
+
+:root[data-era='2014'] .section-num {
+	align-self: center;
+	padding: 3px 8px;
+	color: #fff;
+	background: var(--red-text);
+	border-radius: var(--radius-small);
+}
+
+:root[data-era='2014'] :is(.section-title, .off-title) {
+	text-transform: lowercase;
+}
+
+:root[data-era='2014'] .site-footer .inner {
+	border-top: 4px solid var(--paper-raised);
+}
+
+/* ---------- Hero: thin type with a long shadow ---------- */
+
+:root[data-era='2014'] #top .name {
+	letter-spacing: -0.02em;
+	text-shadow:
+		1px 1px 0 var(--long-shadow-color),
+		2px 2px 0 var(--long-shadow-color),
+		3px 3px 0 var(--long-shadow-color),
+		4px 4px 0 var(--long-shadow-color),
+		5px 5px 0 var(--long-shadow-color),
+		6px 6px 0 var(--long-shadow-color),
+		7px 7px 0 var(--long-shadow-color),
+		8px 8px 0 var(--long-shadow-color),
+		9px 9px 0 var(--long-shadow-color),
+		10px 10px 0 var(--long-shadow-color),
+		11px 11px 0 var(--long-shadow-color),
+		12px 12px 0 var(--long-shadow-color),
+		13px 13px 0 var(--long-shadow-color),
+		14px 14px 0 var(--long-shadow-color),
+		15px 15px 0 var(--long-shadow-color),
+		16px 16px 0 var(--long-shadow-color),
+		17px 17px 0 var(--long-shadow-color),
+		18px 18px 0 var(--long-shadow-color),
+		19px 19px 0 var(--long-shadow-color),
+		20px 20px 0 var(--long-shadow-color),
+		21px 21px 0 var(--long-shadow-color),
+		22px 22px 0 var(--long-shadow-color),
+		23px 23px 0 var(--long-shadow-color),
+		24px 24px 0 var(--long-shadow-color),
+		25px 25px 0 var(--long-shadow-color),
+		26px 26px 0 var(--long-shadow-color);
+}
+
+/* My portrait wall: square tiles, grey while they're empty, a colour each once found */
+:root[data-era='2014'] #family .frames {
+	gap: 8px;
+}
+
+:root[data-era='2014'] #family .tile {
+	background: var(--paper-raised);
+	border: 0;
+	border-radius: 0;
+	transition: background-color 200ms;
+}
+
+:root[data-era='2014'] #family .tile:hover {
+	transform: none;
+}
+
+:root[data-era='2014'] #family .frame.active .tile {
+	box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+:root[data-era='2014'] #family .frame.found .tag {
+	color: var(--tile-ink);
+}
+
+:root[data-era='2014'] #family .frame.found .tile {
+	--stache: var(--tile-ink);
+	--tile-ink: #2c3e50;
+}
+
+:root[data-era='2014'] #family .frame:nth-child(2).found .tile {
+	background: var(--turquoise);
+}
+
+:root[data-era='2014'] #family .frame:nth-child(3).found .tile {
+	background: #8e44ad; /* "wisteria" */
+	--tile-ink: #fff;
+}
+
+:root[data-era='2014'] #family .frame:nth-child(4).found .tile {
+	background: #f1c40f; /* "sunflower" */
+}
+
+:root[data-era='2014'] #family .frame:nth-child(5).found .tile {
+	background: #2471a3;
+	--tile-ink: #fff;
+}
+
+:root[data-era='2014'] #family .frame:nth-child(6).found .tile {
+	background: #f39c12; /* "orange" */
+}
+
+:root[data-era='2014'] #family .me .tile {
+	background: var(--red);
+}
+
+/* Bold, so it's large enough to read on the red */
+:root[data-era='2014'] #family .me .tag {
+	font-weight: 700;
+}
+
+/* ---------- Work ---------- */
+
+:root[data-era='2014'] .slots .card {
+	background: var(--paper-raised);
+	border: 0;
+	transition: background-color 150ms;
+}
+
+:root[data-era='2014'] .slots .card:hover {
+	transform: none;
+	box-shadow: none;
+	background: #e1e7e9;
+}
+
+:root[data-era='2014'] .slots .shot {
+	border: 0;
+}
+
+:root[data-era='2014'] .slots .title {
+	font-weight: 400;
+}
+
+:root[data-era='2014'] .slots .arrow {
+	color: var(--teal);
+}
+
+:root[data-era='2014'] .slots .chip {
+	background: #fff;
+}
+
+:root[data-era='2014'] .slots .slot {
+	background: #f7f9f9;
+	border: 2px dashed var(--rule-strong);
+}
+
+:root[data-era='2014'] .slots .slot-status {
+	font-weight: 700;
+	color: var(--ink);
+	background: #f1c40f;
+	border: 0;
+}
+
+/* ---------- Experience: each craft gets a colour ---------- */
+
+:root[data-era='2014'] #experience :is(.highlights, .highlight, .path, .path li) {
+	border-width: 2px;
+	border-color: var(--paper-raised);
+}
+
+:root[data-era='2014'] #experience .highlight-title {
+	font-weight: 400;
+}
+
+:root[data-era='2014'] #experience .craft {
+	border-top: 4px solid var(--turquoise);
+}
+
+:root[data-era='2014'] #experience .craft:nth-child(2) {
+	border-top-color: #9b59b6;
+}
+
+:root[data-era='2014'] #experience .craft:nth-child(3) {
+	border-top-color: #f1c40f;
+}
+
+:root[data-era='2014'] #experience .craft:nth-child(4) {
+	border-top-color: #e67e22;
+}
+
+:root[data-era='2014'] #experience .craft-name {
+	font-weight: 700;
+}
+
+:root[data-era='2014'] #experience .finale {
+	border-top: 2px solid var(--paper-raised);
+}
+
+/* ---------- About ---------- */
+
+:root[data-era='2014'] #about .facts {
+	border: 0;
+}
+
+:root[data-era='2014'] #about .fact {
+	padding-inline: 16px;
+	background: var(--paper-raised);
+	border-bottom: 2px solid #fff;
+}
+
+/* ---------- Say hello ---------- */
+
+:root[data-era='2014'] #contact .card {
+	border-radius: 0;
+}
+
+/* ---------- Footer: an iOS 7 switch ---------- */
+
+:root[data-era='2014'] .site-footer .switch {
+	width: 44px;
+	height: 26px;
+	background: #fff;
+	border: 2px solid #7f8c8d;
+	border-radius: 999px;
+}
+
+:root[data-era='2014'] .site-footer .knob,
+:root[data-era='2014'] .site-footer .toggle[aria-pressed='true'] .knob {
+	top: 1px;
+	left: 1px;
+	width: 20px;
+	height: 20px;
+	background: #fff;
+	box-shadow:
+		0 0 0 1px rgb(0 0 0 / 0.12),
+		0 2px 3px rgb(0 0 0 / 0.25);
+}
+
+:root[data-era='2014'] .site-footer .toggle[aria-pressed='true'] .switch {
+	background: #1e8449;
+	border-color: #1e8449;
+}
+
+:root[data-era='2014'] .site-footer .toggle[aria-pressed='true'] .knob {
+	transform: translateX(18px);
+}
+
+:root[data-era='2014'] .time-machine .stops::before {
+	border-top: 2px solid var(--paper-raised);
+}
+
+:root[data-era='2014'] .time-machine .dial {
+	border: 2px solid #7f8c8d;
+}
+
+:root[data-era='2014'] .time-machine .dial:checked {
+	border-color: var(--red);
+}
+
+/* ---------- The toast ---------- */
+
+:root[data-era='2014'] .region .toast {
+	box-shadow: none;
+}
+
+:root[data-era='2014'] .region .toast .icon {
+	color: var(--turquoise);
+}
+
+/* ---------- A case study's own page ---------- */
+
+:root[data-era='2014'] .study :is(.frame, .glance) {
+	background: var(--paper-raised);
+	border: 0;
+}
+
+:root[data-era='2014'] .study .tradeoff {
+	border-left-color: var(--turquoise);
+}
+
+:root[data-era='2014'] .study .numbers li {
+	border-top: 4px solid var(--turquoise);
+}
+
+:root[data-era='2014'] .study .part {
+	border-top: 2px solid var(--paper-raised);
+}
+
+/* ---------- Less motion ---------- */
+
+:root[data-era='2014'].reduce-motion :is(.btn, .slots .card, #family .tile) {
+	transition: none;
+}

@@ -34,6 +34,9 @@ yarn coverage    # the tests, plus a report of what they cover (in coverage/)
 | Reduced motion (system setting plus the footer switch) | `src/composables/media.ts` |
 | Microsoft Clarity (heatmaps, recordings, errors; no cookies, live site only) | `src/composables/tracking.ts`, with the footer note in `tracking` in `src/content.ts` |
 | My mustache and note in the browser's developer console | `src/devConsole.ts` (art) and `devConsole` in `src/content.ts` (words) |
+| The time machine in my footer, and the banner while it's in another year | `src/components/TimeMachine.vue`, `src/components/EraBanner.vue`, with the words in `timeMachine` in `src/content.ts` |
+| Which year the site is dressed as | `src/composables/era.ts` |
+| How each year looks | `src/styles/eras/` (one stylesheet a year) |
 
 ## Sections
 
@@ -140,16 +143,63 @@ A hiding spot of a new kind can use `useCousin(id)` from `composables/cousin.ts`
 handles being found, the mood, the twirl and the label. The component only has to decide
 how the cousin hides.
 
+## The time machine
+
+At the bottom of my footer is a little timeline of years: **1996**, **2003**, **2010**, **2014**
+and **Today**. Pick one and the whole site is dressed as it might have looked then. It's a
+reminder of where the web came from, and of how much fun it was.
+
+| Year | The look |
+| --- | --- |
+| 1996 | The first homepages: grey, Times, bevelled buttons, blue links, an under-construction sign, a hit counter |
+| 2003 | The wild web: polka dots, Comic Sans, rainbow borders, WordArt, stickers, wiggling buttons |
+| 2010 | Skeuomorphism: linen, stitched leather, wooden frames, legal pads, glossy gel buttons |
+| 2014 | Flat design: bold flat colour, thin Lato, long shadows, Metro tiles, an iOS 7 switch |
+
+Nothing on the page is rebuilt. `setEra()` in `composables/era.ts` puts the year on the page
+as `<html data-era="2003">`, and that year's stylesheet takes it from there. The trip is kept
+in sessionStorage, so it lasts for the visit (onto a case study and back) and the next visit
+starts from today. Where the browser can, the old look cross-fades into the new one.
+
+So the years can restyle everything from a few places, my styles share some tokens and
+classes:
+
+- **Tokens** in `main.css`: `--line` (border width), `--radius-small`, `--radius`,
+  `--radius-large` and `--radius-round`, and `--focus-width` and `--focus-style` for focus
+  rings, alongside the colours and fonts. Components use these rather than their own numbers.
+- **`.display`** on anything set in the display font (headings, my name, the big numbers), and
+  **`.chip`** on the little tag pills.
+
+Everything else a year wants to change, it reaches with an ordinary selector. The year
+stylesheets load after the components, and `:root[data-era]` outweighs a scoped class, so a
+year's rule wins without `!important`.
+
+To add a year:
+
+1. Add its id to `EraId` in `src/types.ts`.
+2. Give it a name and a note in `timeMachine.eras` in `content.ts`, in order (oldest first).
+3. Write `src/styles/eras/<year>.css`, and `@import` it in `src/styles/eras/index.css`.
+   Start every selector with `:root[data-era='<year>']` and every `@keyframes` name with
+   `era-<year>-`, so nothing leaks into today or another year. `src/styles/eras.test.ts`
+   checks both.
+4. Hold it to the same accessibility bar as today (below): contrast in light and dark, a focus
+   ring you can see, and still under `:root.reduce-motion`. Anything that blinks stops after
+   a few seconds.
+
+A year's fonts come from [Fontsource](https://fontsource.org) like mine, and the browser only
+downloads them once someone visits that year.
+
 ## Accessibility
 
-I aim for WCAG 2.2 AA, checked with axe in light and dark mode and at 320px wide.
+I aim for WCAG 2.2 AA, checked with axe in light and dark mode and at 320px wide, in every
+year of the time machine as well as today.
 
 - Everything works with the keyboard, including the hunt. The Pencil sits just before my
   facts in About, so it's next in the tab order while it's up.
 - Motion follows the system's reduced-motion setting, and the **Reduce motion** switch in my
   footer stills every blink, breath and wiggle (WCAG 2.2.2). Components hook in with
   `:root.reduce-motion .thing { ... }` in CSS or `reducedMotion` from `composables/media.ts`.
-- Focus rings use `--focus`. Anything on a dark or inverted surface (the Say hello card, the
+- Focus rings use `--focus`, `--focus-width` and `--focus-style`. Anything on a dark or inverted surface (the Say hello card, the
   toast) sets its own. Buttons drawn as something else (a mustache, a frame) use the
   `.bare-button` class, which keeps the focus ring.
 - Small text needs 4.5:1, large text and UI parts 3:1. `--ink-soft` and `--red-text` are
@@ -192,6 +242,8 @@ in jsdom. Each one sits next to what it tests (`HidingStache.vue` → `HidingSta
   generator.
 - **`App.test.ts`** mounts the whole page and checks every cousin is hidden exactly once.
 - **`src/caseStudies/caseStudies.test.ts`** holds every case study to the format (see Case studies).
+- **`src/styles/eras.test.ts`** reads the time machine's stylesheets and checks each one only
+  styles the page in its own year (see The time machine).
 
 jsdom has no `IntersectionObserver` or `matchMedia`, so `src/test/browser.ts` fakes them, and
 a test can drive them: `intersect(el)` scrolls something into view, `setMedia(MEDIA.narrow,
