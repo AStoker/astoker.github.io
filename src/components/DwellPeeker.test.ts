@@ -24,7 +24,7 @@ const onScreen = (wrapper: VueWrapper, intersectionRatio = 1) =>
 beforeEach(useFakeClock)
 
 describe('DwellPeeker', () => {
-	it('sits on the top edge of whatever it’s given, where I put it', () => {
+	it("sits on the top edge of whatever it's given, where I put it", () => {
 		const wrapper = mountPencil({ at: '80%' })
 		expect(wrapper.find('.facts').text()).toContain('Columbia, SC')
 		expect(wrapper.find('.ledge').attributes('style')).toContain('--at: 80%')
@@ -48,7 +48,7 @@ describe('DwellPeeker', () => {
 		expect(wrapper.find('.peeker').attributes('tabindex')).toBe('0')
 	})
 
-	it('waits while it’s only partly on screen, say under my header', async () => {
+	it("waits while it's only partly on screen, say under my header", async () => {
 		const wrapper = mountPencil()
 		onScreen(wrapper, 0.5)
 		await wait(0)

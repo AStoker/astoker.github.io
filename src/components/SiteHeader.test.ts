@@ -39,7 +39,7 @@ describe('the menu', () => {
 		])
 	})
 
-	it('marks the link for the section you’re in', async () => {
+	it("marks the link for the section you're in", async () => {
 		const wrapper = mountHeader()
 		intersect(byId('about'))
 		await wait(0)
@@ -109,8 +109,8 @@ describe('the cousin counter', () => {
 	})
 })
 
-describe('on a case study’s page', () => {
-	it('links back to my home page’s sections, and to my home page from my name', () => {
+describe("on a case study's page", () => {
+	it("links back to my home page's sections, and to my home page from my name", () => {
 		const wrapper = mountHeader({ home: '/', here: 'work' })
 		expect(links(wrapper).map((a) => a.attributes('href'))).toEqual(['/#work', '/#experience', '/#about', '/#contact'])
 		expect(wrapper.find('.brand').attributes('href')).toBe('/')

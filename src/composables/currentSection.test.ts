@@ -23,7 +23,7 @@ beforeEach(async () => {
 })
 
 describe('useCurrentSection', () => {
-	it('watches the page’s top-level sections once it’s mounted', () => {
+	it("watches the page's top-level sections once it's mounted", () => {
 		withSetup(useCurrentSection)
 		expect(observing(section('work'))).toBe(true)
 		expect(observing(section('about'))).toBe(true)
@@ -39,7 +39,7 @@ describe('useCurrentSection', () => {
 		expect(current.value).toBe(null)
 	})
 
-	it('doesn’t forget the current section when another one leaves', () => {
+	it("doesn't forget the current section when another one leaves", () => {
 		const { result: current } = withSetup(useCurrentSection)
 		intersect(section('work'))
 		intersect(section('about'))

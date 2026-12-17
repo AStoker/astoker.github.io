@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import NappingStache from './NappingStache.vue'
+import TimeMachine from './TimeMachine.vue'
 import { profile, footer, tracking as words } from '../content'
-import { reducedMotion, setReducedMotion } from '../composables/media'
+import { prefersReducedMotion, setReducedMotion } from '../composables/media'
 import { tracking, setTracking } from '../composables/tracking'
 
 const { walrus = true } = defineProps<{
@@ -34,8 +35,8 @@ const trackingNoteOpen = ref(false)
 				<button
 					type="button"
 					class="bare-button toggle motion"
-					:aria-pressed="reducedMotion ? 'true' : 'false'"
-					@click="setReducedMotion(!reducedMotion)"
+					:aria-pressed="prefersReducedMotion ? 'true' : 'false'"
+					@click="setReducedMotion(!prefersReducedMotion)"
 				>
 					<span class="switch" aria-hidden="true"><span class="knob" /></span>
 					{{ footer.motion }}
@@ -56,6 +57,8 @@ const trackingNoteOpen = ref(false)
 						{{ words.switch }}
 					</button>
 				</div>
+				<!-- My site as it might have looked in years gone by -->
+				<TimeMachine class="time-machine" />
 			</div>
 		</div>
 	</footer>
@@ -74,7 +77,7 @@ const trackingNoteOpen = ref(false)
 	justify-content: space-between;
 	gap: 8px 24px;
 	padding-block: 28px 44px;
-	border-top: 1.5px solid var(--ink);
+	border-top: var(--line) solid var(--ink);
 	font-size: 0.95rem;
 }
 
@@ -100,7 +103,7 @@ const trackingNoteOpen = ref(false)
 	color: var(--ink-soft);
 	text-decoration: underline;
 	text-underline-offset: 3px;
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 .tracking-note-button:hover {
@@ -124,6 +127,14 @@ const trackingNoteOpen = ref(false)
 	text-underline-offset: 3px;
 }
 
+/* On a line of its own at the very bottom, like a little secret */
+.time-machine {
+	flex-basis: 100%;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px dashed var(--rule-strong);
+}
+
 .toggle {
 	display: inline-flex;
 	align-items: center;
@@ -132,7 +143,7 @@ const trackingNoteOpen = ref(false)
 	padding: 4px 2px;
 	font-size: 0.95rem;
 	color: var(--ink);
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 /* A little switch: outlined when off, filled with the knob across when on */
@@ -141,8 +152,8 @@ const trackingNoteOpen = ref(false)
 	flex: none;
 	width: 36px;
 	height: 20px;
-	border: 1.5px solid var(--ink);
-	border-radius: 999px;
+	border: var(--line) solid var(--ink);
+	border-radius: var(--radius-round);
 	transition: background-color 160ms;
 }
 

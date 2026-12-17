@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EraBanner from './components/EraBanner.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import HeroSection from './components/HeroSection.vue'
 import WorkSection from './components/WorkSection.vue'
@@ -13,6 +14,7 @@ import { nav } from './content'
 
 <template>
 	<a class="skip-link" href="#main">{{ nav.skipLink }}</a>
+	<EraBanner />
 	<SiteHeader />
 	<main id="main">
 		<HeroSection />

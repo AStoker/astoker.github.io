@@ -34,13 +34,13 @@ const titleId = `${section.id}-title`
 		<HidingStache v-if="cousin" :id="cousin.id" class="head-hider" from="top" :at="cousin.at" :size="132">
 			<header class="section-head">
 				<p class="section-num" aria-hidden="true">{{ num }}</p>
-				<h2 :id="titleId" class="section-title">{{ section.title }}</h2>
+				<h2 :id="titleId" class="section-title display">{{ section.title }}</h2>
 				<div v-if="$slots.note" class="section-note"><slot name="note" /></div>
 			</header>
 		</HidingStache>
 		<header v-else class="section-head">
 			<p class="section-num" aria-hidden="true">{{ num }}</p>
-			<h2 :id="titleId" class="section-title">{{ section.title }}</h2>
+			<h2 :id="titleId" class="section-title display">{{ section.title }}</h2>
 			<div v-if="$slots.note" class="section-note"><slot name="note" /></div>
 		</header>
 		<slot />
@@ -55,7 +55,7 @@ const titleId = `${section.id}-title`
 	align-items: baseline;
 	padding-top: 20px;
 	margin-bottom: clamp(32px, 5vw, 56px);
-	border-top: 1.5px solid var(--ink);
+	border-top: var(--line) solid var(--ink);
 }
 
 /* A cousin hides behind it, so it needs the page's colour to hide behind */
@@ -73,7 +73,6 @@ const titleId = `${section.id}-title`
 
 .section-title {
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(2.2rem, 5vw, 3.6rem);
 	font-weight: 560;
 	line-height: 1;

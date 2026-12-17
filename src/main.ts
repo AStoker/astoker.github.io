@@ -5,6 +5,8 @@ import '@fontsource-variable/jetbrains-mono'
 import './styles/main.css'
 import App from './App.vue'
 import CaseStudyPage from './components/CaseStudyPage.vue'
+// The time machine's years. After the components, so a year's styles win over theirs.
+import './styles/eras/index.css'
 import { studyAt } from './caseStudies'
 import './devConsole'
 import { startTracking } from './composables/tracking'

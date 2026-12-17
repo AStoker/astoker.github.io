@@ -44,7 +44,7 @@ describe('the face', () => {
 })
 
 describe('the eyes', () => {
-	it('look where they’re told', async () => {
+	it("look where they're told", async () => {
 		const wrapper = mountFace({ look: 'left' })
 		intersect(svg(wrapper).element)
 		await wait(500)
@@ -120,7 +120,7 @@ describe('the twirl', () => {
 		expect(svg(wrapper).classes()).not.toContain('twirling')
 	})
 
-	it('doesn’t twirl with motion reduced', async () => {
+	it("doesn't twirl with motion reduced", async () => {
 		setReducedMotion(true)
 		const wrapper = mountFace()
 		await wrapper.setProps({ twirl: 1 })

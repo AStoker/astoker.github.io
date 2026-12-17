@@ -11,7 +11,7 @@ defineProps<{
 <template>
 	<div class="slot">
 		<span class="slot-label">{{ work.slotLabel }} {{ num }}</span>
-		<span class="slot-num" aria-hidden="true">{{ num }}</span>
+		<span class="slot-num display" aria-hidden="true">{{ num }}</span>
 		<span class="slot-status">{{ work.slotStatus }}</span>
 	</div>
 </template>
@@ -23,10 +23,11 @@ defineProps<{
 	flex-direction: column;
 	justify-content: space-between;
 	aspect-ratio: 4 / 5;
+	width: 100%; /* never wider than its column, however tall the cards beside it */
 	height: 100%; /* as tall as a case study's card beside it, if that's taller */
 	padding: 18px 20px;
-	border: 1.5px dashed var(--rule-strong);
-	border-radius: 16px;
+	border: var(--line) dashed var(--rule-strong);
+	border-radius: var(--radius);
 	background:
 		repeating-linear-gradient(-45deg, transparent 0 11px, var(--hatch) 11px 12px),
 		var(--paper);
@@ -44,12 +45,11 @@ defineProps<{
 .slot-status {
 	align-self: flex-start;
 	padding: 4px 9px;
-	border: 1.5px solid currentColor;
-	border-radius: 999px;
+	border: var(--line) solid currentColor;
+	border-radius: var(--radius-round);
 }
 
 .slot-num {
-	font-family: var(--font-display);
 	font-size: clamp(4rem, 9vw, 7rem);
 	font-weight: 300;
 	line-height: 1;

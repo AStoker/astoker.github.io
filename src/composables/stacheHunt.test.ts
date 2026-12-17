@@ -26,7 +26,7 @@ describe('the hunt', () => {
 		expect(hunt.complete).toBe(true)
 	})
 
-	it('remembers who’s been found', () => {
+	it("remembers who's been found", () => {
 		hunt.find('dali')
 		hunt.find('pencil')
 		expect(saved()).toEqual(['dali', 'pencil'])
@@ -46,7 +46,7 @@ describe('the hunt', () => {
 		expect(hunt.hideRequests).toBe(before + 1)
 	})
 
-	it('can’t be changed from outside except through its methods', () => {
+	it("can't be changed from outside except through its methods", () => {
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 		// @ts-expect-error: the types say no, too
 		hunt.lastFound = cousins[0]
@@ -80,7 +80,7 @@ describe('loading saved progress', () => {
 		expect((await freshHunt()).count).toBe(1)
 	})
 
-	it('starts over if what’s saved is broken', async () => {
+	it("starts over if what's saved is broken", async () => {
 		localStorage.setItem(STORAGE_KEY, '{not json')
 		expect((await freshHunt()).count).toBe(0)
 		localStorage.setItem(STORAGE_KEY, '"walrus"')

@@ -28,7 +28,7 @@ describe('reduced motion', () => {
 		expect(reducedMotion.value).toBe(false)
 	})
 
-	it('remembers the visitor’s choice', async () => {
+	it("remembers the visitor's choice", async () => {
 		const first = await freshMedia()
 		first.setReducedMotion(true)
 		expect(localStorage.getItem('motion')).toBe('reduce')
@@ -36,7 +36,7 @@ describe('reduced motion', () => {
 		expect(later.reducedMotion.value).toBe(true)
 	})
 
-	it('ignores a saved choice it doesn’t recognise', async () => {
+	it("ignores a saved choice it doesn't recognise", async () => {
 		localStorage.setItem('motion', 'sideways')
 		setMedia(MEDIA.reducedMotion, true)
 		const { reducedMotion } = await freshMedia()
@@ -63,6 +63,28 @@ describe('reduced motion', () => {
 		const { reducedMotion, setReducedMotion } = await freshMedia()
 		setReducedMotion(true)
 		expect(reducedMotion.value).toBe(true)
+	})
+})
+
+describe('a year that holds still', () => {
+	it('reduces motion whatever the system says', async () => {
+		const { reducedMotion, prefersReducedMotion, holdStill } = await freshMedia()
+		holdStill(true)
+		expect(reducedMotion.value).toBe(true)
+		expect(prefersReducedMotion.value).toBe(false) // it's the year's doing, not the visitor's
+		holdStill(false)
+		expect(reducedMotion.value).toBe(false)
+	})
+
+	it('stays still whatever the visitor chose, and leaves their choice alone', async () => {
+		const { reducedMotion, prefersReducedMotion, holdStill, setReducedMotion } = await freshMedia()
+		setReducedMotion(false)
+		holdStill(true)
+		expect(reducedMotion.value).toBe(true)
+		expect(prefersReducedMotion.value).toBe(false)
+		expect(localStorage.getItem('motion')).toBe('full')
+		holdStill(false)
+		expect(reducedMotion.value).toBe(false)
 	})
 })
 

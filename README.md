@@ -34,6 +34,10 @@ yarn coverage    # the tests, plus a report of what they cover (in coverage/)
 | Reduced motion (system setting plus the footer switch) | `src/composables/media.ts` |
 | Microsoft Clarity (heatmaps, recordings, errors; no cookies, live site only) | `src/composables/tracking.ts`, with the footer note in `tracking` in `src/content.ts` |
 | My mustache and note in the browser's developer console | `src/devConsole.ts` (art) and `devConsole` in `src/content.ts` (words) |
+| The time machine in my footer, and the banner while it's in another year | `src/components/TimeMachine.vue`, `src/components/EraBanner.vue`, with the words in `timeMachine` in `src/content.ts` |
+| The time machine in my header, while the site's in another year | `src/components/HeaderTimeMachine.vue` |
+| Which year the site is dressed as | `src/composables/era.ts` |
+| How each year looks | `src/styles/eras/` (one stylesheet a year) |
 
 ## Sections
 
@@ -89,12 +93,13 @@ Any kind can be used as `<MustacheIcon kind="walrus" />` or
 ## The hunt
 
 Five cousins hide on my page, each with a different mustache. Every reveal is the same
-each time; nothing is random.
+each time; nothing is random. (In 1991 of the time machine they sit it out: a page with no
+pictures has no mustaches to find.)
 
 | Cousin | Where | How it's revealed |
 | --- | --- | --- |
 | The Handlebar | Behind the Work heading, peeking over the line above it | Its eyebrows always poke over the line. Hover over the heading (or tap it) and it pops up. It isn't behind a case study's card, since tapping a card opens the study. |
-| The Dalí | On my workbench shelf, in Experience | Only its eyes show in the dark. Pull the lamp cord (or click the lamp) and there it is. |
+| The Dalí | On my workbench shelf, in Experience | Only its eyes show in the dark. Pull the lamp cord (or click the lamp) and there it is: turning the light on is enough to find it. Hide them all again and the light goes out. |
 | The Pencil | On the top line of my facts in About, above "Columbia, SC" | Keep that line on screen and it rises slowly over it, fully up after three seconds. Scroll it away and it ducks back under (it's clipped at the line, so nothing shows while it's down). |
 | The Horseshoe | Behind the dark card in Say hello | A whisker always pokes out. Hover over the card (or tap it) and it leans out. |
 | The Walrus | On the footer line | Always there, asleep. Click to wake it. |
@@ -141,16 +146,95 @@ A hiding spot of a new kind can use `useCousin(id)` from `composables/cousin.ts`
 handles being found, the mood, the twirl and the label. The component only has to decide
 how the cousin hides.
 
+## The time machine
+
+At the bottom of my footer is a little timeline of years: **1991**, **1996**, **2003**, **2010**,
+**2014** and **Today**. Pick one and the whole site is dressed as it might have looked then. It's a
+reminder of where the web came from, and of how much fun it was.
+
+Each year has its own look and its own layout, so things sit where they would have then:
+
+| Year | The look | The layout |
+| --- | --- | --- |
+| 1991 | The first web page: plain HTML, black Times on white, blue underlined links, and no pictures, so no portrait wall and no hunt | None at all. Everything runs edge to edge, 8px in from the window, the way the browser draws a page with no CSS. Buttons are links, and the time machine is a row of them, always showing in the header. |
+| 1996 | The first homepages: grey, Times, bevelled buttons, blue links, an under-construction sign, a hit counter | A column about 800px wide in the middle of the window. Only the masthead is centred (my name, `[ bracketed ]` links, then the year and the counter), and it scrolls away with the page. After that it reads like a document, down the left, with an etched rule over each section and pictures beside their words. Work is a table of rows. |
+| 2003 | The wild web: polka dots, Comic Sans, rainbow borders, WordArt, stickers, wiggling buttons | A page in a box on the tiled background, with my links down a sidebar of big buttons (on wide screens; narrower ones keep the bar across the top) |
+| 2010 | Skeuomorphism: linen, stitched leather, wooden frames, legal pads, glossy gel buttons | A sheet of paper on the linen, the header a strap across it, headings on ribbons that wrap round its edges, my work as taped-on polaroids, my portraits hung crooked |
+| 2014 | Flat design: bold flat colour, thin Lato, long shadows, Metro tiles, an iOS 7 switch | One long page of full-width bands, everything centred, my portraits in a single row of tiles, and a dark footer |
+
+While the site is in another year, the header has a time machine too: a button with the year
+on it (`HeaderTimeMachine.vue`) that opens the same timeline, so you can hop between years
+without scrolling to the bottom. Back in today it goes away. A year from before there were
+buttons to press (`openTimeline` in `content.ts`, so far only 1991) shows the timeline itself
+instead.
+
+Nothing on the page is rebuilt. `setEra()` in `composables/era.ts` puts the year on the page
+as `<html data-era="2003">`, and that year's stylesheet takes it from there. The trip is kept
+in sessionStorage, so it lasts for the visit (onto a case study and back) and the next visit
+starts from today. Where the browser can, the old look cross-fades into the new one.
+
+So the years can restyle everything from a few places, my styles share some tokens and
+classes:
+
+- **Tokens** in `main.css`: `--line` (border width), `--radius-small`, `--radius`,
+  `--radius-large` and `--radius-round`, and `--focus-width` and `--focus-style` for focus
+  rings, alongside the colours and fonts. Components use these rather than their own numbers.
+- **`.display`** on anything set in the display font (headings, my name, the big numbers), and
+  **`.chip`** on the little tag pills.
+
+Everything else a year wants to change, it reaches with an ordinary selector, layout
+included: 2003 makes `#app` a grid to put the header in a sidebar, 2010 makes `<main>` the
+sheet of paper. The year stylesheets load after the components, and `:root[data-era]`
+outweighs a scoped class, so a year's rule wins without `!important`.
+
+1991 goes the other way. It sends everything inside `#app` back to the browser's own
+stylesheet with `all: revert`, which is exactly how a page with no CSS looks, then puts back
+only what keeps the page working: buttons drawn as links, and a time machine you can still
+use. Everything to do with the hunt is hidden, cousins, wall, counter and all.
+
+Each year's stylesheet is one `:root[data-era='<year>'] { … }` block with its rules nested
+inside it. That's CSS's own nesting, no Sass needed: browsers read it, and the build flattens it
+for the older ones the site supports. Animations are the exception: `@keyframes` can't sit inside
+a rule, so they go after the block.
+
+The page changes height from year to year, so `setEra()` takes an `anchor` to keep in place
+on screen: the time machine itself in the footer, whatever's in the middle of the window in
+the header. It puts it back once more when a year's fonts arrive, the first time it's visited.
+
+To add a year:
+
+1. Add its id to `EraId` in `src/types.ts`.
+2. Give it a name and a note in `timeMachine.eras` in `content.ts`, in order (oldest first).
+   Add `still: true` if its pages should have no motion at all, and `openTimeline: true` if
+   the header should show the timeline rather than a button.
+3. Write `src/styles/eras/<year>.css`, and `@import` it in `src/styles/eras/index.css`.
+   Put every rule inside one `:root[data-era='<year>'] { … }` block, and start every
+   `@keyframes` name with `era-<year>-` (outside the block), so nothing leaks into today or
+   another year. `src/styles/eras.test.ts` checks all of that.
+4. Hold it to the same accessibility bar as today (below): contrast in light and dark, a focus
+   ring you can see, and still under `:root.reduce-motion`. Anything that blinks stops after
+   a few seconds. Moving things around is fine, but keep them in the page's order (no
+   swapping columns), so the order you read in is the order you tab in. Check it at 320px:
+   nothing may stick out past the window.
+
+A year's fonts come from [Fontsource](https://fontsource.org) like mine, and the browser only
+downloads them once someone visits that year.
+
 ## Accessibility
 
-I aim for WCAG 2.2 AA, checked with axe in light and dark mode and at 320px wide.
+I aim for WCAG 2.2 AA, checked with axe in light and dark mode and at 320px wide, in every
+year of the time machine as well as today.
 
 - Everything works with the keyboard, including the hunt. The Pencil sits just before my
   facts in About, so it's next in the tab order while it's up.
 - Motion follows the system's reduced-motion setting, and the **Reduce motion** switch in my
   footer stills every blink, breath and wiggle (WCAG 2.2.2). Components hook in with
   `:root.reduce-motion .thing { ... }` in CSS or `reducedMotion` from `composables/media.ts`.
-- Focus rings use `--focus`. Anything on a dark or inverted surface (the Say hello card, the
+  1991 and 1996 have no motion at all (`still` in `content.ts`): pages from then never moved,
+  and blinking eyes on them looked uncanny. That leaves the switch alone, which only ever shows
+  and changes the visitor's own setting (`prefersReducedMotion`), and the cross-fade there and
+  back follows that setting too.
+- Focus rings use `--focus`, `--focus-width` and `--focus-style`. Anything on a dark or inverted surface (the Say hello card, the
   toast) sets its own. Buttons drawn as something else (a mustache, a frame) use the
   `.bare-button` class, which keeps the focus ring.
 - Small text needs 4.5:1, large text and UI parts 3:1. `--ink-soft` and `--red-text` are
@@ -193,6 +277,8 @@ in jsdom. Each one sits next to what it tests (`HidingStache.vue` → `HidingSta
   generator.
 - **`App.test.ts`** mounts the whole page and checks every cousin is hidden exactly once.
 - **`src/caseStudies/caseStudies.test.ts`** holds every case study to the format (see Case studies).
+- **`src/styles/eras.test.ts`** reads the time machine's stylesheets and checks each one only
+  styles the page in its own year (see The time machine).
 
 jsdom has no `IntersectionObserver` or `matchMedia`, so `src/test/browser.ts` fakes them, and
 a test can drive them: `intersect(el)` scrolls something into view, `setMedia(MEDIA.narrow,

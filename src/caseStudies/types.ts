@@ -33,7 +33,7 @@ export type StoryPart = 'goal' | 'decision' | 'challenge' | 'process' | 'setback
 /** One section of a case study's story. */
 export interface StorySection {
 	part: StoryPart
-	/** Its heading. Says what happened, not which part it is: "Prove it, don’t debate it". */
+	/** Its heading. Says what happened, not which part it is: "Prove it, don't debate it". */
 	heading: string
 	/** The story itself. Keep them short: two to four sentences each. */
 	paragraphs: string[]

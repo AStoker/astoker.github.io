@@ -1,0 +1,8 @@
+/* The years my time machine can visit, each in its own file. Every rule in a year's file sits
+   inside one :root[data-era='<year>'] block, so it only applies while my site is in that year
+   (eras.test.ts checks). A new year needs a line here too. */
+@import './1991.css';
+@import './1996.css';
+@import './2003.css';
+@import './2010.css';
+@import './2014.css';

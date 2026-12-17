@@ -18,7 +18,7 @@ export const flyIsland: CaseStudy = {
 	tags: ['Unity and C#', 'Testing', 'Building with AI'],
 	cover: picture(
 		'cover.webp',
-		'A small drone flying down a toy airfield’s runway toward a giant yellow ring, with rainbow-striped arches further on.',
+		"A small drone flying down a toy airfield's runway toward a giant yellow ring, with rainbow-striped arches further on.",
 	),
 	shareImage: '/work/fly-island/og.jpg',
 
@@ -36,8 +36,8 @@ export const flyIsland: CaseStudy = {
 			part: 'goal',
 			heading: 'Fun for kids, real enough for grown-ups',
 			paragraphs: [
-				'I fly a DJI Flip, and I wanted my kids to be able to learn too. A real drone is an expensive place to learn, though: one wrong stick and it’s in a tree.',
-				'The drone simulators I found didn’t help much. Most of them cost money. Very few worked with a DJI remote, let alone an ordinary game controller like a Backbone. And almost all of them are racing trainers for people who already fly, with plain worlds and nothing for a kid to do.',
+				"I fly a DJI Flip, and I wanted my kids to be able to learn too. A real drone is an expensive place to learn, though: one wrong stick and it's in a tree.",
+				"The drone simulators I found didn't help much. Most of them cost money. Very few worked with a DJI remote, let alone an ordinary game controller like a Backbone. And almost all of them are racing trainers for people who already fly, with plain worlds and nothing for a kid to do.",
 				'I wanted a free way for anyone to learn, with whatever controller they had. So I set out to make one, with two goals that pull against each other. It had to be fun enough that my kids would choose to play it, and true enough to the real controls that an adult could practice on it. Every decision after that came back to those two.',
 			],
 			figures: [
@@ -50,14 +50,14 @@ export const flyIsland: CaseStudy = {
 		},
 		{
 			part: 'decision',
-			heading: 'Prove it, don’t debate it',
+			heading: "Prove it, don't debate it",
 			paragraphs: [
-				'I started where you’d expect for an iPhone app: Swift, with Apple’s RealityKit drawing the 3D world. The phone got hot, and I couldn’t control enough of how things were drawn, so that same day I swapped in a renderer of my own, built on Metal, the iPhone’s graphics layer. It drew a real canyon from real elevation data, and it looked good.',
+				"I started where you'd expect for an iPhone app: Swift, with Apple's RealityKit drawing the 3D world. The phone got hot, and I couldn't control enough of how things were drawn, so that same day I swapped in a renderer of my own, built on Metal, the iPhone's graphics layer. It drew a real canyon from real elevation data, and it looked good.",
 				'It also raised a bigger question: was I building a drone game, or a game engine? I had Claude lay the options out side by side (my own renderer, Unity, Unreal and Godot) by cost, track record on iPhone, tools and licensing. Then, instead of choosing on paper, we tried it: a quick Unity prototype with the same canyon. By the next day it was flying in the iPhone Simulator, and that prototype became the app.',
 				'One earlier choice made the switch cheap. The flight physics were plain code with nothing tying them to the screen, so they moved over to C# in a day, tests and all.',
 			],
 			tradeoff:
-				'I gave up owning every line of the renderer, and got a real editor, years of mobile tuning and a huge library of ready-made models. For a game that’s all about places to fly, the tools to build places mattered more.',
+				"I gave up owning every line of the renderer, and got a real editor, years of mobile tuning and a huge library of ready-made models. For a game that's all about places to fly, the tools to build places mattered more.",
 			figures: [
 				picture(
 					'metal.webp',
@@ -72,12 +72,12 @@ export const flyIsland: CaseStudy = {
 			part: 'decision',
 			heading: 'Toys on top, the real thing underneath',
 			paragraphs: [
-				'Nine days in, I had a real canyon and a granite valley full of waterfalls. They were beautiful, and they were empty. Kids don’t want scenery. They want things to fly through and things to find.',
+				"Nine days in, I had a real canyon and a granite valley full of waterfalls. They were beautiful, and they were empty. Kids don't want scenery. They want things to fly through and things to find.",
 				'So I changed direction. I saved the realistic version and started over on a toy island: round hills, beaches, an airfield, bouncy castles and a giant inflatable duck. Block Island came next, a castle built from giant toy bricks, with a dragon and a king to find. The waterfall valley was cut, the app got a new name, and Horseshoe Bend stayed on as the one real place.',
-				'What didn’t change is underneath. The camera drone flies like my Flip, using DJI’s published numbers: it holds its height, stops and hovers when you let go, and has the same Cine, Normal and Sport speeds. The toys get kids to pick it up. The controls are what they learn.',
+				"What didn't change is underneath. The camera drone flies like my Flip, using DJI's published numbers: it holds its height, stops and hovers when you let go, and has the same Cine, Normal and Sport speeds. The toys get kids to pick it up. The controls are what they learn.",
 			],
 			tradeoff:
-				'I threw away work that looked great. But a beautiful game nobody wants to play doesn’t meet either goal.',
+				"I threw away work that looked great. But a beautiful game nobody wants to play doesn't meet either goal.",
 			figures: [
 				picture(
 					'home-before.webp',
@@ -100,7 +100,7 @@ export const flyIsland: CaseStudy = {
 			points: [
 				{
 					title: 'Rings',
-					body: 'A path to follow for a kid, a score to beat for an adult. Finishing earns bronze; a fast, clean run earns silver or gold. The first course is wide and low around the airfield, for someone who’s never flown.',
+					body: "A path to follow for a kid, a score to beat for an adult. Finishing earns bronze; a fast, clean run earns silver or gold. The first course is wide and low around the airfield, for someone who's never flown.",
 				},
 				{
 					title: 'Photo safari',
@@ -108,7 +108,7 @@ export const flyIsland: CaseStudy = {
 				},
 				{
 					title: 'A racing drone',
-					body: 'For grown-ups learning to fly a racing (FPV) drone, there’s a second aircraft that flies like one, with Angle, Horizon and Acro modes and a gate race to time yourself on.',
+					body: "For grown-ups learning to fly a racing (FPV) drone, there's a second aircraft that flies like one, with Angle, Horizon and Acro modes and a gate race to time yourself on.",
 				},
 				{
 					title: 'Any controller',
@@ -118,7 +118,7 @@ export const flyIsland: CaseStudy = {
 			figures: [
 				picture(
 					'safari.webp',
-					'A drone hovering in Block Island’s brick courtyard in front of the king, with a count of photos and stars along the top.',
+					"A drone hovering in Block Island's brick courtyard in front of the king, with a count of photos and stars along the top.",
 					'Photo safari on Block Island: get the king in frame and press the shutter.',
 				),
 				picture(
@@ -132,8 +132,8 @@ export const flyIsland: CaseStudy = {
 			part: 'challenge',
 			heading: 'Reading a remote nobody documents',
 			paragraphs: [
-				'DJI doesn’t publish how its RC-N3 remote talks to a phone, so I built a small diagnostics app to find out: plug the remote in over USB-C, move one control at a time, and compare the bytes that come back.',
-				'It took two days of careful experiments, each finding marked as confirmed or still a guess. Now it reads every stick, the gimbal dial, the mode switch and the buttons 50 to 60 times a second, about 10 milliseconds behind your thumbs. That code is its own package, which the game builds in, and it’s public on GitHub.',
+				"DJI doesn't publish how its RC-N3 remote talks to a phone, so I built a small diagnostics app to find out: plug the remote in over USB-C, move one control at a time, and compare the bytes that come back.",
+				"It took two days of careful experiments, each finding marked as confirmed or still a guess. Now it reads every stick, the gimbal dial, the mode switch and the buttons 50 to 60 times a second, about 10 milliseconds behind your thumbs. That code is its own package, which the game builds in, and it's public on GitHub.",
 			],
 		},
 		{
@@ -141,7 +141,7 @@ export const flyIsland: CaseStudy = {
 			heading: 'Building with Claude, and checking everything',
 			paragraphs: [
 				'I came into this knowing the web, not Unity, C# or how an iPhone talks to accessories. I built it with Claude as my pair programmer. I decided what to build and how it should feel, made the calls and flew every test, and Claude wrote most of the code.',
-				'That made checking the real job. AI writes code fast, but it’s only as good as the way you check it, so the project is built around ways to know it works.',
+				"That made checking the real job. AI writes code fast, but it's only as good as the way you check it, so the project is built around ways to know it works.",
 			],
 			points: [
 				{
@@ -150,7 +150,7 @@ export const flyIsland: CaseStudy = {
 				},
 				{
 					title: 'An autopilot',
-					body: 'A robot pilot flies every rings course and race. If it can’t finish, the course is broken, and its best times set where silver and gold begin.',
+					body: "A robot pilot flies every rings course and race. If it can't finish, the course is broken, and its best times set where silver and gold begin.",
 				},
 				{
 					title: 'Recorded flights',
@@ -177,22 +177,22 @@ export const flyIsland: CaseStudy = {
 			part: 'setback',
 			heading: 'What went wrong',
 			paragraphs: [
-				'The phone got hot. The first builds warmed it up fast, and nobody wants to hand a kid a hot phone. There was no single fix: now the game checks the phone’s temperature once a second and steps down the detail, shadows and frame rate as it warms, then climbs back as it cools.',
+				"The phone got hot. The first builds warmed it up fast, and nobody wants to hand a kid a hot phone. There was no single fix: now the game checks the phone's temperature once a second and steps down the detail, shadows and frame rate as it warms, then climbs back as it cools.",
 				'Some bugs only show up on screen. One left the ground painted in a single texture, because the paint went onto a copy that was never saved. No test caught that one. Looking did.',
-				'And I threw work away. The waterfall valley was built, rebuilt and then cut, along with a practice field. It stung a little, but it’s the lesson from the potter’s wheel: a pot that collapses makes the next one better, and the game is better without them.',
+				"And I threw work away. The waterfall valley was built, rebuilt and then cut, along with a practice field. It stung a little, but it's the lesson from the potter's wheel: a pot that collapses makes the next one better, and the game is better without them.",
 			],
 		},
 		{
 			part: 'result',
 			heading: 'Where it landed',
 			paragraphs: [
-				'Fly Island is in beta on TestFlight, Apple’s way of sharing an app before it’s in the App Store. My kids fly it for fun, and they’ve learned real drone controls along the way. For grown-ups it’s real practice: the same stick layouts, the same speed modes, even the same remote.',
+				"Fly Island is in beta on TestFlight, Apple's way of sharing an app before it's in the App Store. My kids fly it for fun, and they've learned real drone controls along the way. For grown-ups it's real practice: the same stick layouts, the same speed modes, even the same remote.",
 			],
 			numbers: [
 				{ value: '5 weeks', label: 'from the first line of code to the first beta' },
 				{ value: '188', label: 'automated tests' },
 				{ value: '3', label: 'ways to fly it: touch, a game controller or a real remote' },
-				{ value: '~10 ms', label: 'from the remote’s sticks to the game' },
+				{ value: '~10 ms', label: "from the remote's sticks to the game" },
 			],
 			figures: [
 				picture(
@@ -204,7 +204,7 @@ export const flyIsland: CaseStudy = {
 		},
 		{
 			part: 'next',
-			heading: 'What I’d do next',
+			heading: "What I'd do next",
 			paragraphs: [
 				'Hand it to more kids and watch where they get stuck. Add a flight school, with short lessons from first takeoff to a full course, and a ghost of your best run to race against. Then decide whether it belongs on the App Store.',
 			],

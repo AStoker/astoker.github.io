@@ -38,7 +38,7 @@ describe.each(caseStudies.map((study) => [study.title, study] as const))('%s', (
 		expect(caseStudies.filter((other) => other.slug === study.slug)).toHaveLength(1)
 	})
 
-	it('tells its story in order: a goal first, at least one decision, a result, then what’s next', () => {
+	it("tells its story in order: a goal first, at least one decision, a result, then what's next", () => {
 		const parts = study.story.map((section) => section.part)
 		expect(parts[0]).toBe('goal')
 		expect(parts).toContain('decision')
@@ -76,7 +76,7 @@ describe.each(caseStudies.map((study) => [study.title, study] as const))('%s', (
 describe('finding a case study from its address', () => {
 	const [first] = caseStudies
 
-	it('knows each study’s page and number', () => {
+	it("knows each study's page and number", () => {
 		expect(studyPath(first)).toBe(`/work/${first.slug}/`)
 		expect(studyNumber(first)).toBe('01')
 	})
@@ -86,7 +86,7 @@ describe('finding a case study from its address', () => {
 		expect(studyAt(`/work/${first.slug}`)).toBe(first)
 	})
 
-	it('is null on my home page and on addresses that aren’t a study', () => {
+	it("is null on my home page and on addresses that aren't a study", () => {
 		expect(studyAt('/')).toBeNull()
 		expect(studyAt('/work/')).toBeNull()
 		expect(studyAt('/work/no-such-thing/')).toBeNull()

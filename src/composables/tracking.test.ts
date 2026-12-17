@@ -23,7 +23,7 @@ describe('Clarity on the live site', () => {
 		expect(Clarity.consentV2).toHaveBeenCalledWith({ ad_Storage: 'denied', analytics_Storage: 'denied' })
 	})
 
-	it('stops when switched off mid-visit, and doesn’t start twice when switched back on', async () => {
+	it("stops when switched off mid-visit, and doesn't start twice when switched back on", async () => {
 		startLive()
 		setTracking(false)
 		await nextTick()
@@ -41,7 +41,7 @@ describe('Clarity on the live site', () => {
 		expect(Clarity.init).not.toHaveBeenCalled()
 	})
 
-	it('forgets being switched off once it’s switched back on', () => {
+	it("forgets being switched off once it's switched back on", () => {
 		setTracking(false)
 		setTracking(true)
 		expect(localStorage.getItem('tracking')).toBeNull()

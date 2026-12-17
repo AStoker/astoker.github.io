@@ -6,7 +6,7 @@ import { useFakeClock, wait, withSetup } from '../test/helpers'
 beforeEach(useFakeClock)
 
 describe('useCousin', () => {
-	it('names itself for screen readers, before and after it’s found', () => {
+	it("names itself for screen readers, before and after it's found", () => {
 		const { result } = withSetup(() => useCousin('handlebar'))
 		expect(result.label.value).toBe('Someone is hiding here. Click to find them.')
 		hunt.find('handlebar')
@@ -46,7 +46,7 @@ describe('useCousin', () => {
 		expect(result.reacting.value).toBe(false)
 	})
 
-	it('isn’t reacting while left alone', () => {
+	it("isn't reacting while left alone", () => {
 		const { result } = withSetup(() => useCousin('dali'))
 		expect(result.reacting.value).toBe(false)
 	})

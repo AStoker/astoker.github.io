@@ -2,6 +2,7 @@
 // A case study's own page, at /work/<slug>/. Every study follows the same outline (see
 // src/caseStudies/types.ts): the story on the right, a small label on the left saying
 // which part of it you're reading.
+import EraBanner from './EraBanner.vue'
 import SiteHeader from './SiteHeader.vue'
 import SiteFooter from './SiteFooter.vue'
 import { caseStudies, studyNumber, studyPath, type CaseStudy, type StorySection } from '../caseStudies'
@@ -22,17 +23,18 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 
 <template>
 	<a class="skip-link" href="#main">{{ nav.skipLink }}</a>
+	<EraBanner />
 	<SiteHeader home="/" here="work" />
 	<main id="main">
 		<article class="study" aria-labelledby="study-title">
 			<header class="container intro">
 				<a class="back" href="/#work"><span class="back-arrow" aria-hidden="true">←</span> {{ words.back }}</a>
 				<p class="eyebrow">{{ work.slotLabel }} {{ studyNumber(study) }}</p>
-				<h1 id="study-title" class="title">{{ study.title }}</h1>
-				<p class="what">{{ study.what }}</p>
+				<h1 id="study-title" class="title display">{{ study.title }}</h1>
+				<p class="what display">{{ study.what }}</p>
 				<p class="lede">{{ study.summary }}</p>
 				<ul class="tags" :aria-label="words.tagsLabel">
-					<li v-for="tag in study.tags" :key="tag">{{ tag }}</li>
+					<li v-for="tag in study.tags" :key="tag" class="chip">{{ tag }}</li>
 				</ul>
 			</header>
 
@@ -75,7 +77,7 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 				>
 					<p class="part-label">{{ labels[i] }}</p>
 					<div class="part-body">
-						<h2 :id="`part-${i}`" class="part-title">{{ section.heading }}</h2>
+						<h2 :id="`part-${i}`" class="part-title display">{{ section.heading }}</h2>
 						<p v-for="(paragraph, j) in section.paragraphs" :key="j" class="paragraph">{{ paragraph }}</p>
 
 						<ul v-if="section.points" class="points">
@@ -92,7 +94,7 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 
 						<ul v-if="section.numbers" class="numbers">
 							<li v-for="number in section.numbers" :key="number.label">
-								<span class="number">{{ number.value }}</span>
+								<span class="number display">{{ number.value }}</span>
 								<span class="number-label">{{ number.label }}</span>
 							</li>
 						</ul>
@@ -117,7 +119,7 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 			</div>
 
 			<section class="container end" aria-labelledby="end-title">
-				<h2 id="end-title" class="end-title">{{ words.end.title }}</h2>
+				<h2 id="end-title" class="end-title display">{{ words.end.title }}</h2>
 				<p class="end-body">{{ words.end.body }}</p>
 				<div class="actions">
 					<a class="btn btn-solid" href="/#contact">{{ words.end.contact }}</a>
@@ -145,7 +147,7 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 	margin-bottom: clamp(16px, 3vw, 32px);
 	font-weight: 600;
 	text-decoration: none;
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 .back:hover {
@@ -179,7 +181,6 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 
 .title {
 	margin: 10px 0 0;
-	font-family: var(--font-display);
 	font-size: clamp(3rem, 9vw, 6.5rem);
 	font-weight: 560;
 	line-height: 0.95;
@@ -189,7 +190,6 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 
 .what {
 	margin: 12px 0 0;
-	font-family: var(--font-display);
 	font-size: clamp(1.25rem, 2.4vw, 1.6rem);
 	font-style: italic;
 	color: var(--ink-soft);
@@ -212,24 +212,13 @@ document.title = `${study.title} · ${profile.firstName} ${profile.lastName}`
 	list-style: none;
 }
 
-.tags li {
-	padding: 3px 10px;
-	font-family: var(--font-mono);
-	font-size: 0.72rem;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	color: var(--ink-soft);
-	border: 1.5px solid var(--rule-strong);
-	border-radius: 999px;
-}
-
 /* ---------- Pictures ---------- */
 
 .frame {
 	overflow: hidden;
 	background: var(--paper-raised);
-	border: 1.5px solid var(--ink);
-	border-radius: 16px;
+	border: var(--line) solid var(--ink);
+	border-radius: var(--radius);
 }
 
 .frame img {
@@ -259,8 +248,8 @@ figcaption {
 	margin-top: clamp(24px, 4vw, 40px);
 	padding: clamp(20px, 3vw, 28px);
 	background: var(--paper-raised);
-	border: 1.5px solid var(--ink);
-	border-radius: 16px;
+	border: var(--line) solid var(--ink);
+	border-radius: var(--radius);
 }
 
 .glance dl {
@@ -310,12 +299,11 @@ figcaption {
 
 .part {
 	padding-block: clamp(28px, 4vw, 44px);
-	border-top: 1.5px solid var(--rule);
+	border-top: var(--line) solid var(--rule);
 }
 
 .part-title {
 	margin: 8px 0 0;
-	font-family: var(--font-display);
 	font-size: clamp(1.75rem, 3.6vw, 2.6rem);
 	font-weight: 560;
 	line-height: 1.08;
@@ -386,7 +374,7 @@ figcaption {
 	padding: 16px 20px 18px;
 	border-left: 4px solid var(--red);
 	background: var(--paper-raised);
-	border-radius: 0 12px 12px 0;
+	border-radius: 0 min(var(--radius), 12px) min(var(--radius), 12px) 0;
 }
 
 .tradeoff p {
@@ -411,11 +399,10 @@ figcaption {
 	flex-direction: column;
 	gap: 4px;
 	padding-top: 12px;
-	border-top: 1.5px solid var(--ink);
+	border-top: var(--line) solid var(--ink);
 }
 
 .number {
-	font-family: var(--font-display);
 	font-size: clamp(2.2rem, 4.4vw, 3.2rem);
 	font-weight: 560;
 	line-height: 1;
@@ -450,13 +437,12 @@ figcaption {
 .end-title {
 	margin: 0;
 	padding-top: 20px;
-	font-family: var(--font-display);
 	font-size: clamp(2rem, 4.5vw, 3.2rem);
 	font-weight: 560;
 	line-height: 1;
 	letter-spacing: -0.025em;
 	font-variation-settings: var(--display-axes), 'opsz' 144;
-	border-top: 1.5px solid var(--ink);
+	border-top: var(--line) solid var(--ink);
 }
 
 .end-body {
