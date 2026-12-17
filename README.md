@@ -205,8 +205,8 @@ To add a year:
 
 1. Add its id to `EraId` in `src/types.ts`.
 2. Give it a name and a note in `timeMachine.eras` in `content.ts`, in order (oldest first).
-   Add `still: true` if its pages should hold still unless the visitor turns motion back on,
-   and `openTimeline: true` if the header should show the timeline rather than a button.
+   Add `still: true` if its pages should have no motion at all, and `openTimeline: true` if
+   the header should show the timeline rather than a button.
 3. Write `src/styles/eras/<year>.css`, and `@import` it in `src/styles/eras/index.css`.
    Put every rule inside one `:root[data-era='<year>'] { … }` block, and start every
    `@keyframes` name with `era-<year>-` (outside the block), so nothing leaks into today or
@@ -230,10 +230,10 @@ year of the time machine as well as today.
 - Motion follows the system's reduced-motion setting, and the **Reduce motion** switch in my
   footer stills every blink, breath and wiggle (WCAG 2.2.2). Components hook in with
   `:root.reduce-motion .thing { ... }` in CSS or `reducedMotion` from `composables/media.ts`.
-  1991 and 1996 reduce motion on their own (`still` in `content.ts`): pages from then never
-  moved, and blinking eyes on them looked uncanny. A visitor who has used the switch still
-  gets their choice there, and the cross-fade there and back follows their setting, not the
-  year's.
+  1991 and 1996 have no motion at all (`still` in `content.ts`): pages from then never moved,
+  and blinking eyes on them looked uncanny. That leaves the switch alone, which only ever shows
+  and changes the visitor's own setting (`prefersReducedMotion`), and the cross-fade there and
+  back follows that setting too.
 - Focus rings use `--focus`, `--focus-width` and `--focus-style`. Anything on a dark or inverted surface (the Say hello card, the
   toast) sets its own. Buttons drawn as something else (a mustache, a frame) use the
   `.bare-button` class, which keeps the focus ring.

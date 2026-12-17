@@ -147,10 +147,13 @@ describe('the oldest years', () => {
 		expect(reducedMotion.value).toBe(false)
 	})
 
-	it('move again if the visitor turns the switch off', async () => {
-		const { setEra, reducedMotion, setReducedMotion } = await fresh()
-		await setEra('1996')
+	it('stay still even with the switch off, and leave the switch as it was', async () => {
+		const { setEra, reducedMotion, prefersReducedMotion, setReducedMotion } = await fresh()
 		setReducedMotion(false)
+		await setEra('1996')
+		expect(reducedMotion.value).toBe(true)
+		expect(prefersReducedMotion.value).toBe(false)
+		await setEra('2003')
 		expect(reducedMotion.value).toBe(false)
 		await setEra('now')
 	})

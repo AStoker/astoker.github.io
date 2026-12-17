@@ -13,8 +13,8 @@ export const canHover = mediaRef('(hover: hover) and (pointer: fine)')
 export const narrowScreen = mediaRef('(max-width: 640px)')
 
 // Motion follows the system setting until the visitor flips the switch in my footer,
-// then their choice wins and is remembered. A few years of the time machine reduce it
-// whatever the system says, unless the visitor has made that choice.
+// then their choice wins and is remembered. A few years of the time machine have no motion
+// at all, whatever that setting is, and leave it alone.
 type MotionChoice = 'reduce' | 'full'
 const MOTION_KEY = 'motion'
 const systemReducedMotion = mediaRef('(prefers-reduced-motion: reduce)')
@@ -30,24 +30,24 @@ function loadMotionChoice(): MotionChoice | null {
 	}
 }
 
-/** Whether the visitor wants less motion: the switch in my footer if they've used it, else the system setting. */
+/**
+ * Whether the visitor wants less motion: the switch in my footer if they've used it, else the
+ * system setting. It's theirs alone, so it's what the switch shows.
+ */
 export const prefersReducedMotion = computed(() =>
 	motionChoice.value ? motionChoice.value === 'reduce' : systemReducedMotion.value,
 )
 
 /**
- * True when motion should be kept to a minimum: the visitor's own choice if they've used the
- * switch in my footer, otherwise the system setting, or always in a year that holds still.
- * While it's on, `<html>` has the `reduce-motion` class, so CSS can use
- * `:root.reduce-motion .thing { ... }`.
+ * True when motion should be kept to a minimum: whenever the visitor wants less of it, and
+ * always in a year that holds still. While it's on, `<html>` has the `reduce-motion` class, so
+ * CSS can use `:root.reduce-motion .thing { ... }`.
  */
-export const reducedMotion = computed(() =>
-	motionChoice.value ? motionChoice.value === 'reduce' : stillYear.value || systemReducedMotion.value,
-)
+export const reducedMotion = computed(() => stillYear.value || prefersReducedMotion.value)
 
 /**
  * For the time machine: the site is in a year whose pages never moved (`still` in content.ts),
- * so motion is reduced there unless the visitor has chosen otherwise.
+ * so there's no motion there at all. The visitor's own setting stays as it was.
  */
 export function holdStill(still: boolean) {
 	stillYear.value = still

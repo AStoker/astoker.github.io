@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import SiteFooter from './SiteFooter.vue'
-import { reducedMotion } from '../composables/media'
+import { reducedMotion, prefersReducedMotion } from '../composables/media'
+import { setEra } from '../composables/era'
 import { tracking } from '../composables/tracking'
 import { tracking as words } from '../content'
 import { press } from '../test/helpers'
@@ -16,6 +17,20 @@ describe('the Reduce motion switch', () => {
 		expect(toggle.attributes('aria-pressed')).toBe('true')
 		await press(toggle)
 		expect(reducedMotion.value).toBe(false)
+	})
+
+	it('shows the visitor’s own setting, even in a year that holds still', async () => {
+		await setEra('1996')
+		const wrapper = mount(SiteFooter, { attachTo: document.body })
+		const toggle = wrapper.find('.motion')
+		expect(reducedMotion.value).toBe(true) // the year is still
+		expect(toggle.attributes('aria-pressed')).toBe('false') // but the visitor hasn't asked for that
+		await press(toggle)
+		expect(prefersReducedMotion.value).toBe(true)
+		expect(toggle.attributes('aria-pressed')).toBe('true')
+		await press(toggle)
+		expect(prefersReducedMotion.value).toBe(false)
+		expect(reducedMotion.value).toBe(true) // still in 1996
 	})
 
 	it('shares the footer with the sleeping Walrus', () => {

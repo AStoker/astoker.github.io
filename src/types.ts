@@ -82,8 +82,8 @@ export interface Era {
 	/** A sentence or two about it, on the banner at the top of the page while it's on. */
 	note: string
 	/**
-	 * Pages from this year never moved, and animation on them looks uncanny, so motion is
-	 * reduced here unless the visitor has chosen otherwise with the switch in my footer.
+	 * Pages from this year never moved, and animation on them looks uncanny, so there's no
+	 * motion here at all. The Reduce motion switch in my footer is left as the visitor set it.
 	 */
 	still?: boolean
 	/**

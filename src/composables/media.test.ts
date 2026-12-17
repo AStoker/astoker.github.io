@@ -76,14 +76,15 @@ describe('a year that holds still', () => {
 		expect(reducedMotion.value).toBe(false)
 	})
 
-	it('lets the visitor’s own choice win', async () => {
-		const { reducedMotion, holdStill, setReducedMotion } = await freshMedia()
-		holdStill(true)
+	it('stays still whatever the visitor chose, and leaves their choice alone', async () => {
+		const { reducedMotion, prefersReducedMotion, holdStill, setReducedMotion } = await freshMedia()
 		setReducedMotion(false)
-		expect(reducedMotion.value).toBe(false)
-		setReducedMotion(true)
-		holdStill(false)
+		holdStill(true)
 		expect(reducedMotion.value).toBe(true)
+		expect(prefersReducedMotion.value).toBe(false)
+		expect(localStorage.getItem('motion')).toBe('full')
+		holdStill(false)
+		expect(reducedMotion.value).toBe(false)
 	})
 })
 

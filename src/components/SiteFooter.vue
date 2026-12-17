@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import NappingStache from './NappingStache.vue'
 import TimeMachine from './TimeMachine.vue'
 import { profile, footer, tracking as words } from '../content'
-import { reducedMotion, setReducedMotion } from '../composables/media'
+import { prefersReducedMotion, setReducedMotion } from '../composables/media'
 import { tracking, setTracking } from '../composables/tracking'
 
 const { walrus = true } = defineProps<{
@@ -35,8 +35,8 @@ const trackingNoteOpen = ref(false)
 				<button
 					type="button"
 					class="bare-button toggle motion"
-					:aria-pressed="reducedMotion ? 'true' : 'false'"
-					@click="setReducedMotion(!reducedMotion)"
+					:aria-pressed="prefersReducedMotion ? 'true' : 'false'"
+					@click="setReducedMotion(!prefersReducedMotion)"
 				>
 					<span class="switch" aria-hidden="true"><span class="knob" /></span>
 					{{ footer.motion }}
