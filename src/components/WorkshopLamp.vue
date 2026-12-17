@@ -4,8 +4,11 @@
 //
 // How it's revealed (always the same, nothing random):
 //   - Pull the lamp cord (or click the lamp) and the shelf lights up.
-//   - In the light it gets a fright, then settles. Clicking it counts as finding it.
+//   - The light is enough: turning it on finds the cousin, with a fright and then a happy
+//     twirl. After that it just gets a fright, then settles. It can still be clicked.
 //   - Pull the cord again and it's back in the dark.
+//   - Hide them all again (on my portrait wall) and the light goes out with it.
+import { watch } from 'vue'
 import StacheCharacter from './StacheCharacter.vue'
 import { useCousin } from '../composables/cousin'
 import { useReplay } from '../composables/timers'
@@ -22,20 +25,33 @@ const { id } = defineProps<{
 const lit = defineModel<boolean>('lit', { default: false })
 
 const { offClock } = experience
-const { cousin, label, mood, twirl, timers, onFound } = useCousin(id)
+const { cousin, found, label, mood, twirl, timers, onFound } = useCousin(id)
 const { playing: tugging, play: tug } = useReplay(450)
 
 function pull() {
 	timers.clear()
-	lit.value = !lit.value
+	// Decided here, not read back: with v-model the page holds the lamp, so `lit` doesn't
+	// change until the page has caught up
+	const on = !lit.value
+	lit.value = on
 	if (!reducedMotion.value) tug()
-	if (lit.value) {
+	if (!on) {
+		mood.value = 'idle'
+	} else if (!found.value) {
+		onFound() // whoever turned the light on has found it
+	} else {
 		mood.value = 'surprised'
 		timers.after(900, () => (mood.value = 'idle'))
-	} else {
-		mood.value = 'idle'
 	}
 }
+
+// Hiding them all again puts it back in the dark, as it was before anyone found it
+watch(found, (isFound) => {
+	if (isFound) return
+	timers.clear()
+	lit.value = false
+	mood.value = 'idle'
+})
 
 // Saw teeth along the bottom of the blade, from the tip back to the handle.
 const teeth = Array.from({ length: 13 }, (_, i) => {

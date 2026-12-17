@@ -99,7 +99,7 @@ pictures has no mustaches to find.)
 | Cousin | Where | How it's revealed |
 | --- | --- | --- |
 | The Handlebar | Behind the Work heading, peeking over the line above it | Its eyebrows always poke over the line. Hover over the heading (or tap it) and it pops up. It isn't behind a case study's card, since tapping a card opens the study. |
-| The Dalí | On my workbench shelf, in Experience | Only its eyes show in the dark. Pull the lamp cord (or click the lamp) and there it is. |
+| The Dalí | On my workbench shelf, in Experience | Only its eyes show in the dark. Pull the lamp cord (or click the lamp) and there it is: turning the light on is enough to find it. Hide them all again and the light goes out. |
 | The Pencil | On the top line of my facts in About, above "Columbia, SC" | Keep that line on screen and it rises slowly over it, fully up after three seconds. Scroll it away and it ducks back under (it's clipped at the line, so nothing shows while it's down). |
 | The Horseshoe | Behind the dark card in Say hello | A whisker always pokes out. Hover over the card (or tap it) and it leans out. |
 | The Walrus | On the footer line | Always there, asleep. Click to wake it. |
