@@ -44,6 +44,7 @@ import { profile, hero, resume } from '../content'
 
 .kicker {
 	margin: 0 0 20px;
+	text-wrap: balance; /* on a narrow phone, two even lines rather than "SC" on its own */
 }
 
 .name {

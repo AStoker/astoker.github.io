@@ -72,6 +72,7 @@ import { about } from '../content'
 }
 
 .fact dt {
+	white-space: nowrap; /* "Day job", not "Day" over "job" on a phone */
 	font-family: var(--font-mono);
 	font-size: 0.78rem;
 	letter-spacing: 0.06em;

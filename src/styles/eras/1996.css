@@ -503,14 +503,6 @@
 		}
 	}
 
-	/* On a phone the links still fold into the Menu button, which opens under it, centred */
-	@media (max-width: 540px) {
-		.site-header .nav ul {
-			right: 50%;
-			transform: translateX(50%);
-		}
-	}
-
 	/* Hello on the left, and my picture beside it on the right */
 	.hero {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 300px);

@@ -373,14 +373,20 @@ onBeforeUnmount(() => {
 		transform: translateY(-6px) rotate(-45deg);
 	}
 
+	/* The links open right across, under the header (like the time machine's panel), so they
+	   always fit, wherever the Menu button lands */
+	.nav {
+		position: static;
+	}
+
 	.nav ul {
 		display: none;
 		position: absolute;
-		top: calc(100% + 16px);
-		right: 0;
+		top: calc(100% + 8px);
+		left: 12px;
+		right: 12px;
 		flex-direction: column;
 		gap: 2px;
-		min-width: 210px;
 		padding: 8px;
 		background: var(--paper-raised);
 		border: var(--line) solid var(--ink);

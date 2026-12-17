@@ -178,6 +178,13 @@
 		border-bottom: 4px solid var(--yellow);
 		box-shadow: 0 4px 0 #1b1464;
 
+		/* The yellow counter is wide, so the narrowest phones close up the gaps to fit it */
+		@media (max-width: 360px) {
+			.inner {
+				gap: 6px;
+			}
+		}
+
 		/* Yellow, outlined all the way round in navy, so it reads on every part of the blue */
 		.brand-name {
 			font-size: 1.35rem;
@@ -231,6 +238,39 @@
 			border: 3px solid #1b1464;
 			box-shadow: 5px 5px 0 var(--yellow);
 		}
+
+		/* Between a phone and a laptop all four links are out, and this year's header is too
+		   bold for them and the counter: the year button keeps just its clock, my name steps
+		   aside (the mustache stays), and the gaps close up a little */
+		@media (min-width: 541px) and (max-width: 760px) {
+			.inner {
+				gap: 8px;
+			}
+
+			.nav ul {
+				gap: 12px;
+			}
+
+			.brand-name {
+				display: none;
+			}
+
+			.era-button {
+				min-width: 32px;
+				justify-content: center;
+				padding-inline: 6px;
+			}
+
+			/* Still read out with the button */
+			.era-year {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+		}
 	}
 
 	/* ---------- Sections: a rainbow line, and the title on a sticker ---------- */
@@ -249,6 +289,8 @@
 	.section-title {
 		justify-self: start;
 		margin-top: 6px;
+		/* A little smaller on a narrow phone, so "Experience ★" fits on one sticker */
+		font-size: clamp(min(2.2rem, 9.6vw), 5vw, 3.6rem);
 		padding: 0.06em 0.45em 0.14em;
 		color: #fff;
 		background: var(--blue);

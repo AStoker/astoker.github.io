@@ -37,6 +37,12 @@ const slots = Array.from({ length: Math.max(work.slots, caseStudies.length) }, (
 	list-style: none;
 }
 
+/* Never wider than their column, whatever a year does with the columns. Without it, Safari
+   leaves a card at its old width when the window gets narrower, past the edge of a phone. */
+.slots > li {
+	min-width: 0;
+}
+
 @media (max-width: 760px) {
 	.slots {
 		grid-template-columns: 1fr;

@@ -245,6 +245,39 @@
 			background-color: #4e3424;
 			border-color: #2a1a10;
 		}
+
+		/* Between a phone and a laptop all four links are out, and this year's header is too
+		   bold for them and the counter: the year button keeps just its clock, my name steps
+		   aside (the mustache stays), and the gaps close up a little */
+		@media (min-width: 541px) and (max-width: 760px) {
+			.inner {
+				gap: 8px;
+			}
+
+			.nav ul {
+				gap: 12px;
+			}
+
+			.brand-name {
+				display: none;
+			}
+
+			.era-button {
+				min-width: 32px;
+				justify-content: center;
+				padding-inline: 6px;
+			}
+
+			/* Still read out with the button */
+			.era-year {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+		}
 	}
 
 	/* ---------- Sections: an engraved line, and a little button for the number ---------- */
