@@ -9,8 +9,8 @@ import { press } from '../test/helpers'
 // The banner and the header after it, as the page has them.
 const Page = defineComponent(() => () => [h(EraBanner), h('header', [h('a', { href: '/', class: 'home' }, 'Home')])])
 
-describe('the time machine’s banner', () => {
-	it('isn’t there today', () => {
+describe("the time machine's banner", () => {
+	it("isn't there today", () => {
 		const wrapper = mount(EraBanner)
 		expect(wrapper.find('.era-banner').exists()).toBe(false)
 	})

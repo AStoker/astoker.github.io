@@ -2,6 +2,10 @@
 // The time machine: a little timeline of years to dress my site in, oldest first, with today
 // at the end. They're radio buttons underneath, so the arrow keys step through time. It sits
 // at the bottom of my footer, and in the header while the site is in another year.
+//
+// A radio group with a title, not a <fieldset> and <legend>: Safari puts a legend in the
+// fieldset's border whatever the styles say, so the title couldn't sit beside the timeline
+// there, and a year's line over the time machine ran through it.
 import { useId, useTemplateRef } from 'vue'
 import { timeMachine } from '../content'
 import { era, setEra } from '../composables/era'
@@ -30,13 +34,15 @@ const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.v
 </script>
 
 <template>
-	<fieldset
+	<div
 		ref="machine"
 		class="time-machine"
 		:class="{ compact }"
+		role="radiogroup"
+		:aria-labelledby="`${id}-title`"
 		:aria-describedby="compact ? undefined : `${id}-why`"
 	>
-		<legend class="kicker title">{{ timeMachine.title }}</legend>
+		<span :id="`${id}-title`" class="kicker title">{{ timeMachine.title }}</span>
 		<div class="stops" :style="{ '--stops': stops.length }">
 			<label v-for="stop in stops" :key="stop.id" class="stop">
 				<input
@@ -51,7 +57,7 @@ const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.v
 			</label>
 		</div>
 		<p v-if="!compact" :id="`${id}-why`" class="why">{{ timeMachine.why }}</p>
-	</fieldset>
+	</div>
 </template>
 
 <style scoped>
@@ -61,15 +67,6 @@ const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.v
 	align-items: center;
 	gap: 6px 20px;
 	min-width: 0;
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-/* Floated, so it lines up with the timeline like any other item instead of sitting in a border */
-.title {
-	float: left;
-	padding: 0;
 }
 
 /* The header's: the title over the timeline */

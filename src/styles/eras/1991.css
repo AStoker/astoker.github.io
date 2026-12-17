@@ -171,7 +171,7 @@
 				display: none; /* the links are all there, even on a phone */
 			}
 
-			.time-machine legend {
+			.time-machine .title {
 				float: left;
 				margin-right: 1ch;
 
@@ -182,17 +182,6 @@
 		}
 
 		/* ---------- The time machine: years as links, and the one you're in as plain text ---------- */
-
-		.time-machine {
-			min-inline-size: 0;
-			margin: 0;
-			padding: 0;
-			border: 0;
-
-			legend {
-				padding: 0;
-			}
-		}
 
 		.site-footer .time-machine {
 			margin-top: 1em;

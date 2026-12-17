@@ -130,17 +130,38 @@
 		border-color: rgb(0 0 0 / 0.55);
 	}
 
-	/* ---------- The banner: a note on a legal pad ---------- */
+	/* ---------- The banner: a note on a legal pad ----------
+	   Written on the lines: every line of the note is one rule tall, and the rules are moved
+	   down to start right under its first line, so each line of words sits on one. */
 
 	.era-banner {
+		--rule: 24px; /* from one line on the pad to the next */
+		--first-line: 12px; /* where the note starts, under the padding */
 		background-color: #fbf3c4;
-		background-image: repeating-linear-gradient(transparent 0 23px, rgb(90 140 190 / 0.35) 23px 24px);
+		background-image: linear-gradient(rgb(90 140 190 / 0.35) 0 1px, transparent 1px);
+		background-size: 100% var(--rule);
+		/* 18px down a 24px line is where 15px Helvetica's baseline falls */
+		background-position: 0 calc(var(--first-line) + 18px);
 		border-bottom: 1px solid #c9b97a;
 		box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
 
+		.inner {
+			padding-top: var(--first-line);
+		}
+
+		/* At the top, wherever the button is */
+		.text {
+			align-self: flex-start;
+			line-height: var(--rule);
+		}
+
+		/* Lobster's baseline sits lower in its line than Helvetica's, so it's nudged up onto
+		   the same rule */
 		.name {
+			position: relative;
+			top: -4px;
 			font-size: 1.5rem;
-			line-height: 1.2;
+			line-height: var(--rule);
 		}
 	}
 

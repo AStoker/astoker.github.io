@@ -11,8 +11,8 @@ function mountPage(which: CaseStudy = study) {
 	return mount(CaseStudyPage, { props: { study: which }, attachTo: document.body })
 }
 
-describe('a case study’s page', () => {
-	it('is titled with the study’s name, once', () => {
+describe("a case study's page", () => {
+	it("is titled with the study's name, once", () => {
 		const wrapper = mountPage()
 		expect(wrapper.findAll('h1').map((h) => h.text())).toEqual([study.title])
 		expect(document.title).toBe(`${study.title} · Andrew Stoker`)
@@ -25,7 +25,7 @@ describe('a case study’s page', () => {
 		expect(labels.filter((l) => l.startsWith('Decision'))).toEqual(
 			study.story.filter((s) => s.part === 'decision').map((_, i) => `Decision ${i + 1}`),
 		)
-		expect(labels.at(-1)).toBe('What’s next')
+		expect(labels.at(-1)).toBe("What's next")
 	})
 
 	it('gives every part a heading the section is named by', () => {

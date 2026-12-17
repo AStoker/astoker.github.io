@@ -6,7 +6,7 @@ import { caseStudies } from '../src/caseStudies'
 const INDEX = readFileSync('index.html', 'utf8') // tests run from the root of the repo
 const page = { title: 'Fly Island · Andrew', description: 'A “game” <for> kids & grown-ups', url: 'https://x.test/work/a/' }
 
-describe('a case study’s copy of index.html', () => {
+describe("a case study's copy of index.html", () => {
 	it('swaps in its own title and description, for the tab and for link previews', () => {
 		const html = pageHtml(INDEX, page)
 		expect(html).toContain('<title>Fly Island · Andrew</title>')
@@ -24,7 +24,7 @@ describe('a case study’s copy of index.html', () => {
 		expect(withImage).toContain('summary_large_image')
 	})
 
-	it('keeps everything else, the app’s script included', () => {
+	it("keeps everything else, the app's script included", () => {
 		expect(pageHtml(INDEX, page)).toContain('<script type="module" src="/src/main.ts"></script>')
 	})
 

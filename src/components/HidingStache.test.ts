@@ -20,7 +20,7 @@ const escape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 
 beforeEach(useFakeClock)
 
 describe('HidingStache', () => {
-	it('hides behind whatever it’s given, with a label for screen readers', () => {
+	it("hides behind whatever it's given, with a label for screen readers", () => {
 		const wrapper = mountSpot()
 		expect(wrapper.find('.card').text()).toBe('A case study')
 		expect(peeking(wrapper)).toBe(false)
@@ -47,13 +47,13 @@ describe('HidingStache', () => {
 		expect(peeking(wrapper)).toBe(false)
 	})
 
-	it('a mouse click on the card doesn’t toggle it (hovering already did)', async () => {
+	it("a mouse click on the card doesn't toggle it (hovering already did)", async () => {
 		const wrapper = mountSpot()
 		await press(wrapper.find('.card'), 'mouse')
 		expect(peeking(wrapper)).toBe(false)
 	})
 
-	it('clicking the cousin finds it, and it stays out until it’s done celebrating', async () => {
+	it("clicking the cousin finds it, and it stays out until it's done celebrating", async () => {
 		const wrapper = mountSpot()
 		await pointerEvent(wrapper.find('.spot'), 'pointerenter')
 		await press(wrapper.find('.peeker'))
@@ -74,7 +74,7 @@ describe('HidingStache', () => {
 		expect(peeking(wrapper)).toBe(false)
 	})
 
-	it('stays out with Escape while it has keyboard focus, since it’s the thing focused', async () => {
+	it("stays out with Escape while it has keyboard focus, since it's the thing focused", async () => {
 		const wrapper = mountSpot()
 		wrapper.find<HTMLButtonElement>('.peeker').element.focus()
 		await wait(0)
@@ -84,7 +84,7 @@ describe('HidingStache', () => {
 		expect(peeking(wrapper)).toBe(true)
 	})
 
-	it('goes back into hiding once it’s scrolled out of view', async () => {
+	it("goes back into hiding once it's scrolled out of view", async () => {
 		const wrapper = mountSpot()
 		await pointerEvent(wrapper.find('.spot'), 'pointerenter')
 		intersect(wrapper.find('.spot').element, { isIntersecting: false })

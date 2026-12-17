@@ -72,11 +72,11 @@ function split(list: string): string[] {
 describe.each(timeMachine.eras.map((e) => [e.id]))('%s', (id) => {
 	const css = read(`${id}.css`)
 
-	it('has a stylesheet, and it’s loaded', () => {
+	it("has a stylesheet, and it's loaded", () => {
 		expect(index).toContain(`@import './${id}.css';`)
 	})
 
-	it('only styles the page while it’s the year', () => {
+	it("only styles the page while it's the year", () => {
 		const rules = selectors(css)
 		expect(rules.length).toBeGreaterThan(0)
 		for (const rule of rules) {
@@ -86,14 +86,14 @@ describe.each(timeMachine.eras.map((e) => [e.id]))('%s', (id) => {
 		}
 	})
 
-	it('names its animations after the year, so they can’t clash with another’s', () => {
+	it("names its animations after the year, so they can't clash with another's", () => {
 		const names = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1])
 		for (const name of names) expect(name).toMatch(new RegExp(`^era-${id}-`))
 	})
 
 	// The year's rules nest inside its :root[data-era] block, but an animation can't: the
 	// browser quietly drops @keyframes inside a style rule, so it would never play.
-	it('keeps its animations outside the year’s block, where they work', () => {
+	it("keeps its animations outside the year's block, where they work", () => {
 		const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
 		for (const match of clean.matchAll(/@keyframes\s+([\w-]+)/g)) {
 			const before = clean.slice(0, match.index)

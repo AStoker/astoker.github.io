@@ -28,7 +28,7 @@ describe('reduced motion', () => {
 		expect(reducedMotion.value).toBe(false)
 	})
 
-	it('remembers the visitor’s choice', async () => {
+	it("remembers the visitor's choice", async () => {
 		const first = await freshMedia()
 		first.setReducedMotion(true)
 		expect(localStorage.getItem('motion')).toBe('reduce')
@@ -36,7 +36,7 @@ describe('reduced motion', () => {
 		expect(later.reducedMotion.value).toBe(true)
 	})
 
-	it('ignores a saved choice it doesn’t recognise', async () => {
+	it("ignores a saved choice it doesn't recognise", async () => {
 		localStorage.setItem('motion', 'sideways')
 		setMedia(MEDIA.reducedMotion, true)
 		const { reducedMotion } = await freshMedia()

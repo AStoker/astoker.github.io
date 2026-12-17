@@ -577,8 +577,11 @@
 			grid-column: 1 / -1;
 		}
 
+		/* The footer joins the box, so the space over it (room for the Walrus to nap on its line)
+		   comes from the page instead: as much as each section has over its heading */
 		main {
 			grid-column: 2;
+			padding-bottom: clamp(56px, 9vw, 112px);
 		}
 
 		.site-footer {

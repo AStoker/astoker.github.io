@@ -41,21 +41,21 @@ describe('the portrait wall', () => {
 
 	it('introduces itself, with a prompt that suits the device', async () => {
 		const wrapper = mountWall()
-		expect(caption(wrapper)).toContain('My mustache’s five cousins are hiding on this page. Can you find them?')
+		expect(caption(wrapper)).toContain("My mustache's five cousins are hiding on this page. Can you find them?")
 		expect(caption(wrapper)).toContain('Tap a frame for a clue.')
 		setMedia(MEDIA.hover, true)
 		await wait(0)
 		expect(caption(wrapper)).toContain('Hover over a frame for a clue.')
 	})
 
-	it('reads each frame’s clue to screen readers as part of its name', () => {
+	it("reads each frame's clue to screen readers as part of its name", () => {
 		const wrapper = mountWall()
 		expect(tile(wrapper, 0).attributes('aria-label')).toBe(
 			'The Handlebar. Still hiding. A big fan of my work. Always reading over the top of it.',
 		)
 	})
 
-	it('shows a frame’s clue in the caption when the mouse settles on it', async () => {
+	it("shows a frame's clue in the caption when the mouse settles on it", async () => {
 		const wrapper = mountWall()
 		await pointerEvent(tile(wrapper, 1), 'pointerenter')
 		await wait(110)
@@ -81,7 +81,7 @@ describe('the portrait wall', () => {
 		expect(tile(wrapper, 0).attributes('aria-label')).toBe('The Handlebar. Found! Caught peeking over the top of my work.')
 	})
 
-	it('an empty frame says it’s hiding, and shows its name once it’s found', async () => {
+	it("an empty frame says it's hiding, and shows its name once it's found", async () => {
 		const wrapper = mountWall()
 		const tag = (n: number) => cousinFrames(wrapper)[n].find('.tag').text()
 		expect(tag(0)).toBe('Hiding')
@@ -94,7 +94,7 @@ describe('the portrait wall', () => {
 	it('clicking my frame says hello and twirls my mustache', async () => {
 		const wrapper = mountWall()
 		await press(wrapper.find('.frame.me .tile'))
-		expect(caption(wrapper)).toBe('That’s me. Well, my mustache. Go on, give it a click.')
+		expect(caption(wrapper)).toBe("That's me. Well, my mustache. Go on, give it a click.")
 		expect(myFace(wrapper).props('mood')).toBe('happy')
 		expect(myFace(wrapper).props('twirl')).toBe(1)
 		await wait(1200)
@@ -115,7 +115,7 @@ describe('once everyone is found', () => {
 
 	it('says so, and offers to hide them again', () => {
 		const wrapper = mountWall()
-		expect(caption(wrapper)).toContain('You found all five. Everyone’s home now.')
+		expect(caption(wrapper)).toContain("You found all five. Everyone's home now.")
 		expect(wrapper.find('.again-wrap').classes()).not.toContain('off')
 		expect(wrapper.find('.again').text()).toBe('Hide them again')
 	})
@@ -172,19 +172,19 @@ describe('once everyone is found', () => {
 		expect(document.activeElement).toBe(wrapper.find('.caption').element)
 	})
 
-	it('the run’s duration comes from the same number the timing uses', () => {
+	it("the run's duration comes from the same number the timing uses", () => {
 		const wrapper = mountWall()
 		expect(wrapper.find('.frames').attributes('style')).toContain('--run-ms: 520ms')
 	})
 
-	it('moving off the button mid-scatter doesn’t interrupt it', async () => {
+	it("moving off the button mid-scatter doesn't interrupt it", async () => {
 		const wrapper = mountWall()
 		await press(wrapper.find('.again'))
 		await pointerEvent(wrapper.find('.again'), 'pointerleave')
 		expect(wrapper.find('.frames').classes()).toContain('scattering')
 	})
 
-	it('the toast’s button gets the same send-off', async () => {
+	it("the toast's button gets the same send-off", async () => {
 		const wrapper = mountWall()
 		hunt.requestHide()
 		await wait(0)

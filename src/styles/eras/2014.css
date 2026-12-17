@@ -1,7 +1,7 @@
 /* ---------- 2014: flat design ----------
-   We took out the gloss, the stitching and the shadows, and kept the colour. Solid blocks
-   from the Flat UI palette, thin type, ghost buttons, an iOS 7 switch, square tiles that
-   fill with colour as you find my cousins, and the one shadow we did allow: the long one. */
+   We took out the gloss, the stitching and all but one shadow, and kept the colour. Solid
+   blocks from the Flat UI palette, thin type, ghost buttons, an iOS 7 switch, square tiles
+   that fill with colour as you find my cousins, and the one shadow we did allow: the long one. */
 
 @import '@fontsource/lato/300.css';
 @import '@fontsource/lato/400.css';
@@ -510,6 +510,16 @@
 
 	main > .section {
 		padding-block: clamp(56px, 8vw, 104px);
+	}
+
+	/* There's no line over a heading here, so the Handlebar hides behind the Work band itself:
+	   the heading starts right at the band's top edge, and its eyebrows peek over that */
+	#work {
+		padding-top: 0;
+
+		.section-head {
+			padding-top: calc(clamp(56px, 8vw, 104px) + 20px); /* the band's padding, then the heading's own */
+		}
 	}
 
 	#about .fact {

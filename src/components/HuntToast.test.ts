@@ -50,7 +50,7 @@ describe('once everyone is found', () => {
 		expect(text(wrapper)).not.toContain('You found The Walrus!')
 	})
 
-	it('steps aside once the wall’s caption is in view, but not before two seconds', async () => {
+	it("steps aside once the wall's caption is in view, but not before two seconds", async () => {
 		const wrapper = mountToast()
 		await findTheLastOne()
 		wallCaptionInView.value = true

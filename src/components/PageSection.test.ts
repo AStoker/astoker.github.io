@@ -28,7 +28,7 @@ describe('PageSection', () => {
 		expect(wrapper.find('section > .body').text()).toBe('The rest')
 	})
 
-	it('leaves the note out when there isn’t one', () => {
+	it("leaves the note out when there isn't one", () => {
 		expect(mount(PageSection, { props: { section: about } }).find('.section-note').exists()).toBe(false)
 	})
 

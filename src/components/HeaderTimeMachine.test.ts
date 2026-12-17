@@ -16,7 +16,7 @@ const button = (wrapper: ReturnType<typeof mountHeader>) => wrapper.find('.era-b
 const panel = (wrapper: ReturnType<typeof mountHeader>) => wrapper.find('.era-panel')
 
 describe('the time machine in the header', () => {
-	it('isn’t there today', () => {
+	it("isn't there today", () => {
 		const wrapper = mountHeader()
 		expect(button(wrapper).exists()).toBe(false)
 	})

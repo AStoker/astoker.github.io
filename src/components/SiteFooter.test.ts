@@ -19,7 +19,7 @@ describe('the Reduce motion switch', () => {
 		expect(reducedMotion.value).toBe(false)
 	})
 
-	it('shows the visitor’s own setting, even in a year that holds still', async () => {
+	it("shows the visitor's own setting, even in a year that holds still", async () => {
 		await setEra('1996')
 		const wrapper = mount(SiteFooter, { attachTo: document.body })
 		const toggle = wrapper.find('.motion')
@@ -68,6 +68,6 @@ describe('the note about Clarity', () => {
 describe('the time machine', () => {
 	it('sits at the bottom of the footer', () => {
 		const wrapper = mount(SiteFooter)
-		expect(wrapper.find('fieldset.time-machine').exists()).toBe(true)
+		expect(wrapper.find('.time-machine[role="radiogroup"]').exists()).toBe(true)
 	})
 })

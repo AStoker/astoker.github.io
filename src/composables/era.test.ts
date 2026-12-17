@@ -43,7 +43,7 @@ describe('the time machine', () => {
 		expect(htmlEra()).toBe('now')
 	})
 
-	it('puts the year on <html> for the stylesheets to use, the moment it’s set', async () => {
+	it("puts the year on <html> for the stylesheets to use, the moment it's set", async () => {
 		const trip = setEra('2003')
 		expect(htmlEra()).toBe('2003')
 		await trip
@@ -59,7 +59,7 @@ describe('the time machine', () => {
 		expect(later.era.value).toBe('1996')
 	})
 
-	it('ignores a saved year it doesn’t know', async () => {
+	it("ignores a saved year it doesn't know", async () => {
 		sessionStorage.setItem('era', '1987')
 		const { era } = await freshEra()
 		expect(era.value).toBe('now')
@@ -87,7 +87,7 @@ describe('the time machine', () => {
 		expect(scrollBy).toHaveBeenCalledWith({ top: 120, behavior: 'instant' })
 	})
 
-	it('puts it back again once the year’s fonts have landed', async () => {
+	it("puts it back again once the year's fonts have landed", async () => {
 		const land = fontsOnTheWay()
 		const { anchor, place } = anchorAt(500)
 		const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
@@ -117,7 +117,7 @@ describe('the time machine', () => {
 		expect(era.value).toBe('2010')
 	})
 
-	it('doesn’t cross-fade when motion is reduced', async () => {
+	it("doesn't cross-fade when motion is reduced", async () => {
 		const startViewTransition = vi.fn((update: () => Promise<void>) => ({ updateCallbackDone: update() }))
 		Object.assign(document, { startViewTransition })
 		setReducedMotion(true)

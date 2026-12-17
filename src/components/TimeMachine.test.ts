@@ -13,9 +13,11 @@ describe('the time machine', () => {
 		expect(wrapper.findAll('.year').at(-1)?.text()).toBe(timeMachine.today)
 	})
 
-	it('is a labelled group, with a line on why it’s there', () => {
+	it("is a labelled group, with a line on why it's there", () => {
 		const wrapper = mount(TimeMachine)
-		expect(wrapper.find('legend').text()).toBe(timeMachine.title)
+		expect(wrapper.attributes('role')).toBe('radiogroup')
+		const title = wrapper.attributes('aria-labelledby')
+		expect(wrapper.find(`#${title}`).text()).toBe(timeMachine.title)
 		const why = wrapper.attributes('aria-describedby')
 		expect(wrapper.find(`#${why}`).text()).toBe(timeMachine.why)
 	})
@@ -47,9 +49,10 @@ describe('the time machine', () => {
 describe('two time machines on one page', () => {
 	it('are each their own group, with their own ids', () => {
 		const wrapper = mount({ components: { TimeMachine }, template: '<TimeMachine /><TimeMachine compact />' })
-		const [footer, header] = wrapper.findAll('fieldset')
+		const [footer, header] = wrapper.findAll('[role="radiogroup"]')
 		const name = (machine: typeof footer) => machine!.find('input').attributes('name')
 		expect(name(footer)).not.toBe(name(header))
+		expect(footer!.attributes('aria-labelledby')).not.toBe(header!.attributes('aria-labelledby'))
 		expect(header!.find('.why').exists()).toBe(false)
 		expect(header!.attributes('aria-describedby')).toBeUndefined()
 	})
