@@ -15,12 +15,12 @@ const { study } = defineProps<{ study: CaseStudy }>()
 		</div>
 		<div class="body">
 			<p class="label">{{ work.slotLabel }} {{ studyNumber(study) }}</p>
-			<h3 class="title">
+			<h3 class="title display">
 				<a class="link" :href="studyPath(study)">{{ study.title }}</a>
 			</h3>
 			<p class="what">{{ study.what }}</p>
 			<ul class="tags" :aria-label="caseStudyPage.tagsLabel">
-				<li v-for="tag in study.tags" :key="tag">{{ tag }}</li>
+				<li v-for="tag in study.tags" :key="tag" class="chip">{{ tag }}</li>
 			</ul>
 			<p class="more" aria-hidden="true">{{ work.read }} <span class="arrow">→</span></p>
 		</div>
@@ -35,8 +35,8 @@ const { study } = defineProps<{ study: CaseStudy }>()
 	height: 100%;
 	overflow: hidden;
 	background: var(--paper-raised);
-	border: 1.5px solid var(--ink);
-	border-radius: 16px;
+	border: var(--line) solid var(--ink);
+	border-radius: var(--radius);
 	transition:
 		transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
 		box-shadow 220ms;
@@ -73,7 +73,7 @@ const { study } = defineProps<{ study: CaseStudy }>()
 	flex: none;
 	aspect-ratio: 1434 / 660;
 	overflow: hidden;
-	border-bottom: 1.5px solid var(--ink);
+	border-bottom: var(--line) solid var(--ink);
 }
 
 .shot img {
@@ -110,7 +110,6 @@ const { study } = defineProps<{ study: CaseStudy }>()
 
 .title {
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(1.6rem, 2.6vw, 2.1rem);
 	font-weight: 560;
 	line-height: 1.05;
@@ -132,15 +131,10 @@ const { study } = defineProps<{ study: CaseStudy }>()
 	list-style: none;
 }
 
-.tags li {
+/* A little smaller than usual, to fit the card */
+.chip {
 	padding: 2px 9px;
-	font-family: var(--font-mono);
 	font-size: 0.68rem;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	color: var(--ink-soft);
-	border: 1.5px solid var(--rule-strong);
-	border-radius: 999px;
 }
 
 /* Sits at the bottom, however tall the card is */

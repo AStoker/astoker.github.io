@@ -194,7 +194,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 					@focus="focus('me', $event)"
 				>
 					<StacheCharacter class="me-face" :kind="family.me.kind" fit="face" :mood="meMood" :twirl="meTwirl" />
-					<span class="tag">{{ family.me.name }}</span>
+					<span class="tag display">{{ family.me.name }}</span>
 				</button>
 			</li>
 
@@ -288,8 +288,8 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 	display: block;
 	width: 100%;
 	aspect-ratio: 1;
-	border: 1.5px dashed var(--rule-strong);
-	border-radius: 16px;
+	border: var(--line) dashed var(--rule-strong);
+	border-radius: var(--radius);
 	background: var(--paper-raised);
 	transition:
 		border-color 200ms,
@@ -308,7 +308,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 
 .me .tile {
 	border: 0;
-	border-radius: 24px;
+	border-radius: var(--radius-large);
 	background: var(--red);
 	--stache: var(--on-red);
 }
@@ -459,7 +459,6 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 .me .tag {
 	left: 7%;
 	bottom: 5%;
-	font-family: var(--font-display);
 	font-size: 1.25rem;
 	font-weight: 700;
 	letter-spacing: 0;
@@ -559,7 +558,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	border: 1px solid currentColor;
-	border-radius: 999px;
+	border-radius: var(--radius-round);
 }
 
 .status.on {

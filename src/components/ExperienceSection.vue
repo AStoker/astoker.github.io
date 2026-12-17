@@ -28,11 +28,11 @@ const lampOn = ref(false)
 				<h3 class="kicker list-title">{{ experience.highlightsTitle }}</h3>
 				<ul class="highlights">
 					<li v-for="item in experience.highlights" :key="item.title" class="highlight">
-						<h4 class="highlight-title">{{ item.title }}</h4>
+						<h4 class="highlight-title display">{{ item.title }}</h4>
 						<p class="where">{{ item.where }}</p>
 						<p class="highlight-body">{{ item.body }}</p>
 						<ul class="chips" :aria-label="experience.tagsLabel">
-							<li v-for="tag in item.tags" :key="tag">{{ tag }}</li>
+							<li v-for="tag in item.tags" :key="tag" class="chip">{{ tag }}</li>
 						</ul>
 					</li>
 				</ul>
@@ -50,17 +50,17 @@ const lampOn = ref(false)
 
 				<h3 class="kicker list-title tools-title">{{ experience.toolsTitle }}</h3>
 				<ul class="chips tools">
-					<li v-for="tool in experience.tools" :key="tool">{{ tool }}</li>
+					<li v-for="tool in experience.tools" :key="tool" class="chip">{{ tool }}</li>
 				</ul>
 			</div>
 		</div>
 
 		<div class="off">
-			<h3 class="off-title">{{ offClock.title }}</h3>
+			<h3 class="off-title display">{{ offClock.title }}</h3>
 			<p class="off-intro">{{ offClock.intro }}</p>
 			<ul class="crafts">
 				<li v-for="craft in offClock.crafts" :key="craft.name" class="craft">
-					<h4 class="craft-name">{{ craft.name }}</h4>
+					<h4 class="craft-name display">{{ craft.name }}</h4>
 					<p>{{ craft.line }}</p>
 					<p class="at-work">
 						<strong>{{ offClock.atWorkLabel }}</strong> {{ craft.atWork }}
@@ -69,7 +69,7 @@ const lampOn = ref(false)
 			</ul>
 
 			<div class="finale">
-				<p class="closing">
+				<p class="closing display">
 					{{ offClock.closing }} <span class="light" :class="{ on: lampOn }">{{ offClock.closingLight }}</span>
 				</p>
 				<WorkshopLamp id="dali" v-model:lit="lampOn" class="bench" />
@@ -121,7 +121,6 @@ const lampOn = ref(false)
 
 .highlight-title {
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(1.45rem, 2.5vw, 1.9rem);
 	font-weight: 560;
 	line-height: 1.12;
@@ -150,17 +149,6 @@ const lampOn = ref(false)
 	flex-wrap: wrap;
 	gap: 8px;
 	margin-top: 16px;
-}
-
-.chips li {
-	padding: 3px 10px;
-	font-family: var(--font-mono);
-	font-size: 0.72rem;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	color: var(--ink-soft);
-	border: 1.5px solid var(--rule-strong);
-	border-radius: 999px;
 }
 
 /* ---------- The short version ---------- */
@@ -217,7 +205,6 @@ const lampOn = ref(false)
 
 .off-title {
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(2rem, 4vw, 2.9rem);
 	font-weight: 560;
 	line-height: 1.05;
@@ -247,7 +234,6 @@ const lampOn = ref(false)
 
 .craft-name {
 	margin: 0 0 4px;
-	font-family: var(--font-display);
 	font-size: 1.3rem;
 	font-weight: 600;
 	font-variation-settings: var(--display-axes), 'opsz' 48;
@@ -287,7 +273,6 @@ const lampOn = ref(false)
 .closing {
 	max-width: 24ch;
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(1.5rem, 3vw, 2.25rem);
 	font-weight: 450;
 	line-height: 1.2;

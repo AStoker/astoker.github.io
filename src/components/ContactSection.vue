@@ -9,7 +9,7 @@ import { profile, contact } from '../content'
 
 		<HidingStache id="horseshoe" from="left" at="34%" :size="124">
 			<div class="card">
-				<p class="line">{{ contact.line }}</p>
+				<p class="line display">{{ contact.line }}</p>
 				<div class="links">
 					<a v-if="profile.email" class="btn btn-inverse" :href="`mailto:${profile.email}`">{{ contact.email }}</a>
 					<a
@@ -37,7 +37,7 @@ import { profile, contact } from '../content'
 	display: grid;
 	gap: clamp(28px, 4vw, 44px);
 	padding: clamp(28px, 5vw, 56px);
-	border-radius: 24px;
+	border-radius: var(--radius-large);
 	background: var(--card);
 	color: var(--on-card);
 	--focus: var(--on-card);
@@ -46,7 +46,6 @@ import { profile, contact } from '../content'
 .line {
 	max-width: 24ch;
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(1.8rem, 4vw, 3.1rem);
 	font-weight: 500;
 	line-height: 1.08;

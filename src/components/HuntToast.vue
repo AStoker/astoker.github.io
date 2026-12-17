@@ -67,7 +67,7 @@ function hideAgain() {
 			<div v-if="celebrating" class="toast big">
 				<MustacheIcon class="icon" />
 				<div class="text">
-					<p class="title">{{ huntText.allTitle }}</p>
+					<p class="title display">{{ huntText.allTitle }}</p>
 					<p>
 						{{ huntText.allBody }} <a href="#contact" @click="celebrating = false">{{ huntText.allLink }}</a>.
 					</p>
@@ -111,7 +111,7 @@ function hideAgain() {
 	font-weight: 550;
 	color: var(--paper);
 	background: var(--ink);
-	border-radius: 999px;
+	border-radius: var(--radius-round);
 	box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.4);
 	pointer-events: auto;
 	--focus: var(--paper);
@@ -138,7 +138,7 @@ function hideAgain() {
 	align-items: flex-start;
 	width: 100%;
 	padding: 18px 20px;
-	border-radius: 20px;
+	border-radius: min(var(--radius-large), 20px);
 }
 
 .big .icon {
@@ -152,7 +152,6 @@ function hideAgain() {
 }
 
 .title {
-	font-family: var(--font-display);
 	font-size: 1.3rem;
 	font-weight: 600;
 	font-variation-settings: var(--display-axes);
@@ -179,7 +178,7 @@ function hideAgain() {
 	justify-content: center;
 	min-height: 32px;
 	color: inherit;
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 .buttons button:focus-visible {
@@ -213,7 +212,7 @@ function hideAgain() {
 		column-gap: 10px;
 		row-gap: 2px;
 		padding: 14px 10px 10px 14px;
-		border-radius: 18px;
+		border-radius: min(var(--radius-large), 18px);
 	}
 
 	.big .icon {

@@ -8,7 +8,7 @@ import { about } from '../content'
 	<PageSection :section="about">
 
 		<div class="about-grid">
-			<p class="statement">{{ about.statement }}</p>
+			<p class="statement display">{{ about.statement }}</p>
 			<div>
 				<p v-for="paragraph in about.body" :key="paragraph" class="body">{{ paragraph }}</p>
 				<!-- The Pencil comes up over the facts' top line, above "Columbia, SC", if you stay a while -->
@@ -35,7 +35,6 @@ import { about } from '../content'
 
 .statement {
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(2rem, 4.4vw, 3.4rem);
 	font-weight: 420;
 	line-height: 1.1;

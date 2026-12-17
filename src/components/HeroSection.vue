@@ -9,7 +9,7 @@ import { profile, hero, resume } from '../content'
 	<section id="top" class="hero container">
 		<div class="copy">
 			<p class="kicker">{{ profile.role }} <span aria-hidden="true">·</span> {{ profile.location }}</p>
-			<h1 class="name">
+			<h1 class="name display">
 				<span>{{ profile.firstName }}</span>
 				<span>{{ profile.lastName }}</span>
 			</h1>
@@ -48,7 +48,6 @@ import { profile, hero, resume } from '../content'
 
 .name {
 	margin: 0;
-	font-family: var(--font-display);
 	font-size: clamp(3.6rem, 10.5vw, 8.5rem);
 	font-weight: 620;
 	line-height: 0.88;

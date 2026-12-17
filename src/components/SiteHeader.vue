@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
 				:aria-label="`${profile.firstName} ${profile.lastName}, ${home ? nav.homePage : nav.home}`"
 			>
 				<MustacheIcon class="brand-mark" />
-				<span class="brand-name">{{ profile.firstName }} {{ profile.lastName }}</span>
+				<span class="brand-name display">{{ profile.firstName }} {{ profile.lastName }}</span>
 			</a>
 
 			<nav
@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
 	margin-right: auto;
 	color: var(--ink);
 	text-decoration: none;
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 .brand-mark {
@@ -205,7 +205,6 @@ onBeforeUnmount(() => {
 }
 
 .brand-name {
-	font-family: var(--font-display);
 	font-size: 1.2rem;
 	font-weight: 600;
 	letter-spacing: -0.01em;
@@ -263,8 +262,8 @@ onBeforeUnmount(() => {
 	font-family: var(--font-mono);
 	font-size: 0.78rem;
 	font-weight: 600;
-	border: 1.5px solid var(--ink);
-	border-radius: 999px;
+	border: var(--line) solid var(--ink);
+	border-radius: var(--radius-round);
 }
 
 .hunt.done {
@@ -323,7 +322,7 @@ onBeforeUnmount(() => {
 		padding: 0 6px;
 		font-weight: 550;
 		color: var(--ink);
-		border-radius: 8px;
+		border-radius: var(--radius-small);
 	}
 
 	.menu-toggle:focus-visible {
@@ -380,8 +379,8 @@ onBeforeUnmount(() => {
 		min-width: 210px;
 		padding: 8px;
 		background: var(--paper-raised);
-		border: 1.5px solid var(--ink);
-		border-radius: 16px;
+		border: var(--line) solid var(--ink);
+		border-radius: var(--radius);
 		box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.4);
 	}
 

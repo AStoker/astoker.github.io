@@ -158,7 +158,7 @@ const beam = 'M150 78 L210 78 L294 204 L66 204 Z'
 	position: relative;
 	aspect-ratio: 3 / 2;
 	overflow: hidden;
-	border-radius: 20px;
+	border-radius: min(var(--radius-large), 20px);
 	background: var(--night);
 }
 

@@ -74,7 +74,7 @@ const trackingNoteOpen = ref(false)
 	justify-content: space-between;
 	gap: 8px 24px;
 	padding-block: 28px 44px;
-	border-top: 1.5px solid var(--ink);
+	border-top: var(--line) solid var(--ink);
 	font-size: 0.95rem;
 }
 
@@ -100,7 +100,7 @@ const trackingNoteOpen = ref(false)
 	color: var(--ink-soft);
 	text-decoration: underline;
 	text-underline-offset: 3px;
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 .tracking-note-button:hover {
@@ -132,7 +132,7 @@ const trackingNoteOpen = ref(false)
 	padding: 4px 2px;
 	font-size: 0.95rem;
 	color: var(--ink);
-	border-radius: 8px;
+	border-radius: var(--radius-small);
 }
 
 /* A little switch: outlined when off, filled with the knob across when on */
@@ -141,8 +141,8 @@ const trackingNoteOpen = ref(false)
 	flex: none;
 	width: 36px;
 	height: 20px;
-	border: 1.5px solid var(--ink);
-	border-radius: 999px;
+	border: var(--line) solid var(--ink);
+	border-radius: var(--radius-round);
 	transition: background-color 160ms;
 }
 
