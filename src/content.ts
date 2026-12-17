@@ -46,7 +46,7 @@ export const work = {
 	id: 'work',
 	title: 'Work',
 	menu: 'Work',
-	note: 'The first one’s written up, and more are on the way.',
+	note: 'Two are written up, and more are on the way.',
 	slots: 3, // the grid always shows at least this many: my case studies, then placeholders
 	slotLabel: 'Case study',
 	slotStatus: 'Coming soon',
@@ -227,7 +227,7 @@ export const cousins: readonly Cousin[] = [
 		kind: 'handlebar',
 		name: 'The Handlebar',
 		clue: 'A big fan of my work. Always reading over the top of it.',
-		found: 'Caught reading over a case study’s shoulder.',
+		found: 'Caught peeking over the top of my work.',
 		label: 'Someone is hiding here. Click to find them.',
 	},
 	{

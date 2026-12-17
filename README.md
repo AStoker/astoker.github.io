@@ -43,7 +43,8 @@ yarn coverage    # the tests, plus a report of what they cover (in coverage/)
 The page's sections are listed in `sections` at the bottom of `content.ts`. Each one has an
 `id` (what the menu links to), a `title`, and a `menu` label. Its number (01, 02…) comes
 from its place in that list, so to add or reorder a section I only change the list and
-wrap the new component in `<PageSection :section="…">`.
+wrap the new component in `<PageSection :section="…">`. A cousin can hide behind a
+section's heading, peeking over the line above it: `:cousin="{ id: 'handlebar', at: '70%' }"`.
 
 ## Case studies
 
@@ -95,7 +96,7 @@ each time; nothing is random.
 
 | Cousin | Where | How it's revealed |
 | --- | --- | --- |
-| The Handlebar | Behind the second case study | Its eyebrows always poke over the top. Hover over the card (or tap it) and it pops up. |
+| The Handlebar | Behind the Work heading, peeking over the line above it | Its eyebrows always poke over the line. Hover over the heading (or tap it) and it pops up. It isn't behind a case study's card, since tapping a card opens the study. |
 | The Dalí | On my workbench shelf, in Experience | Only its eyes show in the dark. Pull the lamp cord (or click the lamp) and there it is. |
 | The Pencil | On the top line of my facts in About, above "Columbia, SC" | Keep that line on screen and it rises slowly over it, fully up after three seconds. Scroll it away and it ducks back under (it's clipped at the line, so nothing shows while it's down). |
 | The Horseshoe | Behind the dark card in Say hello | A whisker always pokes out. Hover over the card (or tap it) and it leans out. |

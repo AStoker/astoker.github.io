@@ -3,11 +3,12 @@
 // put its pictures in public/work/<slug>/, and list it below.
 // Full file names (./flyIsland.ts), because vite.config.ts loads this file too.
 import { flyIsland } from './flyIsland.ts'
+import { icxRebuild } from './icxRebuild.ts'
 import type { CaseStudy } from './types.ts'
 
 export type { CaseStudy, Figure, StoryPart, StorySection } from './types.ts'
 
-export const caseStudies: readonly CaseStudy[] = [flyIsland]
+export const caseStudies: readonly CaseStudy[] = [flyIsland, icxRebuild]
 
 /** Where a case study's page lives. */
 export const studyPath = (study: CaseStudy) => `/work/${study.slug}/`
