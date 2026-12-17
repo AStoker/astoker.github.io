@@ -53,12 +53,12 @@ export const icxRebuild: CaseStudy = {
 				'Other things genuinely helped, and those were worth keeping and spreading: starting from the job in hand, never losing your place, and screens that work the way the last one did.',
 			],
 			tradeoff:
-				'It’s slower than rebuilding what was already there, and it means letting go of steps people were used to, even ones that cost more than they gave.',
+				'Redesigning is slower than rebuilding what was already there, and it means letting go of steps people were used to, even steps that cost more than they gave.',
 			figures: [
 				picture(
 					'ledger.svg',
 					'Interactions that cost the user, crossed out, each pointing to what replaced it: thinking in tables becomes starting from the task, many steps for one job becomes fewer steps, and losing your place becomes staying where you were.',
-					'Every interaction got the same question: does it help, or does it only cost? What only cost went; what helped spread.',
+					'Every interaction got the same question: does it help, or does it hinder?',
 				),
 			],
 		},
