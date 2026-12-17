@@ -304,9 +304,17 @@ export const timeMachine = {
 	// Oldest first, the order they sit along the time machine
 	eras: [
 		{
+			id: '1991',
+			name: 'Dawn of the web',
+			note: 'The first web page was nothing but HTML: black words on white, a few headings and blue links. No pictures, no colours and no layout, so my mustaches sat this one out.',
+			still: true,
+			openTimeline: true,
+		},
+		{
 			id: '1996',
 			name: 'The first homepages',
 			note: 'Grey backgrounds, Times New Roman and blue links. Every page was under construction, and anyone could make one. That was the magic.',
+			still: true,
 		},
 		{
 			id: '2003',

@@ -126,3 +126,41 @@ describe('the time machine', () => {
 		expect(era.value).toBe('2010')
 	})
 })
+
+describe('the oldest years', () => {
+	// Fresh copies of both, so the visitor hasn't used the motion switch yet
+	async function fresh() {
+		vi.resetModules()
+		const media = await import('./media')
+		return { ...media, ...(await import('./era')) }
+	}
+
+	it('hold still, while the others move as usual', async () => {
+		const { setEra, reducedMotion } = await fresh()
+		await setEra('1991')
+		expect(reducedMotion.value).toBe(true)
+		await setEra('1996')
+		expect(reducedMotion.value).toBe(true)
+		await setEra('2003')
+		expect(reducedMotion.value).toBe(false)
+		await setEra('now')
+		expect(reducedMotion.value).toBe(false)
+	})
+
+	it('move again if the visitor turns the switch off', async () => {
+		const { setEra, reducedMotion, setReducedMotion } = await fresh()
+		await setEra('1996')
+		setReducedMotion(false)
+		expect(reducedMotion.value).toBe(false)
+		await setEra('now')
+	})
+
+	it('still cross-fade on the way there and back', async () => {
+		const startViewTransition = vi.fn((update: () => Promise<void>) => ({ updateCallbackDone: update() }))
+		Object.assign(document, { startViewTransition })
+		const { setEra } = await fresh()
+		await setEra('1991')
+		await setEra('now')
+		expect(startViewTransition).toHaveBeenCalledTimes(2)
+	})
+})

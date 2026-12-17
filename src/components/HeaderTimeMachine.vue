@@ -2,13 +2,16 @@
 // The time machine, in my header, while the site is in another year: a button with the year
 // on it that opens the timeline, so you can hop between years without going to the bottom of
 // the page. It opens and closes like the header's menu: Escape or a click elsewhere closes it.
-// Back in today it goes away, and focus moves on to my name at the start of the header.
-import { ref, watch, nextTick, useId, useTemplateRef, onMounted, onBeforeUnmount } from 'vue'
+// A year from before there were buttons (`openTimeline` in content.ts) shows the timeline
+// itself instead. Back in today it goes away, and focus moves on to my name at the start of
+// the header.
+import { ref, computed, watch, nextTick, useId, useTemplateRef, onMounted, onBeforeUnmount } from 'vue'
 import TimeMachine from './TimeMachine.vue'
-import { era } from '../composables/era'
+import { era, year } from '../composables/era'
 import { timeMachine } from '../content'
 
 const open = ref(false)
+const alwaysOpen = computed(() => year.value?.openTimeline ?? false)
 const panelId = useId()
 const root = useTemplateRef<HTMLElement>('root')
 const button = useTemplateRef<HTMLButtonElement>('button')
@@ -31,6 +34,16 @@ function middleOfScreen() {
 	return el && !el.closest('.site-header') ? el : null
 }
 
+// Hopping from a year that always shows the timeline to one that doesn't: if the timeline had
+// focus, it stays open (the same timeline, so focus stays put) to keep hopping.
+watch(
+	alwaysOpen,
+	(on) => {
+		if (!on && inside(document.activeElement)) open.value = true
+	},
+	{ flush: 'sync' },
+)
+
 // Picking Today takes the button away, so focus would be lost with it.
 watch(
 	era,
@@ -50,8 +63,15 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointer))
 
 <template>
 	<div ref="root" class="era-control">
-		<div v-if="era !== 'now'" class="control" @keydown="onKey" @focusout="onFocusOut">
+		<div
+			v-if="era !== 'now'"
+			class="control"
+			:class="{ 'always-open': alwaysOpen }"
+			@keydown="onKey"
+			@focusout="onFocusOut"
+		>
 			<button
+				v-if="!alwaysOpen"
 				ref="button"
 				type="button"
 				class="bare-button era-button"
@@ -67,7 +87,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointer))
 				<span class="visually-hidden">{{ timeMachine.title }}:</span>
 				<span class="era-year">{{ era }}</span>
 			</button>
-			<div v-show="open" :id="panelId" class="era-panel">
+			<div v-show="open || alwaysOpen" :id="panelId" class="era-panel">
 				<TimeMachine compact :anchor="middleOfScreen" />
 			</div>
 		</div>
@@ -130,6 +150,16 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocPointer))
 	--paper: var(--paper-raised);
 	--ink-soft: color-mix(in srgb, var(--ink) 80%, var(--paper-raised));
 	--rule-strong: color-mix(in srgb, var(--ink) 45%, var(--paper-raised));
+}
+
+/* Always open: the timeline sits in the header itself, not in a panel over the page */
+.always-open .era-panel {
+	position: static;
+	width: auto;
+	padding: 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
 }
 
 /* The smallest phones only have room for the clock (it still says the year to a screen reader) */

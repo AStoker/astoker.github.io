@@ -4,10 +4,10 @@
 //
 // A trip lasts for the visit (it's kept in sessionStorage, so it follows you onto a case study
 // and back), but the next visit starts from today again.
-import { ref, readonly, nextTick, watchEffect } from 'vue'
+import { ref, readonly, computed, nextTick, watchEffect } from 'vue'
 import { timeMachine } from '../content'
-import type { EraId } from '../types'
-import { reducedMotion } from './media'
+import type { Era, EraId } from '../types'
+import { holdStill, prefersReducedMotion } from './media'
 
 const ERA_KEY = 'era'
 const IDS: readonly EraId[] = ['now', ...timeMachine.eras.map((e) => e.id)]
@@ -29,9 +29,13 @@ const current = ref<EraId>(loadEra())
 /** The year my site is dressed as, or `now`. Change it with `setEra`. */
 export const era = readonly(current)
 
+/** That year as content.ts describes it (its name, note and quirks), or undefined in today. */
+export const year = computed<Era | undefined>(() => timeMachine.eras.find((e) => e.id === current.value))
+
 /**
  * Take my site to another year (or back to `now`), and remember it for the rest of the visit.
- * Where the browser can, the old look cross-fades into the new one, unless motion is reduced.
+ * Where the browser can, the old look cross-fades into the new one, unless the visitor wants less
+ * motion. (A year that holds still only stills the page, not the trip there and back.)
  *
  * Fonts and spacing differ from year to year, so the page changes height. Pass `anchor` (the
  * button that was pressed, say) to keep it where it was on screen.
@@ -62,7 +66,7 @@ export async function setEra(id: EraId, { anchor }: { anchor?: Element | null } 
 		keepAnchor()
 	}
 
-	if (document.startViewTransition && !reducedMotion.value) {
+	if (document.startViewTransition && !prefersReducedMotion.value) {
 		await document.startViewTransition(travel).updateCallbackDone
 	} else {
 		await travel()
@@ -74,4 +78,11 @@ export async function setEra(id: EraId, { anchor }: { anchor?: Element | null } 
 }
 
 // Synchronous, so the new year is on the page the moment it's set (and inside the cross-fade).
-watchEffect(() => (document.documentElement.dataset.era = current.value), { flush: 'sync' })
+// The oldest years hold still too (see `still` in content.ts).
+watchEffect(
+	() => {
+		document.documentElement.dataset.era = current.value
+		holdStill(year.value?.still ?? false)
+	},
+	{ flush: 'sync' },
+)

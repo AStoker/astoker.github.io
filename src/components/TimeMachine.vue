@@ -37,7 +37,7 @@ const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.v
 		:aria-describedby="compact ? undefined : `${id}-why`"
 	>
 		<legend class="kicker title">{{ timeMachine.title }}</legend>
-		<div class="stops">
+		<div class="stops" :style="{ '--stops': stops.length }">
 			<label v-for="stop in stops" :key="stop.id" class="stop">
 				<input
 					type="radio"
@@ -78,21 +78,26 @@ const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.v
 	align-items: flex-start;
 }
 
-/* The stops sit on a line, joined dot to dot */
+/* The stops sit on a line, joined dot to dot. On a phone they close up to fit. */
 .stops {
 	position: relative;
 	display: flex;
+	min-width: 0;
+	max-width: 100%; /* in the header's panel too, where the timeline stands in a column */
 }
 
+/* From the first dot to the last: half a stop in from each end */
 .stops::before {
 	content: '';
 	position: absolute;
 	top: 13px;
-	left: 28px;
-	right: 28px;
+	left: calc(50% / var(--stops));
+	right: calc(50% / var(--stops));
 	border-top: var(--line) solid var(--rule-strong);
 }
 
+/* 56px wide, but free to close up (a width, not a flex-basis, so it's also how wide the
+   timeline asks to be) */
 .stop {
 	position: relative;
 	display: flex;
@@ -100,6 +105,7 @@ const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.v
 	align-items: center;
 	gap: 4px;
 	width: 56px;
+	min-width: 0;
 	padding: 6px 0 4px;
 	font-family: var(--font-mono);
 	font-size: 0.75rem;

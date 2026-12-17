@@ -63,6 +63,32 @@ describe('the time machine in the header', () => {
 		expect(panel(wrapper).isVisible()).toBe(false)
 	})
 
+	it('shows the timeline itself in a year from before there were buttons', async () => {
+		const plain = timeMachine.eras.find((e) => 'openTimeline' in e && e.openTimeline)!
+		await setEra(plain.id)
+		const wrapper = mountHeader()
+		expect(button(wrapper).exists()).toBe(false)
+		expect(panel(wrapper).isVisible()).toBe(true)
+		document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+		await panel(wrapper).trigger('keydown', { key: 'Escape' })
+		expect(panel(wrapper).isVisible()).toBe(true) // nothing to close
+	})
+
+	it('stays open, focus and all, hopping from there to a year with a button', async () => {
+		const plain = timeMachine.eras.find((e) => 'openTimeline' in e && e.openTimeline)!
+		const other = timeMachine.eras.find((e) => !('openTimeline' in e))!
+		await setEra(plain.id)
+		const wrapper = mountHeader()
+		const dial = panel(wrapper).find<HTMLInputElement>(`input[value="${other.id}"]`)
+		dial.element.focus()
+		await dial.setValue(true)
+		await flushPromises()
+		expect(era.value).toBe(other.id)
+		expect(button(wrapper).attributes('aria-expanded')).toBe('true')
+		expect(panel(wrapper).isVisible()).toBe(true)
+		expect(document.activeElement).toBe(dial.element)
+	})
+
 	it('goes away back in today, with focus on my name', async () => {
 		await setEra('2014')
 		const wrapper = mountHeader()

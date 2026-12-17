@@ -40,637 +40,653 @@
 	--radius: 6px;
 	--radius-large: 12px;
 	--radius-round: 999px;
-}
 
-:root[data-era='2010'] body {
-	text-shadow: var(--letterpress);
-	background-color: var(--paper);
-	background-image:
-		repeating-linear-gradient(0deg, rgb(255 255 255 / 0.2) 0 1px, transparent 1px 3px),
-		repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px),
-		repeating-linear-gradient(45deg, rgb(0 0 0 / 0.015) 0 2px, transparent 2px 5px);
-}
-
-/* The paper grain, a little stronger, and the same in dark mode (there was no dark mode yet) */
-:root[data-era='2010'] body::after {
-	opacity: 0.07;
-	mix-blend-mode: multiply;
-	filter: none;
-}
-
-:root[data-era='2010'] ::selection {
-	color: var(--ink);
-	background: #b5d5ff;
-	text-shadow: none;
-}
-
-:root[data-era='2010'] .display {
-	letter-spacing: 0;
-}
-
-/* The big ones in Lobster. It only comes in one weight, so nothing gets a fake bold. */
-:root[data-era='2010'] :is(#top .name, .section-title, .off-title, .brand-name, .study .title, .end-title, .era-banner .name) {
-	font-family: var(--font-script);
-	font-weight: 400;
-	font-synthesis: none;
-}
-
-/* Pressed into the page */
-:root[data-era='2010'] .chip {
-	letter-spacing: 0.03em;
-	color: var(--ink-soft);
-	background: rgb(59 49 40 / 0.07);
-	border: 0;
-	box-shadow:
-		inset 0 1px 2px rgb(0 0 0 / 0.28),
-		0 1px 0 rgb(255 255 255 / 0.8);
-}
-
-/* Gel buttons: a highlight on the top half, a hard line across the middle */
-:root[data-era='2010'] .btn {
-	border: 1px solid;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.5),
-		0 1px 2px rgb(0 0 0 / 0.3);
-	transition: none;
-}
-
-:root[data-era='2010'] .btn:hover {
-	transform: none;
-	filter: brightness(1.07);
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.5),
-		0 1px 3px rgb(0 0 0 / 0.35);
-}
-
-:root[data-era='2010'] .btn:active {
-	filter: brightness(0.93);
-	box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.35);
-}
-
-:root[data-era='2010'] .btn-solid {
-	color: #fff;
-	text-shadow: 0 -1px 0 rgb(0 0 0 / 0.4);
-	background: linear-gradient(#4a86d4, #3a76c8 50%, #2b68bd 50%, #2f6fc6);
-	background-color: #2c66b3;
-	border-color: #1d4f91;
-}
-
-:root[data-era='2010'] :is(.btn-ghost, .btn-inverse) {
-	color: var(--ink);
-	text-shadow: 0 1px 0 #fff;
-	background: linear-gradient(#fff, #f2efe9 50%, #e2ded5 50%, #ebe7df);
-	background-color: #ebe7df;
-	border-color: #a3998a;
-}
-
-:root[data-era='2010'] .btn-inverse-ghost {
-	color: var(--on-card);
-	text-shadow: var(--embossed);
-	background: linear-gradient(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) 50%, rgb(0 0 0 / 0.12) 50%, rgb(0 0 0 / 0.04));
-	border-color: rgb(0 0 0 / 0.55);
-}
-
-/* ---------- The banner: a note on a legal pad ---------- */
-
-:root[data-era='2010'] .era-banner {
-	background-color: #fbf3c4;
-	background-image: repeating-linear-gradient(transparent 0 23px, rgb(90 140 190 / 0.35) 23px 24px);
-	border-bottom: 1px solid #c9b97a;
-	box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
-}
-
-:root[data-era='2010'] .era-banner .name {
-	font-size: 1.5rem;
-	line-height: 1.2;
-}
-
-/* ---------- Header: stitched leather ---------- */
-
-:root[data-era='2010'] .site-header {
-	--ink: var(--on-card);
-	--paper-raised: #4e3424; /* the menu that folds down from it, too */
-	--focus: var(--on-card);
-	text-shadow: var(--embossed);
-	background: var(--pebbled), linear-gradient(#77543c, #573a29);
-	background-color: #5a3d2b;
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-	border-bottom: 1px solid #2a1a10;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.15),
-		0 2px 8px rgb(0 0 0 / 0.35);
-}
-
-:root[data-era='2010'] .site-header::after {
-	content: '';
-	position: absolute;
-	inset: 5px 0;
-	border-block: var(--stitches);
-	pointer-events: none;
-}
-
-:root[data-era='2010'] .site-header .brand-name {
-	font-size: 1.5rem;
-}
-
-:root[data-era='2010'] .site-header .indicator {
-	color: var(--on-card);
-}
-
-/* The red badge from a phone's home screen */
-:root[data-era='2010'] .site-header .hunt {
-	font-family: var(--font-body);
-	font-weight: 700;
-	color: #fff;
-	text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35);
-	background: linear-gradient(#f0675a, #c62a1e 55%, #b52419);
-	background-color: #c62a1e;
-	border: 2px solid #fff;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.35),
-		0 2px 4px rgb(0 0 0 / 0.5);
-}
-
-:root[data-era='2010'] .site-header .hunt-icon {
-	color: #fff;
-}
-
-:root[data-era='2010'] .site-header .nav ul {
-	border-color: #2a1a10;
-}
-
-/* The header's time machine: a glossy button, and a panel of the same leather */
-:root[data-era='2010'] .site-header .era-button {
-	font-family: var(--font-body);
-	font-weight: 700;
-	color: var(--ink-fixed);
-	text-shadow: 0 1px 0 #fff;
-	background: linear-gradient(#fff, #f2efe9 50%, #e2ded5 50%, #ebe7df);
-	background-color: #ebe7df;
-	border: 1px solid #2a1a10;
-	box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
-}
-
-:root[data-era='2010'] .site-header .era-button[aria-expanded='true'] {
-	background: linear-gradient(#d9d3c7, #ebe7df);
-	box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
-}
-
-:root[data-era='2010'] .site-header .era-panel {
-	background: var(--pebbled), linear-gradient(#5e412e, #4a3122);
-	background-color: #4e3424;
-	border-color: #2a1a10;
-}
-
-/* ---------- Sections: an engraved line, and a little button for the number ---------- */
-
-:root[data-era='2010'] :is(.section-head, .site-footer .inner) {
-	border-top: 1px solid rgb(0 0 0 / 0.18);
-	box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75);
-}
-
-:root[data-era='2010'] .section-num {
-	display: inline-grid;
-	place-items: center;
-	width: 2.2em;
-	height: 2.2em;
-	font-family: var(--font-body);
-	font-weight: 700;
-	border-radius: 50%;
-	background: linear-gradient(#fdfbf6, #e1dbcf);
-	box-shadow:
-		inset 0 1px 0 #fff,
-		0 1px 2px rgb(0 0 0 / 0.35);
-}
-
-:root[data-era='2010'] .section-title {
-	font-size: clamp(2.6rem, 6vw, 4.2rem);
-	line-height: 1.1;
-	text-shadow: 0 2px 0 rgb(255 255 255 / 0.8);
-}
-
-/* ---------- Hero ---------- */
-
-:root[data-era='2010'] #top .name {
-	line-height: 1;
-	text-shadow: 0 3px 0 rgb(255 255 255 / 0.8);
-}
-
-:root[data-era='2010'] #top .resume a {
-	text-decoration-color: var(--red);
-}
-
-/* My portrait wall, in wooden frames */
-:root[data-era='2010'] #family .tile {
-	background: linear-gradient(#fdfbf5, #ece5d6);
-	background-color: #f6f1e7;
-	border: 8px solid #7a4b25;
-	border-image: var(--wood) 8;
-	border-radius: 2px;
-	box-shadow:
-		inset 0 0 0 1px rgb(0 0 0 / 0.25),
-		inset 0 3px 8px rgb(0 0 0 / 0.3),
-		0 4px 8px rgb(0 0 0 / 0.35);
-}
-
-/* Mine is red leather, stitched round the edge */
-:root[data-era='2010'] #family .me .tile {
-	background: var(--pebbled), linear-gradient(#c8493c, #9a2c22);
-	background-color: var(--red);
-	border: 0;
-	border-image: none;
-	border-radius: var(--radius-large);
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.25),
-		inset 0 -3px 8px rgb(0 0 0 / 0.35),
-		0 5px 12px -3px rgb(0 0 0 / 0.5);
-}
-
-:root[data-era='2010'] #family .me .tile::before {
-	content: '';
-	position: absolute;
-	inset: 9px;
-	border: var(--stitches);
-	border-radius: calc(var(--radius-large) - 7px);
-	pointer-events: none;
-}
-
-:root[data-era='2010'] #family .me .tag {
-	font-family: var(--font-script);
-	font-weight: 400;
-	font-size: 1.5rem;
-	text-shadow: var(--embossed);
-	font-synthesis: none;
-}
-
-:root[data-era='2010'] #family .again {
-	background: linear-gradient(#fff, #e2ded5);
-}
-
-/* ---------- Work: paper cards, and stamped placeholders ---------- */
-
-:root[data-era='2010'] :is(.slots .card, .study .frame, .study .glance) {
-	background: linear-gradient(#fffefb, #f6f2e9);
-	background-color: var(--paper-raised);
-	border-color: rgb(0 0 0 / 0.15);
-	box-shadow: var(--paper-shadow);
-}
-
-:root[data-era='2010'] .slots .card:hover {
-	transform: translateY(-2px);
-	box-shadow:
-		0 2px 3px rgb(0 0 0 / 0.2),
-		0 18px 26px -14px rgb(0 0 0 / 0.55);
-}
-
-:root[data-era='2010'] .slots .shot {
-	border-bottom-color: rgb(0 0 0 / 0.15);
-}
-
-:root[data-era='2010'] .slots .slot {
-	background: #dcd6ca;
-	border: 0;
-	box-shadow:
-		inset 0 2px 7px rgb(0 0 0 / 0.25),
-		0 1px 0 rgb(255 255 255 / 0.75);
-}
-
-:root[data-era='2010'] .slots .slot-num {
-	color: #7a6f61;
-}
-
-/* A rubber stamp */
-:root[data-era='2010'] .slots .slot-status {
-	font-weight: 700;
-	color: var(--red-text);
-	text-shadow: none;
-	border: 2px solid currentColor;
-	border-radius: 4px;
-	rotate: -6deg;
-}
-
-/* ---------- Experience ---------- */
-
-:root[data-era='2010'] #experience .highlight-title {
-	font-weight: 700;
-}
-
-/* The workbench, in a wooden frame */
-:root[data-era='2010'] .workshop {
-	box-shadow:
-		0 0 0 3px #a77443,
-		0 0 0 10px #7a4b25,
-		0 0 0 11px #4f3018,
-		0 10px 20px 6px rgb(0 0 0 / 0.35);
-}
-
-/* ---------- About: my facts on a legal pad ---------- */
-
-:root[data-era='2010'] #about .statement {
-	font-style: italic;
-}
-
-:root[data-era='2010'] #about .facts {
-	padding: 6px 16px;
-	background: #fdf8d2;
-	border-top: 18px solid #7b3f2a;
-	border-radius: 3px 3px 0 0;
-	box-shadow: var(--paper-shadow);
-}
-
-:root[data-era='2010'] #about .fact {
-	border-bottom-color: rgb(90 140 190 / 0.5);
-}
-
-:root[data-era='2010'] #about .fact:last-child {
-	border-bottom: 0;
-}
-
-/* ---------- Say hello: brown leather, stitched ---------- */
-
-:root[data-era='2010'] #contact .card {
-	text-shadow: var(--embossed);
-	background: var(--pebbled), linear-gradient(#6d4b35, #4a3021);
-	background-color: var(--card);
-	outline: var(--stitches);
-	outline-offset: -12px;
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.15),
-		0 8px 18px -6px rgb(0 0 0 / 0.55);
-}
-
-/* ---------- Footer: a gel switch, and glass beads on the time machine ---------- */
-
-:root[data-era='2010'] .site-footer .switch {
-	width: 46px;
-	height: 24px;
-	background: linear-gradient(#d6d1c7, #f4f1ea);
-	border: 1px solid #a3998a;
-	box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.3);
-}
-
-:root[data-era='2010'] .site-footer .toggle[aria-pressed='true'] .switch {
-	background: linear-gradient(#245fb0, #5d9ae6);
-	border-color: #1d4f91;
-}
-
-:root[data-era='2010'] .site-footer .knob,
-:root[data-era='2010'] .site-footer .toggle[aria-pressed='true'] .knob {
-	top: 1px;
-	left: 1px;
-	width: 20px;
-	height: 20px;
-	background: linear-gradient(#fff, #d9d4cb);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
-}
-
-:root[data-era='2010'] .site-footer .toggle[aria-pressed='true'] .knob {
-	transform: translateX(22px);
-}
-
-:root[data-era='2010'] .time-machine .stops::before {
-	border-top: 1px solid rgb(0 0 0 / 0.2);
-	box-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
-}
-
-:root[data-era='2010'] .time-machine .dial {
-	width: 16px;
-	height: 16px;
-	background: radial-gradient(circle at 35% 30%, #fff, #e2ddd3 60%, #c3bbac);
-	border: 1px solid #8f8573;
-	box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-}
-
-:root[data-era='2010'] .time-machine .dial:checked {
-	background: radial-gradient(circle at 35% 30%, #d6e8ff, #4a8fe0 45%, #1d57a6);
-	border-color: #1d4f91;
-}
-
-/* ---------- The toast: a heads-up display of dark glass ---------- */
-
-:root[data-era='2010'] .region .toast {
-	color: #fff;
-	text-shadow: 0 -1px 0 #000;
-	background: linear-gradient(rgb(72 70 66 / 0.94), rgb(28 26 24 / 0.94));
-	background-color: #2b2926;
-	border: 1px solid rgb(255 255 255 / 0.25);
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.25),
-		0 8px 24px rgb(0 0 0 / 0.5);
-	--focus: #fff;
-}
-
-/* ---------- A case study's own page ---------- */
-
-:root[data-era='2010'] .study .tradeoff {
-	background: #fdf8d2;
-	box-shadow: var(--paper-shadow);
-}
-
-/* ---------- Layout: a sheet of paper on the linen ----------
-   The 960 grid: one sheet of paper down the middle of the linen with the site on it, the
-   leather header as a strap across the top, ribbons for headings that wrap round the edges
-   of the sheet, my work as polaroids pinned to it, and my portraits hung a little crooked,
-   the way real frames always are. */
-
-:root[data-era='2010'] {
-	--sheet: 1000px;
-	--sheet-pad: clamp(20px, 5vw, 56px);
-	--fold: 14px; /* how far a ribbon wraps round the edge, and so the least linen beside the sheet */
-}
-
-/* A phone has only a sliver of linen beside the sheet, and the ribbons wrap into it */
-@media (max-width: 600px) {
-	:root[data-era='2010'] {
-		--fold: 6px;
+	body {
+		text-shadow: var(--letterpress);
+		background-color: var(--paper);
+		background-image:
+			repeating-linear-gradient(0deg, rgb(255 255 255 / 0.2) 0 1px, transparent 1px 3px),
+			repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px),
+			repeating-linear-gradient(45deg, rgb(0 0 0 / 0.015) 0 2px, transparent 2px 5px);
+
+		/* The paper grain, a little stronger, and the same in dark mode (there was no dark mode yet) */
+		&::after {
+			opacity: 0.07;
+			mix-blend-mode: multiply;
+			filter: none;
+		}
 	}
-}
 
-/* The strap is a little narrower than the window, so it holds everything a little closer */
-@media (max-width: 400px) {
-	:root[data-era='2010'] .site-header .inner {
-		gap: 8px;
-		padding-inline: 12px;
+	::selection {
+		color: var(--ink);
+		background: #b5d5ff;
+		text-shadow: none;
 	}
-}
 
-:root[data-era='2010'] .container {
-	max-width: calc(var(--sheet) + 2 * var(--sheet-pad));
-}
+	.display {
+		letter-spacing: 0;
+	}
 
-:root[data-era='2010'] .site-header {
-	width: min(100% - 2 * var(--fold), var(--sheet) + 32px);
-	margin-inline: auto;
-	border-radius: 0 0 12px 12px;
-}
+	/* The big ones in Lobster. It only comes in one weight, so nothing gets a fake bold. */
+	:is(#top .name, .section-title, .off-title, .brand-name, .study .title, .end-title, .era-banner .name) {
+		font-family: var(--font-script);
+		font-weight: 400;
+		font-synthesis: none;
+	}
 
-:root[data-era='2010'] main {
-	--paper: #fbf8f1; /* the sheet, for anything that needs to match it */
-	width: min(100% - 2 * var(--fold), var(--sheet));
-	margin: 36px auto 0;
-	padding-bottom: 64px;
-	background: var(--paper);
-	border-radius: 3px;
-	box-shadow:
-		0 1px 2px rgb(0 0 0 / 0.2),
-		0 22px 40px -24px rgb(0 0 0 / 0.55);
-}
+	/* Pressed into the page */
+	.chip {
+		letter-spacing: 0.03em;
+		color: var(--ink-soft);
+		background: rgb(59 49 40 / 0.07);
+		border: 0;
+		box-shadow:
+			inset 0 1px 2px rgb(0 0 0 / 0.28),
+			0 1px 0 rgb(255 255 255 / 0.8);
+	}
 
-:root[data-era='2010'] main .container {
-	max-width: none;
-	padding-inline: var(--sheet-pad);
-}
+	/* Gel buttons: a highlight on the top half, a hard line across the middle */
+	.btn {
+		border: 1px solid;
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.5),
+			0 1px 2px rgb(0 0 0 / 0.3);
+		transition: none;
 
-:root[data-era='2010'] .site-footer {
-	margin-top: 40px;
-}
+		&:hover {
+			transform: none;
+			filter: brightness(1.07);
+			box-shadow:
+				inset 0 1px 0 rgb(255 255 255 / 0.5),
+				0 1px 3px rgb(0 0 0 / 0.35);
+		}
 
-/* The ribbon: the number and title together make one band of red leather, out past both
-   edges of the sheet, with the ends folded back under it */
-:root[data-era='2010'] main .section-head {
-	align-items: stretch;
-	column-gap: 0;
-	padding-top: 0;
-	border: 0;
-	box-shadow: none;
-}
+		&:active {
+			filter: brightness(0.93);
+			box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.35);
+		}
+	}
 
-:root[data-era='2010'] main :is(.section-num, .section-title) {
-	position: relative;
-	color: var(--on-red);
-	text-shadow: var(--embossed);
-	background: var(--pebbled), linear-gradient(#c8493c, #a2302a);
-	background-color: var(--red);
-	box-shadow:
-		inset 0 1px 0 rgb(255 255 255 / 0.2),
-		0 4px 6px -3px rgb(0 0 0 / 0.5);
-}
+	.btn-solid {
+		color: #fff;
+		text-shadow: 0 -1px 0 rgb(0 0 0 / 0.4);
+		background: linear-gradient(#4a86d4, #3a76c8 50%, #2b68bd 50%, #2f6fc6);
+		background-color: #2c66b3;
+		border-color: #1d4f91;
+	}
 
-:root[data-era='2010'] main .section-num {
-	display: flex;
-	align-items: center;
-	width: auto;
-	height: auto;
-	margin-left: calc(-1 * (var(--sheet-pad) + var(--fold)));
-	padding: 0 16px 0 calc(var(--sheet-pad) + var(--fold));
-	border-radius: 0;
-}
+	:is(.btn-ghost, .btn-inverse) {
+		color: var(--ink);
+		text-shadow: 0 1px 0 #fff;
+		background: linear-gradient(#fff, #f2efe9 50%, #e2ded5 50%, #ebe7df);
+		background-color: #ebe7df;
+		border-color: #a3998a;
+	}
 
-:root[data-era='2010'] main .section-title {
-	margin: 0 calc(-1 * (var(--sheet-pad) + var(--fold))) 0 0;
-	padding: 0.12em calc(var(--sheet-pad) + var(--fold)) 0.2em 0;
-	font-size: clamp(2.2rem, 5vw, 3.4rem);
-}
+	.btn-inverse-ghost {
+		color: var(--on-card);
+		text-shadow: var(--embossed);
+		background: linear-gradient(rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.06) 50%, rgb(0 0 0 / 0.12) 50%, rgb(0 0 0 / 0.04));
+		border-color: rgb(0 0 0 / 0.55);
+	}
 
-/* The folds: a dark triangle under each end, back to the edge of the sheet */
-:root[data-era='2010'] main .section-num::before,
-:root[data-era='2010'] main .section-title::after {
-	content: '';
-	position: absolute;
-	top: 100%;
-	border-top: 10px solid #5e1a14;
-}
+	/* ---------- The banner: a note on a legal pad ---------- */
 
-:root[data-era='2010'] main .section-num::before {
-	left: 0;
-	border-left: var(--fold) solid transparent;
-}
+	.era-banner {
+		background-color: #fbf3c4;
+		background-image: repeating-linear-gradient(transparent 0 23px, rgb(90 140 190 / 0.35) 23px 24px);
+		border-bottom: 1px solid #c9b97a;
+		box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
 
-:root[data-era='2010'] main .section-title::after {
-	right: 0;
-	border-right: var(--fold) solid transparent;
-}
+		.name {
+			font-size: 1.5rem;
+			line-height: 1.2;
+		}
+	}
 
-:root[data-era='2010'] main .section-note {
-	margin-top: 18px;
-}
+	/* ---------- Header: stitched leather ---------- */
 
-/* My portraits, hung by hand */
-:root[data-era='2010'] #family .frames {
-	gap: 16px;
-}
+	.site-header {
+		--ink: var(--on-card);
+		--paper-raised: #4e3424; /* the menu that folds down from it, too */
+		--focus: var(--on-card);
+		text-shadow: var(--embossed);
+		background: var(--pebbled), linear-gradient(#77543c, #573a29);
+		background-color: #5a3d2b;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border-bottom: 1px solid #2a1a10;
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.15),
+			0 2px 8px rgb(0 0 0 / 0.35);
 
-:root[data-era='2010'] #family .frame:nth-child(1) .tile {
-	rotate: -1deg;
-}
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 5px 0;
+			border-block: var(--stitches);
+			pointer-events: none;
+		}
 
-:root[data-era='2010'] #family .frame:nth-child(2) .tile {
-	rotate: 2.5deg;
-}
+		.brand-name {
+			font-size: 1.5rem;
+		}
 
-:root[data-era='2010'] #family .frame:nth-child(3) .tile {
-	rotate: -2deg;
-}
+		.indicator {
+			color: var(--on-card);
+		}
 
-:root[data-era='2010'] #family .frame:nth-child(4) .tile {
-	rotate: 1.5deg;
-}
+		/* The red badge from a phone's home screen */
+		.hunt {
+			font-family: var(--font-body);
+			font-weight: 700;
+			color: #fff;
+			text-shadow: 0 -1px 0 rgb(0 0 0 / 0.35);
+			background: linear-gradient(#f0675a, #c62a1e 55%, #b52419);
+			background-color: #c62a1e;
+			border: 2px solid #fff;
+			box-shadow:
+				inset 0 1px 0 rgb(255 255 255 / 0.35),
+				0 2px 4px rgb(0 0 0 / 0.5);
+		}
 
-:root[data-era='2010'] #family .frame:nth-child(5) .tile {
-	rotate: -2.5deg;
-}
+		.hunt-icon {
+			color: #fff;
+		}
 
-:root[data-era='2010'] #family .frame:nth-child(6) .tile {
-	rotate: 2deg;
-}
+		.nav ul {
+			border-color: #2a1a10;
+		}
 
-/* My work: polaroids, taped to the sheet at a slant */
-:root[data-era='2010'] .slots {
-	gap: clamp(28px, 4vw, 44px);
-	padding-top: 10px;
-}
+		/* The header's time machine: a glossy button, and a panel of the same leather */
+		.era-button {
+			font-family: var(--font-body);
+			font-weight: 700;
+			color: var(--ink-fixed);
+			text-shadow: 0 1px 0 #fff;
+			background: linear-gradient(#fff, #f2efe9 50%, #e2ded5 50%, #ebe7df);
+			background-color: #ebe7df;
+			border: 1px solid #2a1a10;
+			box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+		}
 
-:root[data-era='2010'] .slots .card {
-	overflow: visible;
-	padding: 12px 12px 0;
-	background: #fff;
-	border: 0;
-	border-radius: 2px;
-	rotate: -2deg;
-}
+		.era-button[aria-expanded='true'] {
+			background: linear-gradient(#d9d3c7, #ebe7df);
+			box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+		}
 
-:root[data-era='2010'] .slots li:nth-child(2) :is(.card, .slot) {
-	rotate: 1.5deg;
-}
+		.era-panel {
+			background: var(--pebbled), linear-gradient(#5e412e, #4a3122);
+			background-color: #4e3424;
+			border-color: #2a1a10;
+		}
+	}
 
-:root[data-era='2010'] .slots li:nth-child(3) :is(.card, .slot) {
-	rotate: -1deg;
-}
+	/* ---------- Sections: an engraved line, and a little button for the number ---------- */
 
-:root[data-era='2010'] .slots .card:hover {
-	rotate: 0deg;
-}
+	:is(.section-head, .site-footer .inner) {
+		border-top: 1px solid rgb(0 0 0 / 0.18);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75);
+	}
 
-:root[data-era='2010'] .slots .shot {
-	border: 0;
-	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
-}
+	.section-num {
+		display: inline-grid;
+		place-items: center;
+		width: 2.2em;
+		height: 2.2em;
+		font-family: var(--font-body);
+		font-weight: 700;
+		border-radius: 50%;
+		background: linear-gradient(#fdfbf6, #e1dbcf);
+		box-shadow:
+			inset 0 1px 0 #fff,
+			0 1px 2px rgb(0 0 0 / 0.35);
+	}
 
-:root[data-era='2010'] .slots .body {
-	padding-inline: 6px;
-}
+	.section-title {
+		font-size: clamp(2.6rem, 6vw, 4.2rem);
+		line-height: 1.1;
+		text-shadow: 0 2px 0 rgb(255 255 255 / 0.8);
+	}
 
-/* A strip of tape across the top */
-:root[data-era='2010'] .slots .card::before {
-	content: '';
-	position: absolute;
-	top: -12px;
-	left: 50%;
-	z-index: 2;
-	width: 96px;
-	height: 26px;
-	background: rgb(255 250 225 / 0.7);
-	box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
-	translate: -50% 0;
-	rotate: -3deg;
-	pointer-events: none;
-}
+	/* ---------- Hero ---------- */
 
-:root[data-era='2010'].reduce-motion .slots .card:hover {
-	rotate: -2deg;
-}
+	#top {
+		.name {
+			line-height: 1;
+			text-shadow: 0 3px 0 rgb(255 255 255 / 0.8);
+		}
 
-:root[data-era='2010'].reduce-motion .slots li:nth-child(2) .card:hover {
-	rotate: 1.5deg;
+		.resume a {
+			text-decoration-color: var(--red);
+		}
+	}
+
+	/* My portrait wall, in wooden frames */
+	#family {
+		.tile {
+			background: linear-gradient(#fdfbf5, #ece5d6);
+			background-color: #f6f1e7;
+			border: 8px solid #7a4b25;
+			border-image: var(--wood) 8;
+			border-radius: 2px;
+			box-shadow:
+				inset 0 0 0 1px rgb(0 0 0 / 0.25),
+				inset 0 3px 8px rgb(0 0 0 / 0.3),
+				0 4px 8px rgb(0 0 0 / 0.35);
+		}
+
+		/* Mine is red leather, stitched round the edge */
+		.me .tile {
+			background: var(--pebbled), linear-gradient(#c8493c, #9a2c22);
+			background-color: var(--red);
+			border: 0;
+			border-image: none;
+			border-radius: var(--radius-large);
+			box-shadow:
+				inset 0 1px 0 rgb(255 255 255 / 0.25),
+				inset 0 -3px 8px rgb(0 0 0 / 0.35),
+				0 5px 12px -3px rgb(0 0 0 / 0.5);
+		}
+
+		.me .tile::before {
+			content: '';
+			position: absolute;
+			inset: 9px;
+			border: var(--stitches);
+			border-radius: calc(var(--radius-large) - 7px);
+			pointer-events: none;
+		}
+
+		.me .tag {
+			font-family: var(--font-script);
+			font-weight: 400;
+			font-size: 1.5rem;
+			text-shadow: var(--embossed);
+			font-synthesis: none;
+		}
+
+		.again {
+			background: linear-gradient(#fff, #e2ded5);
+		}
+	}
+
+	/* ---------- Work: paper cards, and stamped placeholders ---------- */
+
+	:is(.slots .card, .study .frame, .study .glance) {
+		background: linear-gradient(#fffefb, #f6f2e9);
+		background-color: var(--paper-raised);
+		border-color: rgb(0 0 0 / 0.15);
+		box-shadow: var(--paper-shadow);
+	}
+
+	.slots {
+		.card:hover {
+			transform: translateY(-2px);
+			box-shadow:
+				0 2px 3px rgb(0 0 0 / 0.2),
+				0 18px 26px -14px rgb(0 0 0 / 0.55);
+		}
+
+		.shot {
+			border-bottom-color: rgb(0 0 0 / 0.15);
+		}
+
+		.slot {
+			background: #dcd6ca;
+			border: 0;
+			box-shadow:
+				inset 0 2px 7px rgb(0 0 0 / 0.25),
+				0 1px 0 rgb(255 255 255 / 0.75);
+		}
+
+		.slot-num {
+			color: #7a6f61;
+		}
+
+		/* A rubber stamp */
+		.slot-status {
+			font-weight: 700;
+			color: var(--red-text);
+			text-shadow: none;
+			border: 2px solid currentColor;
+			border-radius: 4px;
+			rotate: -6deg;
+		}
+	}
+
+	/* ---------- Experience ---------- */
+
+	#experience .highlight-title {
+		font-weight: 700;
+	}
+
+	/* The workbench, in a wooden frame */
+	.workshop {
+		box-shadow:
+			0 0 0 3px #a77443,
+			0 0 0 10px #7a4b25,
+			0 0 0 11px #4f3018,
+			0 10px 20px 6px rgb(0 0 0 / 0.35);
+	}
+
+	/* ---------- About: my facts on a legal pad ---------- */
+
+	#about {
+		.statement {
+			font-style: italic;
+		}
+
+		.facts {
+			padding: 6px 16px;
+			background: #fdf8d2;
+			border-top: 18px solid #7b3f2a;
+			border-radius: 3px 3px 0 0;
+			box-shadow: var(--paper-shadow);
+		}
+
+		.fact {
+			border-bottom-color: rgb(90 140 190 / 0.5);
+		}
+
+		.fact:last-child {
+			border-bottom: 0;
+		}
+	}
+
+	/* ---------- Say hello: brown leather, stitched ---------- */
+
+	#contact .card {
+		text-shadow: var(--embossed);
+		background: var(--pebbled), linear-gradient(#6d4b35, #4a3021);
+		background-color: var(--card);
+		outline: var(--stitches);
+		outline-offset: -12px;
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.15),
+			0 8px 18px -6px rgb(0 0 0 / 0.55);
+	}
+
+	/* ---------- Footer: a gel switch, and glass beads on the time machine ---------- */
+
+	.site-footer {
+		.switch {
+			width: 46px;
+			height: 24px;
+			background: linear-gradient(#d6d1c7, #f4f1ea);
+			border: 1px solid #a3998a;
+			box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.3);
+		}
+
+		.toggle[aria-pressed='true'] .switch {
+			background: linear-gradient(#245fb0, #5d9ae6);
+			border-color: #1d4f91;
+		}
+
+		.knob,
+		.toggle[aria-pressed='true'] .knob {
+			top: 1px;
+			left: 1px;
+			width: 20px;
+			height: 20px;
+			background: linear-gradient(#fff, #d9d4cb);
+			box-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+		}
+
+		.toggle[aria-pressed='true'] .knob {
+			transform: translateX(22px);
+		}
+	}
+
+	.time-machine {
+		.stops::before {
+			border-top: 1px solid rgb(0 0 0 / 0.2);
+			box-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+		}
+
+		.dial {
+			width: 16px;
+			height: 16px;
+			background: radial-gradient(circle at 35% 30%, #fff, #e2ddd3 60%, #c3bbac);
+			border: 1px solid #8f8573;
+			box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+		}
+
+		.dial:checked {
+			background: radial-gradient(circle at 35% 30%, #d6e8ff, #4a8fe0 45%, #1d57a6);
+			border-color: #1d4f91;
+		}
+	}
+
+	/* ---------- The toast: a heads-up display of dark glass ---------- */
+
+	.region .toast {
+		color: #fff;
+		text-shadow: 0 -1px 0 #000;
+		background: linear-gradient(rgb(72 70 66 / 0.94), rgb(28 26 24 / 0.94));
+		background-color: #2b2926;
+		border: 1px solid rgb(255 255 255 / 0.25);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.25),
+			0 8px 24px rgb(0 0 0 / 0.5);
+		--focus: #fff;
+	}
+
+	/* ---------- A case study's own page ---------- */
+
+	.study .tradeoff {
+		background: #fdf8d2;
+		box-shadow: var(--paper-shadow);
+	}
+
+	/* ---------- Layout: a sheet of paper on the linen ----------
+	   The 960 grid: one sheet of paper down the middle of the linen with the site on it, the
+	   leather header as a strap across the top, ribbons for headings that wrap round the edges
+	   of the sheet, my work as polaroids pinned to it, and my portraits hung a little crooked,
+	   the way real frames always are. */
+
+	& {
+		--sheet: 1000px;
+		--sheet-pad: clamp(20px, 5vw, 56px);
+		--fold: 14px; /* how far a ribbon wraps round the edge, and so the least linen beside the sheet */
+	}
+
+	/* A phone has only a sliver of linen beside the sheet, and the ribbons wrap into it */
+	@media (max-width: 600px) {
+		& {
+			--fold: 6px;
+		}
+	}
+
+	/* The strap is a little narrower than the window, so it holds everything a little closer */
+	@media (max-width: 400px) {
+		.site-header .inner {
+			gap: 8px;
+			padding-inline: 12px;
+		}
+	}
+
+	.container {
+		max-width: calc(var(--sheet) + 2 * var(--sheet-pad));
+	}
+
+	.site-header {
+		width: min(100% - 2 * var(--fold), var(--sheet) + 32px);
+		margin-inline: auto;
+		border-radius: 0 0 12px 12px;
+	}
+
+	main {
+		--paper: #fbf8f1; /* the sheet, for anything that needs to match it */
+		width: min(100% - 2 * var(--fold), var(--sheet));
+		margin: 36px auto 0;
+		padding-bottom: 64px;
+		background: var(--paper);
+		border-radius: 3px;
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.2),
+			0 22px 40px -24px rgb(0 0 0 / 0.55);
+
+		.container {
+			max-width: none;
+			padding-inline: var(--sheet-pad);
+		}
+	}
+
+	.site-footer {
+		margin-top: 40px;
+	}
+
+	/* The ribbon: the number and title together make one band of red leather, out past both
+	   edges of the sheet, with the ends folded back under it */
+	main {
+		.section-head {
+			align-items: stretch;
+			column-gap: 0;
+			padding-top: 0;
+			border: 0;
+			box-shadow: none;
+		}
+
+		:is(.section-num, .section-title) {
+			position: relative;
+			color: var(--on-red);
+			text-shadow: var(--embossed);
+			background: var(--pebbled), linear-gradient(#c8493c, #a2302a);
+			background-color: var(--red);
+			box-shadow:
+				inset 0 1px 0 rgb(255 255 255 / 0.2),
+				0 4px 6px -3px rgb(0 0 0 / 0.5);
+		}
+
+		.section-num {
+			display: flex;
+			align-items: center;
+			width: auto;
+			height: auto;
+			margin-left: calc(-1 * (var(--sheet-pad) + var(--fold)));
+			padding: 0 16px 0 calc(var(--sheet-pad) + var(--fold));
+			border-radius: 0;
+		}
+
+		.section-title {
+			margin: 0 calc(-1 * (var(--sheet-pad) + var(--fold))) 0 0;
+			padding: 0.12em calc(var(--sheet-pad) + var(--fold)) 0.2em 0;
+			font-size: clamp(2.2rem, 5vw, 3.4rem);
+		}
+
+		/* The folds: a dark triangle under each end, back to the edge of the sheet */
+		.section-num::before,
+		.section-title::after {
+			content: '';
+			position: absolute;
+			top: 100%;
+			border-top: 10px solid #5e1a14;
+		}
+
+		.section-num::before {
+			left: 0;
+			border-left: var(--fold) solid transparent;
+		}
+
+		.section-title::after {
+			right: 0;
+			border-right: var(--fold) solid transparent;
+		}
+
+		.section-note {
+			margin-top: 18px;
+		}
+	}
+
+	/* My portraits, hung by hand */
+	#family {
+		.frames {
+			gap: 16px;
+		}
+
+		.frame:nth-child(1) .tile {
+			rotate: -1deg;
+		}
+
+		.frame:nth-child(2) .tile {
+			rotate: 2.5deg;
+		}
+
+		.frame:nth-child(3) .tile {
+			rotate: -2deg;
+		}
+
+		.frame:nth-child(4) .tile {
+			rotate: 1.5deg;
+		}
+
+		.frame:nth-child(5) .tile {
+			rotate: -2.5deg;
+		}
+
+		.frame:nth-child(6) .tile {
+			rotate: 2deg;
+		}
+	}
+
+	/* My work: polaroids, taped to the sheet at a slant */
+	.slots {
+		gap: clamp(28px, 4vw, 44px);
+		padding-top: 10px;
+
+		.card {
+			overflow: visible;
+			padding: 12px 12px 0;
+			background: #fff;
+			border: 0;
+			border-radius: 2px;
+			rotate: -2deg;
+		}
+
+		li:nth-child(2) :is(.card, .slot) {
+			rotate: 1.5deg;
+		}
+
+		li:nth-child(3) :is(.card, .slot) {
+			rotate: -1deg;
+		}
+
+		.card:hover {
+			rotate: 0deg;
+		}
+
+		.shot {
+			border: 0;
+			box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+		}
+
+		.body {
+			padding-inline: 6px;
+		}
+
+		/* A strip of tape across the top */
+		.card::before {
+			content: '';
+			position: absolute;
+			top: -12px;
+			left: 50%;
+			z-index: 2;
+			width: 96px;
+			height: 26px;
+			background: rgb(255 250 225 / 0.7);
+			box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+			translate: -50% 0;
+			rotate: -3deg;
+			pointer-events: none;
+		}
+	}
+
+	&.reduce-motion .slots .card:hover {
+		rotate: -2deg;
+	}
+
+	&.reduce-motion .slots li:nth-child(2) .card:hover {
+		rotate: 1.5deg;
+	}
 }

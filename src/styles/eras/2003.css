@@ -44,633 +44,655 @@
 	--radius: 14px;
 	--radius-large: 22px;
 	--radius-round: 999px;
-}
 
-/* Polka dots, tiled forever */
-:root[data-era='2003'] body {
-	font-size: 0.95rem;
-	background:
-		radial-gradient(circle, #ffe680 3px, transparent 3.5px) 0 0 / 28px 28px,
-		radial-gradient(circle, #ffdcee 3px, transparent 3.5px) 14px 14px / 28px 28px,
-		var(--paper);
-}
+	/* Polka dots, tiled forever */
+	body {
+		font-size: 0.95rem;
+		background:
+			radial-gradient(circle, #ffe680 3px, transparent 3.5px) 0 0 / 28px 28px,
+			radial-gradient(circle, #ffdcee 3px, transparent 3.5px) 14px 14px / 28px 28px,
+			var(--paper);
 
-:root[data-era='2003'] body::after {
-	display: none;
-}
+		&::after {
+			display: none;
+		}
+	}
 
-:root[data-era='2003'] ::selection {
-	color: #fff;
-	background: var(--red-text);
-}
+	::selection {
+		color: #fff;
+		background: var(--red-text);
+	}
 
-:root[data-era='2003'] :is(main, .site-footer) a:not(.btn) {
-	color: var(--link);
-	text-decoration-color: currentColor;
-}
+	:is(main, .site-footer) {
+		a:not(.btn) {
+			color: var(--link);
+			text-decoration-color: currentColor;
+		}
 
-:root[data-era='2003'] :is(main, .site-footer) a:not(.btn):hover {
-	color: var(--red-text);
-}
+		a:not(.btn):hover {
+			color: var(--red-text);
+		}
+	}
 
-:root[data-era='2003'] .display {
-	font-weight: 700;
-	letter-spacing: 0;
-}
+	.display {
+		font-weight: 700;
+		letter-spacing: 0;
+	}
 
-:root[data-era='2003'] .kicker {
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	color: var(--ink);
-}
+	.kicker {
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--ink);
+	}
 
-/* Every tag a different colour */
-:root[data-era='2003'] .chip {
-	font-weight: 700;
-	color: var(--ink);
-	background: #ccf2ff;
-	border-width: 2px;
-	border-color: var(--ink);
-}
+	/* Every tag a different colour */
+	.chip {
+		font-weight: 700;
+		color: var(--ink);
+		background: #ccf2ff;
+		border-width: 2px;
+		border-color: var(--ink);
 
-:root[data-era='2003'] .chip:nth-child(4n + 2) {
-	background: #ffd6ec;
-}
+		&:nth-child(4n + 2) {
+			background: #ffd6ec;
+		}
 
-:root[data-era='2003'] .chip:nth-child(4n + 3) {
-	background: #e2ffb3;
-}
+		&:nth-child(4n + 3) {
+			background: #e2ffb3;
+		}
 
-:root[data-era='2003'] .chip:nth-child(4n + 4) {
-	background: #fff0a6;
-}
+		&:nth-child(4n + 4) {
+			background: #fff0a6;
+		}
+	}
 
-/* Fat buttons with a shadow to press into, and a wiggle when you point at them */
-:root[data-era='2003'] .btn {
-	font-weight: 700;
-	color: var(--ink);
-	border: 3px solid var(--ink);
-	box-shadow: 0 4px 0 var(--ink);
-	transition:
-		transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
-		box-shadow 150ms;
-}
+	/* Fat buttons with a shadow to press into, and a wiggle when you point at them */
+	.btn {
+		font-weight: 700;
+		color: var(--ink);
+		border: 3px solid var(--ink);
+		box-shadow: 0 4px 0 var(--ink);
+		transition:
+			transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+			box-shadow 150ms;
 
-:root[data-era='2003'] .btn:hover {
-	transform: translateY(-2px) rotate(-2deg) scale(1.05);
-	box-shadow: 0 6px 0 var(--ink);
-}
+		&:hover {
+			transform: translateY(-2px) rotate(-2deg) scale(1.05);
+			box-shadow: 0 6px 0 var(--ink);
+		}
 
-:root[data-era='2003'] .btn:active {
-	transform: translateY(3px);
-	box-shadow: 0 1px 0 var(--ink);
-}
+		&:active {
+			transform: translateY(3px);
+			box-shadow: 0 1px 0 var(--ink);
+		}
+	}
 
-:root[data-era='2003'] :is(.btn-solid, .btn-inverse) {
-	background: linear-gradient(#ffe680, #ffb300);
-	background-color: #ffc933;
-}
+	:is(.btn-solid, .btn-inverse) {
+		background: linear-gradient(#ffe680, #ffb300);
+		background-color: #ffc933;
+	}
 
-:root[data-era='2003'] .btn-ghost {
-	background: #fff;
-}
+	.btn-ghost {
+		background: #fff;
+	}
 
-:root[data-era='2003'] .btn-inverse-ghost {
-	color: #fff;
-	background: #1f47a0;
-	border-color: var(--ink);
-}
+	.btn-inverse-ghost {
+		color: #fff;
+		background: #1f47a0;
+		border-color: var(--ink);
+	}
 
-/* ---------- The banner: a <marquee> that slides in and stops ---------- */
+	/* ---------- The banner: a <marquee> that slides in and stops ---------- */
 
-:root[data-era='2003'] .era-banner {
-	overflow: hidden;
-	color: #fff;
-	background: var(--ink);
-	border-bottom: 4px solid var(--yellow);
-	--focus: var(--yellow);
-}
+	.era-banner {
+		overflow: hidden;
+		color: #fff;
+		background: var(--ink);
+		border-bottom: 4px solid var(--yellow);
+		--focus: var(--yellow);
 
-:root[data-era='2003'] .era-banner .text {
-	animation: era-2003-marquee 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+		.text {
+			animation: era-2003-marquee 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+		}
+
+		.name {
+			font-family: var(--font-display);
+			font-size: 1.35rem;
+			color: var(--yellow);
+		}
+
+		.note {
+			color: #e9e6ff;
+		}
+	}
+
+	/* ---------- Header: a big blue bar with a yellow trim ---------- */
+
+	.site-header {
+		--ink: #fff; /* white on the blue, and in the menu that folds down from it */
+		--paper-raised: #2550b0;
+		--focus: var(--yellow);
+		background: linear-gradient(#4f8ef7, #2a5bbf 55%, #1f47a0);
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border-bottom: 4px solid var(--yellow);
+		box-shadow: 0 4px 0 #1b1464;
+
+		/* Yellow, outlined all the way round in navy, so it reads on every part of the blue */
+		.brand-name {
+			font-size: 1.35rem;
+			color: var(--yellow);
+			text-shadow:
+				-1px -1px 0 #1b1464,
+				1px -1px 0 #1b1464,
+				-1px 1px 0 #1b1464,
+				1px 1px 0 #1b1464,
+				3px 3px 0 #1b1464;
+		}
+
+		.nav a {
+			font-weight: 700;
+			text-shadow: 1px 1px 0 #1b1464;
+		}
+
+		.nav a:hover {
+			color: var(--yellow);
+		}
+
+		.indicator {
+			color: var(--yellow);
+		}
+
+		.hunt {
+			font-weight: 700;
+			color: #1b1464;
+			background: var(--yellow);
+			border: 3px solid #1b1464;
+		}
+
+		.hunt-icon {
+			color: #1b1464;
+		}
+
+		/* The header's time machine: a sky-blue button, and a panel that drops down like the menu */
+		.era-button {
+			font-weight: 700;
+			color: #1b1464;
+			background: #ccf2ff;
+			border: 3px solid #1b1464;
+		}
+
+		.era-button:hover,
+		.era-button[aria-expanded='true'] {
+			background: #fff;
+		}
+
+		.era-panel {
+			border: 3px solid #1b1464;
+			box-shadow: 5px 5px 0 var(--yellow);
+		}
+	}
+
+	/* ---------- Sections: a rainbow line, and the title on a sticker ---------- */
+
+	.section-head {
+		border-top: 6px solid;
+		border-image: var(--rainbow) 1;
+	}
+
+	.section-num {
+		font-family: var(--font-display);
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.section-title {
+		justify-self: start;
+		margin-top: 6px;
+		padding: 0.06em 0.45em 0.14em;
+		color: #fff;
+		background: var(--blue);
+		border: 3px solid #1b1464;
+		border-radius: var(--radius);
+		box-shadow: 5px 5px 0 #1b1464;
+		text-shadow: 2px 2px 0 #1b1464;
+		rotate: -2deg;
+
+		&::after {
+			content: ' ★';
+			content: ' ★' / '';
+			color: var(--yellow);
+		}
+	}
+
+	.site-footer .inner {
+		border-top: 6px solid;
+		border-image: var(--rainbow) 1;
+	}
+
+	/* ---------- Hero: my name in WordArt ---------- */
+
+	#top {
+		.name {
+			font-size: clamp(3.2rem, 9vw, 7.4rem);
+			line-height: 1.02;
+			color: var(--blue);
+			text-shadow:
+				3px 3px 0 var(--yellow),
+				6px 6px 0 #1b1464;
+		}
+
+		.name span:last-child {
+			color: #d4006f;
+			rotate: -3deg;
+			transform-origin: left;
+		}
+
+		.lede strong {
+			color: var(--red-text);
+		}
+	}
+
+	/* My portrait wall: empty frames dashed, found ones outlined with a shadow */
+	#family {
+		.tile {
+			background: #fff;
+			border: 3px dashed #7f9fe0;
+		}
+
+		.tile:hover {
+			transform: rotate(-3deg) scale(1.04);
+		}
+
+		.frame.found .tile,
+		.frame.active .tile {
+			border-style: solid;
+			border-color: #1b1464;
+			box-shadow: 4px 4px 0 var(--yellow);
+		}
+
+		.me .tile {
+			background: var(--red);
+			border: 3px solid #1b1464;
+			box-shadow: 6px 6px 0 #1b1464;
+		}
+
+		.tag {
+			font-weight: 700;
+			color: var(--ink);
+		}
+
+		.again {
+			background: #fff;
+		}
+	}
+
+	/* ---------- Work ---------- */
+
+	.slots {
+		.card {
+			background: #fff;
+			border-color: #1b1464;
+			box-shadow: 6px 6px 0 var(--red);
+		}
+
+		.card:hover {
+			transform: rotate(-1deg) translateY(-3px);
+			box-shadow: 9px 9px 0 var(--red);
+		}
+
+		.shot {
+			border-bottom-color: #1b1464;
+		}
+
+		.label {
+			font-weight: 700;
+		}
+
+		.slot {
+			background: #fff;
+			border: 3px dashed var(--red);
+		}
+
+		.slot-status {
+			font-weight: 700;
+			color: #1b1464;
+			background: var(--yellow);
+			border: 2px solid #1b1464;
+			rotate: -4deg;
+		}
+	}
+
+	/* ---------- Experience: every highlight in its own box ---------- */
+
+	#experience {
+		.highlights {
+			border: 0;
+		}
+
+		.highlight {
+			margin-bottom: 22px;
+			padding: 20px 24px;
+			background: #fff;
+			border: 3px solid #1b1464;
+			border-radius: var(--radius);
+			box-shadow: 6px 6px 0 var(--lime);
+		}
+
+		.highlight:nth-child(2) {
+			box-shadow: 6px 6px 0 var(--sky);
+		}
+
+		.highlight:nth-child(3) {
+			box-shadow: 6px 6px 0 var(--orange);
+		}
+
+		:is(.highlight-title, .craft-name) {
+			color: var(--blue);
+		}
+
+		.where {
+			font-weight: 700;
+		}
+
+		:is(.path li, .craft, .finale) {
+			border-color: var(--rule-strong);
+			border-style: dotted;
+			border-width: 3px 0 0;
+		}
+
+		.path li {
+			border-width: 0 0 3px;
+		}
+
+		.path {
+			border-top: 3px dotted var(--rule-strong);
+		}
+
+		.off-title {
+			color: #d4006f;
+			text-shadow: 3px 3px 0 var(--yellow);
+		}
+	}
+
+	.workshop {
+		border: 3px solid #1b1464;
+		box-shadow: 8px 8px 0 var(--yellow);
+	}
+
+	/* ---------- About: a striped table ---------- */
+
+	#about {
+		.statement {
+			color: var(--blue);
+		}
+
+		.facts {
+			overflow: hidden;
+			background: #fff;
+			border: 3px solid #1b1464;
+			border-radius: var(--radius);
+		}
+
+		.fact {
+			padding-inline: 14px;
+			border-bottom: 0;
+		}
+
+		.fact:nth-child(odd) {
+			background: #fff1a8;
+		}
+	}
+
+	/* ---------- Say hello ---------- */
+
+	#contact {
+		.card {
+			border: 3px solid #1b1464;
+			box-shadow: 8px 8px 0 var(--yellow);
+			--focus: var(--yellow);
+		}
+
+		.line {
+			text-shadow: 3px 3px 0 #1b1464;
+		}
+	}
+
+	/* ---------- Footer: a chunky switch, and stars on the time machine ---------- */
+
+	.site-footer {
+		.switch {
+			width: 40px;
+			height: 22px;
+			background: #fff;
+			border-width: 3px;
+		}
+
+		.toggle[aria-pressed='true'] .switch {
+			background: var(--lime);
+		}
+
+		.toggle[aria-pressed='true'] .knob {
+			background: #fff;
+			box-shadow: 0 0 0 2px var(--ink);
+		}
+	}
+
+	.time-machine {
+		.stops::before {
+			border-top: 3px dotted var(--rule-strong);
+		}
+
+		.dial:checked {
+			width: 22px;
+			height: 22px;
+			margin-top: -4px;
+			background: var(--red);
+			border: 0;
+			clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+			transform: none;
+		}
+	}
+
+	/* ---------- The toast ---------- */
+
+	.region {
+		.toast {
+			color: #fff;
+			background: var(--blue);
+			border: 3px solid #1b1464;
+			box-shadow: 5px 5px 0 var(--yellow);
+			--focus: var(--yellow);
+		}
+
+		.toast .icon {
+			color: var(--yellow);
+		}
+
+		.toast a {
+			color: #fff;
+		}
+	}
+
+	/* ---------- A case study's own page ---------- */
+
+	.study {
+		.title {
+			color: var(--blue);
+			text-shadow:
+				3px 3px 0 var(--yellow),
+				5px 5px 0 #1b1464;
+		}
+
+		:is(.frame, .glance) {
+			background: #fff;
+			border: 3px solid #1b1464;
+			box-shadow: 6px 6px 0 var(--red);
+		}
+
+		.tradeoff {
+			background: #fff;
+			border-left-color: var(--lime);
+		}
+	}
+
+	/* ---------- Less motion: no sliding, wiggling or tilting ---------- */
+
+	&.reduce-motion .era-banner .text {
+		animation: none;
+	}
+
+	&.reduce-motion :is(.btn, .btn:hover, .btn:active, .slots .card:hover, #family .tile:hover) {
+		transform: none;
+	}
+
+	/* ---------- Layout: a page in a box, with the links down the side ----------
+	   The portal look: the whole site in one box down the middle of the tiled background, my
+	   links stacked down the left as big buttons, and the footer across the bottom. On anything
+	   narrower than a laptop there's no room for a sidebar, so the bar stays across the top. */
+
+	@media (min-width: 960px) {
+		& {
+			--sidebar: 210px;
+			scroll-padding-top: 16px;
+		}
+
+		#app {
+			display: grid;
+			grid-template-columns: var(--sidebar) minmax(0, 1fr);
+			align-items: start;
+			width: min(100% - 48px, 1080px);
+			margin: 28px auto;
+			overflow: clip;
+			background:
+				linear-gradient(90deg, transparent calc(var(--sidebar) - 4px), var(--yellow) 0 var(--sidebar), transparent 0),
+				linear-gradient(#4f8ef7, #2a5bbf 30%, #1f47a0) 0 0 / var(--sidebar) 100% no-repeat,
+				var(--paper);
+			border: 3px solid #1b1464;
+			border-radius: var(--radius-large);
+			box-shadow: 10px 10px 0 var(--red);
+		}
+
+		.era-banner {
+			grid-column: 1 / -1;
+		}
+
+		main {
+			grid-column: 2;
+		}
+
+		.site-footer {
+			grid-column: 1 / -1;
+			margin-top: 0;
+			padding-bottom: 8px;
+			background: var(--paper);
+			border-top: 3px solid #1b1464;
+
+			.inner {
+				border-top: 0;
+			}
+		}
+
+		.container {
+			max-width: none;
+			padding-inline: 32px;
+		}
+
+		/* The header, turned on its side */
+		.site-header {
+			grid-column: 1;
+			top: 0;
+			padding-right: 4px; /* clear of the yellow trim */
+			background: none;
+			border: 0;
+			box-shadow: none;
+
+			.inner {
+				flex-direction: column;
+				align-items: stretch;
+				gap: 18px;
+				height: auto;
+				padding: 24px 16px 28px;
+			}
+
+			.brand {
+				flex-direction: column;
+				gap: 6px;
+				margin: 0;
+				text-align: center;
+			}
+
+			.brand-mark {
+				width: 64px;
+			}
+
+			.nav ul {
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			.nav a {
+				padding: 7px 12px;
+				color: #1b1464;
+				text-shadow: none;
+				background: linear-gradient(#fff6c2, #ffd23f);
+				background-color: #ffe066;
+				border: 3px solid #1b1464;
+				border-radius: 12px;
+				box-shadow: 0 4px 0 #1b1464;
+				transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+			}
+
+			.nav a::before {
+				content: '» ';
+				content: '» ' / '';
+			}
+
+			.nav a:hover {
+				color: #1b1464;
+				transform: translateX(4px) rotate(-2deg);
+			}
+
+			/* Where you are: a white button with a pink shadow */
+			.nav a[aria-current] {
+				background: #fff;
+				box-shadow: 0 4px 0 var(--red);
+			}
+
+			.indicator {
+				display: none;
+			}
+
+			:is(.hunt, .era-button) {
+				align-self: center;
+			}
+
+			/* The time machine opens out over the page, beside the sidebar */
+			.era-panel {
+				left: 0;
+				right: auto;
+			}
+		}
+
+		/* My name and wall share a narrower page */
+		.hero {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+			min-height: 0;
+			padding-top: 36px;
+		}
+
+		#top .name {
+			font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+		}
+
+		&.reduce-motion .site-header .nav a:hover {
+			transform: none;
+		}
+	}
 }
 
 @keyframes era-2003-marquee {
 	from {
 		transform: translateX(100vw);
-	}
-}
-
-:root[data-era='2003'] .era-banner .name {
-	font-family: var(--font-display);
-	font-size: 1.35rem;
-	color: var(--yellow);
-}
-
-:root[data-era='2003'] .era-banner .note {
-	color: #e9e6ff;
-}
-
-/* ---------- Header: a big blue bar with a yellow trim ---------- */
-
-:root[data-era='2003'] .site-header {
-	--ink: #fff; /* white on the blue, and in the menu that folds down from it */
-	--paper-raised: #2550b0;
-	--focus: var(--yellow);
-	background: linear-gradient(#4f8ef7, #2a5bbf 55%, #1f47a0);
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-	border-bottom: 4px solid var(--yellow);
-	box-shadow: 0 4px 0 #1b1464;
-}
-
-/* Yellow, outlined all the way round in navy, so it reads on every part of the blue */
-:root[data-era='2003'] .site-header .brand-name {
-	font-size: 1.35rem;
-	color: var(--yellow);
-	text-shadow:
-		-1px -1px 0 #1b1464,
-		1px -1px 0 #1b1464,
-		-1px 1px 0 #1b1464,
-		1px 1px 0 #1b1464,
-		3px 3px 0 #1b1464;
-}
-
-:root[data-era='2003'] .site-header .nav a {
-	font-weight: 700;
-	text-shadow: 1px 1px 0 #1b1464;
-}
-
-:root[data-era='2003'] .site-header .nav a:hover {
-	color: var(--yellow);
-}
-
-:root[data-era='2003'] .site-header .indicator {
-	color: var(--yellow);
-}
-
-:root[data-era='2003'] .site-header .hunt {
-	font-weight: 700;
-	color: #1b1464;
-	background: var(--yellow);
-	border: 3px solid #1b1464;
-}
-
-:root[data-era='2003'] .site-header .hunt-icon {
-	color: #1b1464;
-}
-
-/* The header's time machine: a sky-blue button, and a panel that drops down like the menu */
-:root[data-era='2003'] .site-header .era-button {
-	font-weight: 700;
-	color: #1b1464;
-	background: #ccf2ff;
-	border: 3px solid #1b1464;
-}
-
-:root[data-era='2003'] .site-header .era-button:hover,
-:root[data-era='2003'] .site-header .era-button[aria-expanded='true'] {
-	background: #fff;
-}
-
-:root[data-era='2003'] .site-header .era-panel {
-	border: 3px solid #1b1464;
-	box-shadow: 5px 5px 0 var(--yellow);
-}
-
-/* ---------- Sections: a rainbow line, and the title on a sticker ---------- */
-
-:root[data-era='2003'] .section-head {
-	border-top: 6px solid;
-	border-image: var(--rainbow) 1;
-}
-
-:root[data-era='2003'] .section-num {
-	font-family: var(--font-display);
-	font-size: 1.1rem;
-	font-weight: 700;
-}
-
-:root[data-era='2003'] .section-title {
-	justify-self: start;
-	margin-top: 6px;
-	padding: 0.06em 0.45em 0.14em;
-	color: #fff;
-	background: var(--blue);
-	border: 3px solid #1b1464;
-	border-radius: var(--radius);
-	box-shadow: 5px 5px 0 #1b1464;
-	text-shadow: 2px 2px 0 #1b1464;
-	rotate: -2deg;
-}
-
-:root[data-era='2003'] .section-title::after {
-	content: ' ★';
-	content: ' ★' / '';
-	color: var(--yellow);
-}
-
-:root[data-era='2003'] .site-footer .inner {
-	border-top: 6px solid;
-	border-image: var(--rainbow) 1;
-}
-
-/* ---------- Hero: my name in WordArt ---------- */
-
-:root[data-era='2003'] #top .name {
-	font-size: clamp(3.2rem, 9vw, 7.4rem);
-	line-height: 1.02;
-	color: var(--blue);
-	text-shadow:
-		3px 3px 0 var(--yellow),
-		6px 6px 0 #1b1464;
-}
-
-:root[data-era='2003'] #top .name span:last-child {
-	color: #d4006f;
-	rotate: -3deg;
-	transform-origin: left;
-}
-
-:root[data-era='2003'] #top .lede strong {
-	color: var(--red-text);
-}
-
-/* My portrait wall: empty frames dashed, found ones outlined with a shadow */
-:root[data-era='2003'] #family .tile {
-	background: #fff;
-	border: 3px dashed #7f9fe0;
-}
-
-:root[data-era='2003'] #family .tile:hover {
-	transform: rotate(-3deg) scale(1.04);
-}
-
-:root[data-era='2003'] #family .frame.found .tile,
-:root[data-era='2003'] #family .frame.active .tile {
-	border-style: solid;
-	border-color: #1b1464;
-	box-shadow: 4px 4px 0 var(--yellow);
-}
-
-:root[data-era='2003'] #family .me .tile {
-	background: var(--red);
-	border: 3px solid #1b1464;
-	box-shadow: 6px 6px 0 #1b1464;
-}
-
-:root[data-era='2003'] #family .tag {
-	font-weight: 700;
-	color: var(--ink);
-}
-
-:root[data-era='2003'] #family .again {
-	background: #fff;
-}
-
-/* ---------- Work ---------- */
-
-:root[data-era='2003'] .slots .card {
-	background: #fff;
-	border-color: #1b1464;
-	box-shadow: 6px 6px 0 var(--red);
-}
-
-:root[data-era='2003'] .slots .card:hover {
-	transform: rotate(-1deg) translateY(-3px);
-	box-shadow: 9px 9px 0 var(--red);
-}
-
-:root[data-era='2003'] .slots .shot {
-	border-bottom-color: #1b1464;
-}
-
-:root[data-era='2003'] .slots .label {
-	font-weight: 700;
-}
-
-:root[data-era='2003'] .slots .slot {
-	background: #fff;
-	border: 3px dashed var(--red);
-}
-
-:root[data-era='2003'] .slots .slot-status {
-	font-weight: 700;
-	color: #1b1464;
-	background: var(--yellow);
-	border: 2px solid #1b1464;
-	rotate: -4deg;
-}
-
-/* ---------- Experience: every highlight in its own box ---------- */
-
-:root[data-era='2003'] #experience .highlights {
-	border: 0;
-}
-
-:root[data-era='2003'] #experience .highlight {
-	margin-bottom: 22px;
-	padding: 20px 24px;
-	background: #fff;
-	border: 3px solid #1b1464;
-	border-radius: var(--radius);
-	box-shadow: 6px 6px 0 var(--lime);
-}
-
-:root[data-era='2003'] #experience .highlight:nth-child(2) {
-	box-shadow: 6px 6px 0 var(--sky);
-}
-
-:root[data-era='2003'] #experience .highlight:nth-child(3) {
-	box-shadow: 6px 6px 0 var(--orange);
-}
-
-:root[data-era='2003'] #experience :is(.highlight-title, .craft-name) {
-	color: var(--blue);
-}
-
-:root[data-era='2003'] #experience .where {
-	font-weight: 700;
-}
-
-:root[data-era='2003'] #experience :is(.path li, .craft, .finale) {
-	border-color: var(--rule-strong);
-	border-style: dotted;
-	border-width: 3px 0 0;
-}
-
-:root[data-era='2003'] #experience .path li {
-	border-width: 0 0 3px;
-}
-
-:root[data-era='2003'] #experience .path {
-	border-top: 3px dotted var(--rule-strong);
-}
-
-:root[data-era='2003'] #experience .off-title {
-	color: #d4006f;
-	text-shadow: 3px 3px 0 var(--yellow);
-}
-
-:root[data-era='2003'] .workshop {
-	border: 3px solid #1b1464;
-	box-shadow: 8px 8px 0 var(--yellow);
-}
-
-/* ---------- About: a striped table ---------- */
-
-:root[data-era='2003'] #about .statement {
-	color: var(--blue);
-}
-
-:root[data-era='2003'] #about .facts {
-	overflow: hidden;
-	background: #fff;
-	border: 3px solid #1b1464;
-	border-radius: var(--radius);
-}
-
-:root[data-era='2003'] #about .fact {
-	padding-inline: 14px;
-	border-bottom: 0;
-}
-
-:root[data-era='2003'] #about .fact:nth-child(odd) {
-	background: #fff1a8;
-}
-
-/* ---------- Say hello ---------- */
-
-:root[data-era='2003'] #contact .card {
-	border: 3px solid #1b1464;
-	box-shadow: 8px 8px 0 var(--yellow);
-	--focus: var(--yellow);
-}
-
-:root[data-era='2003'] #contact .line {
-	text-shadow: 3px 3px 0 #1b1464;
-}
-
-/* ---------- Footer: a chunky switch, and stars on the time machine ---------- */
-
-:root[data-era='2003'] .site-footer .switch {
-	width: 40px;
-	height: 22px;
-	background: #fff;
-	border-width: 3px;
-}
-
-:root[data-era='2003'] .site-footer .toggle[aria-pressed='true'] .switch {
-	background: var(--lime);
-}
-
-:root[data-era='2003'] .site-footer .toggle[aria-pressed='true'] .knob {
-	background: #fff;
-	box-shadow: 0 0 0 2px var(--ink);
-}
-
-:root[data-era='2003'] .time-machine .stops::before {
-	border-top: 3px dotted var(--rule-strong);
-}
-
-:root[data-era='2003'] .time-machine .dial:checked {
-	width: 22px;
-	height: 22px;
-	margin-top: -4px;
-	background: var(--red);
-	border: 0;
-	clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-	transform: none;
-}
-
-/* ---------- The toast ---------- */
-
-:root[data-era='2003'] .region .toast {
-	color: #fff;
-	background: var(--blue);
-	border: 3px solid #1b1464;
-	box-shadow: 5px 5px 0 var(--yellow);
-	--focus: var(--yellow);
-}
-
-:root[data-era='2003'] .region .toast .icon {
-	color: var(--yellow);
-}
-
-:root[data-era='2003'] .region .toast a {
-	color: #fff;
-}
-
-/* ---------- A case study's own page ---------- */
-
-:root[data-era='2003'] .study .title {
-	color: var(--blue);
-	text-shadow:
-		3px 3px 0 var(--yellow),
-		5px 5px 0 #1b1464;
-}
-
-:root[data-era='2003'] .study :is(.frame, .glance) {
-	background: #fff;
-	border: 3px solid #1b1464;
-	box-shadow: 6px 6px 0 var(--red);
-}
-
-:root[data-era='2003'] .study .tradeoff {
-	background: #fff;
-	border-left-color: var(--lime);
-}
-
-/* ---------- Less motion: no sliding, wiggling or tilting ---------- */
-
-:root[data-era='2003'].reduce-motion .era-banner .text {
-	animation: none;
-}
-
-:root[data-era='2003'].reduce-motion :is(.btn, .btn:hover, .btn:active, .slots .card:hover, #family .tile:hover) {
-	transform: none;
-}
-
-/* ---------- Layout: a page in a box, with the links down the side ----------
-   The portal look: the whole site in one box down the middle of the tiled background, my
-   links stacked down the left as big buttons, and the footer across the bottom. On anything
-   narrower than a laptop there's no room for a sidebar, so the bar stays across the top. */
-
-@media (min-width: 960px) {
-	:root[data-era='2003'] {
-		--sidebar: 210px;
-		scroll-padding-top: 16px;
-	}
-
-	:root[data-era='2003'] #app {
-		display: grid;
-		grid-template-columns: var(--sidebar) minmax(0, 1fr);
-		align-items: start;
-		width: min(100% - 48px, 1080px);
-		margin: 28px auto;
-		overflow: clip;
-		background:
-			linear-gradient(90deg, transparent calc(var(--sidebar) - 4px), var(--yellow) 0 var(--sidebar), transparent 0),
-			linear-gradient(#4f8ef7, #2a5bbf 30%, #1f47a0) 0 0 / var(--sidebar) 100% no-repeat,
-			var(--paper);
-		border: 3px solid #1b1464;
-		border-radius: var(--radius-large);
-		box-shadow: 10px 10px 0 var(--red);
-	}
-
-	:root[data-era='2003'] .era-banner {
-		grid-column: 1 / -1;
-	}
-
-	:root[data-era='2003'] main {
-		grid-column: 2;
-	}
-
-	:root[data-era='2003'] .site-footer {
-		grid-column: 1 / -1;
-		margin-top: 0;
-		padding-bottom: 8px;
-		background: var(--paper);
-		border-top: 3px solid #1b1464;
-	}
-
-	:root[data-era='2003'] .site-footer .inner {
-		border-top: 0;
-	}
-
-	:root[data-era='2003'] .container {
-		max-width: none;
-		padding-inline: 32px;
-	}
-
-	/* The header, turned on its side */
-	:root[data-era='2003'] .site-header {
-		grid-column: 1;
-		top: 0;
-		padding-right: 4px; /* clear of the yellow trim */
-		background: none;
-		border: 0;
-		box-shadow: none;
-	}
-
-	:root[data-era='2003'] .site-header .inner {
-		flex-direction: column;
-		align-items: stretch;
-		gap: 18px;
-		height: auto;
-		padding: 24px 16px 28px;
-	}
-
-	:root[data-era='2003'] .site-header .brand {
-		flex-direction: column;
-		gap: 6px;
-		margin: 0;
-		text-align: center;
-	}
-
-	:root[data-era='2003'] .site-header .brand-mark {
-		width: 64px;
-	}
-
-	:root[data-era='2003'] .site-header .nav ul {
-		flex-direction: column;
-		gap: 12px;
-	}
-
-	:root[data-era='2003'] .site-header .nav a {
-		padding: 7px 12px;
-		color: #1b1464;
-		text-shadow: none;
-		background: linear-gradient(#fff6c2, #ffd23f);
-		background-color: #ffe066;
-		border: 3px solid #1b1464;
-		border-radius: 12px;
-		box-shadow: 0 4px 0 #1b1464;
-		transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
-	}
-
-	:root[data-era='2003'] .site-header .nav a::before {
-		content: '» ';
-		content: '» ' / '';
-	}
-
-	:root[data-era='2003'] .site-header .nav a:hover {
-		color: #1b1464;
-		transform: translateX(4px) rotate(-2deg);
-	}
-
-	/* Where you are: a white button with a pink shadow */
-	:root[data-era='2003'] .site-header .nav a[aria-current] {
-		background: #fff;
-		box-shadow: 0 4px 0 var(--red);
-	}
-
-	:root[data-era='2003'] .site-header .indicator {
-		display: none;
-	}
-
-	:root[data-era='2003'] .site-header :is(.hunt, .era-button) {
-		align-self: center;
-	}
-
-	/* The time machine opens out over the page, beside the sidebar */
-	:root[data-era='2003'] .site-header .era-panel {
-		left: 0;
-		right: auto;
-	}
-
-	/* My name and wall share a narrower page */
-	:root[data-era='2003'] .hero {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
-		min-height: 0;
-		padding-top: 36px;
-	}
-
-	:root[data-era='2003'] #top .name {
-		font-size: clamp(3.2rem, 6.2vw, 5.4rem);
-	}
-
-	:root[data-era='2003'].reduce-motion .site-header .nav a:hover {
-		transform: none;
 	}
 }

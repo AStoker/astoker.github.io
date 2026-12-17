@@ -8,7 +8,14 @@ const dir = 'src/styles/eras' // tests run from the root of the repo
 const read = (file: string) => readFileSync(`${dir}/${file}`, 'utf8')
 const index = read('index.css')
 
-/** Every style rule's selector list, inside @media and @supports too, but not keyframe steps. */
+// At-rules whose blocks hold descriptors or keyframe steps, not style rules
+const NOT_RULES = /^@(keyframes|font-face|property|counter-style|page|font-feature-values)\b/
+
+/**
+ * Every top-level style rule's selector list, inside @media, @supports and the like too, but not
+ * keyframe steps. Rules nested inside a style rule aren't listed: nesting makes them relative to
+ * the rule around them, so they can only ever match inside it.
+ */
 function selectors(css: string): string[] {
 	const found: string[] = []
 	// Comments out, and no braces or semicolons inside strings to trip over
@@ -32,7 +39,7 @@ function selectors(css: string): string[] {
 					i++
 				}
 				const close = i - 1
-				if (head.startsWith('@media') || head.startsWith('@supports')) {
+				if (head.startsWith('@') && !NOT_RULES.test(head)) {
 					i = open
 					walk(close, false)
 					i = close + 1
@@ -82,6 +89,17 @@ describe.each(timeMachine.eras.map((e) => [e.id]))('%s', (id) => {
 	it('names its animations after the year, so they can’t clash with another’s', () => {
 		const names = [...css.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1])
 		for (const name of names) expect(name).toMatch(new RegExp(`^era-${id}-`))
+	})
+
+	// The year's rules nest inside its :root[data-era] block, but an animation can't: the
+	// browser quietly drops @keyframes inside a style rule, so it would never play.
+	it('keeps its animations outside the year’s block, where they work', () => {
+		const clean = css.replace(/\/\*[\s\S]*?\*\//g, '')
+		for (const match of clean.matchAll(/@keyframes\s+([\w-]+)/g)) {
+			const before = clean.slice(0, match.index)
+			const depth = (before.match(/{/g) ?? []).length - (before.match(/}/g) ?? []).length
+			expect(depth, match[1]).toBe(0)
+		}
 	})
 })
 

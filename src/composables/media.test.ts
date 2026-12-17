@@ -66,6 +66,27 @@ describe('reduced motion', () => {
 	})
 })
 
+describe('a year that holds still', () => {
+	it('reduces motion whatever the system says', async () => {
+		const { reducedMotion, prefersReducedMotion, holdStill } = await freshMedia()
+		holdStill(true)
+		expect(reducedMotion.value).toBe(true)
+		expect(prefersReducedMotion.value).toBe(false) // it's the year's doing, not the visitor's
+		holdStill(false)
+		expect(reducedMotion.value).toBe(false)
+	})
+
+	it('lets the visitor’s own choice win', async () => {
+		const { reducedMotion, holdStill, setReducedMotion } = await freshMedia()
+		holdStill(true)
+		setReducedMotion(false)
+		expect(reducedMotion.value).toBe(false)
+		setReducedMotion(true)
+		holdStill(false)
+		expect(reducedMotion.value).toBe(true)
+	})
+})
+
 describe('other media queries', () => {
 	it('canHover and narrowScreen follow the window', async () => {
 		const { canHover, narrowScreen } = await freshMedia()

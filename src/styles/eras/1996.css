@@ -1,7 +1,7 @@
 /* ---------- 1996: the first homepages ----------
-   What a page looked like with hardly any CSS at all: the browser's grey, Times New Roman,
-   blue underlined links, bevelled buttons, and an etched line between everything. No hover
-   effects, no rounded corners, and a hit counter (well, a cousin counter) in the corner. */
+   A homepage from before stylesheets caught on: the browser's grey, Times New Roman, blue
+   underlined links, bevelled buttons, and an etched line between everything. No hover
+   effects, no rounded corners, and a hit counter (well, a cousin counter) at the top. */
 
 :root[data-era='1996'] {
 	color-scheme: light;
@@ -41,578 +41,577 @@
 	--button-pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
 
 	scroll-behavior: auto;
-}
 
-:root[data-era='1996'] body {
-	-webkit-font-smoothing: auto;
-	font-size: 1.0625rem;
-}
+	body {
+		-webkit-font-smoothing: auto;
+		font-size: 1.0625rem;
 
-/* No paper grain: the grey was the whole background */
-:root[data-era='1996'] body::after {
-	display: none;
-}
+		/* No paper grain: the grey was the whole background */
+		&::after {
+			display: none;
+		}
+	}
 
-:root[data-era='1996'] ::selection {
-	color: #fff;
-	background: #000080;
-}
+	::selection {
+		color: #fff;
+		background: #000080;
+	}
 
-/* Every link blue and underlined, and purple once you've been */
-:root[data-era='1996'] a:not(.btn, .brand, .hunt, .skip-link) {
-	color: var(--link);
-	text-decoration: underline;
-}
+	/* Every link blue and underlined, and purple once you've been */
+	a:not(.btn, .brand, .hunt, .skip-link) {
+		color: var(--link);
+		text-decoration: underline;
 
-:root[data-era='1996'] a:not(.btn, .brand, .hunt, .skip-link):visited {
-	color: var(--visited);
-}
+		&:visited {
+			color: var(--visited);
+		}
+	}
 
-:root[data-era='1996'] .display {
-	font-weight: 700;
-	letter-spacing: 0;
-}
+	.display {
+		font-weight: 700;
+		letter-spacing: 0;
+	}
 
-:root[data-era='1996'] .kicker {
-	letter-spacing: 0;
-	color: var(--ink);
-}
+	.kicker {
+		letter-spacing: 0;
+		color: var(--ink);
+	}
 
-:root[data-era='1996'] .chip {
-	padding: 1px 6px;
-	letter-spacing: 0;
-	color: var(--ink);
-	background: #fff;
-	border-width: 1px;
-	border-color: var(--sunken);
-}
+	.chip {
+		padding: 1px 6px;
+		letter-spacing: 0;
+		color: var(--ink);
+		background: #fff;
+		border-width: 1px;
+		border-color: var(--sunken);
+	}
 
-/* Buttons from a dialog box */
-:root[data-era='1996'] .btn {
-	gap: 6px;
-	padding: 0.55em 1.2em;
-	font-family: var(--font-ui);
-	font-weight: 400;
-	color: #000;
-	background: #c0c0c0;
-	border: 0;
-	box-shadow: var(--button);
-	transition: none;
-}
+	/* Buttons from a dialog box */
+	.btn {
+		gap: 6px;
+		padding: 0.55em 1.2em;
+		font-family: var(--font-ui);
+		font-weight: 400;
+		color: #000;
+		background: #c0c0c0;
+		border: 0;
+		box-shadow: var(--button);
+		transition: none;
 
-:root[data-era='1996'] .btn:hover {
-	transform: none;
-	box-shadow: var(--button);
-}
+		&:hover {
+			transform: none;
+			box-shadow: var(--button);
+		}
 
-:root[data-era='1996'] .btn:active {
-	box-shadow: var(--button-pressed);
-}
+		&:active {
+			box-shadow: var(--button-pressed);
+		}
 
-:root[data-era='1996'] .btn:focus-visible {
-	outline-offset: -6px;
-}
+		&:focus-visible {
+			outline-offset: -6px;
+		}
+	}
 
-/* ---------- The banner: under construction ---------- */
+	/* ---------- The banner: under construction ---------- */
 
-:root[data-era='1996'] .era-banner {
-	background: #ffd800;
-	border: 0;
-	border-block: 10px solid;
-	border-image: repeating-linear-gradient(-45deg, #000 0 10px, #ffd800 10px 20px) 10;
-}
+	.era-banner {
+		background: #ffd800;
+		border: 0;
+		border-block: 10px solid;
+		border-image: repeating-linear-gradient(-45deg, #000 0 10px, #ffd800 10px 20px) 10;
 
-:root[data-era='1996'] .era-banner .text {
-	color: #000;
-}
+		.text {
+			color: #000;
+		}
 
-:root[data-era='1996'] .era-banner .note {
-	color: #000;
-}
+		.note {
+			color: #000;
+		}
 
-/* <blink>, but only five times, and never with motion reduced */
-:root[data-era='1996'] .era-banner .name {
-	font-size: 1.15rem;
-	text-transform: uppercase;
-	animation: era-1996-blink 1s step-end 5;
+		/* <blink>, but only five times, and never with motion reduced */
+		.name {
+			font-size: 1.15rem;
+			text-transform: uppercase;
+			animation: era-1996-blink 1s step-end 5;
+		}
+	}
+
+	&.reduce-motion .era-banner .name {
+		animation: none;
+	}
+
+	/* ---------- Header ---------- */
+
+	.site-header {
+		background: #c0c0c0;
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+		border-bottom: 2px solid;
+		border-color: var(--raised);
+		box-shadow: 0 1px 0 #000;
+
+		.nav a {
+			font-weight: 400;
+		}
+
+		/* A hit counter, as every homepage had */
+		.hunt {
+			padding: 3px 8px;
+			font-family: var(--font-mono);
+			color: #0f0;
+			background: #000;
+			border: 2px solid;
+			border-color: var(--sunken);
+		}
+
+		.hunt-icon {
+			color: #0f0;
+		}
+
+		.nav ul {
+			box-shadow: none;
+			border-color: var(--raised);
+		}
+	}
+
+	/* ---------- Sections: an etched <hr> over each one ---------- */
+
+	.section-head {
+		border-top: 1px solid #808080;
+		box-shadow: inset 0 1px 0 #fff;
+	}
+
+	.site-footer {
+		.inner {
+			border-top: 1px solid #808080;
+			box-shadow: inset 0 1px 0 #fff;
+		}
+
+		.time-machine {
+			border-top-style: solid;
+			border-top-color: #808080;
+			box-shadow: inset 0 1px 0 #fff;
+		}
+	}
+
+	/* ---------- Hero and my portrait wall ---------- */
+
+	#top .lede,
+	#top .format {
+		color: var(--ink);
+	}
+
+	#family {
+		.tile {
+			border: 2px solid;
+			border-color: var(--raised);
+			transition: none;
+		}
+
+		.tile:hover {
+			transform: none;
+		}
+
+		.frame.found .tile,
+		.frame.active .tile {
+			border-style: solid;
+			border-color: var(--sunken);
+			background: #fff;
+		}
+
+		.me .tile {
+			border: 2px solid;
+			border-color: var(--raised);
+		}
+
+		.tag {
+			letter-spacing: 0;
+			color: var(--ink);
+		}
+
+		.again {
+			background: #c0c0c0;
+		}
+	}
+
+	/* ---------- Work: the empty slots are under construction ---------- */
+
+	.slots {
+		.card {
+			border: 2px solid;
+			border-color: var(--raised);
+			transition: none;
+		}
+
+		.card:hover {
+			transform: none;
+			box-shadow: none;
+		}
+
+		.card:hover .shot img {
+			scale: 1;
+		}
+
+		.shot {
+			border-bottom: 2px solid #808080;
+		}
+
+		.slot {
+			background: #c0c0c0;
+			border: 10px solid;
+			border-image: repeating-linear-gradient(-45deg, #000 0 10px, #ffd800 10px 20px) 10;
+		}
+
+		.slot-num {
+			color: #404040;
+		}
+
+		.slot-status {
+			color: #000;
+			background: #ffd800;
+			border: 2px solid #000;
+		}
+	}
+
+	/* ---------- Experience, About and Say hello ---------- */
+
+	.workshop {
+		border: 2px solid;
+		border-color: var(--sunken);
+	}
+
+	#about {
+		.facts {
+			background: #fff;
+			border: 2px solid;
+			border-color: var(--sunken);
+		}
+
+		.fact {
+			padding-inline: 10px;
+			border-bottom: 1px solid #c0c0c0;
+		}
+	}
+
+	#contact {
+		.card {
+			border: 2px solid;
+			border-color: var(--raised);
+			--focus: #fff;
+		}
+
+		.btn {
+			--focus: #000;
+		}
+	}
+
+	/* ---------- Footer: the switches become a checkbox, the time machine real radio buttons ---------- */
+
+	.site-footer {
+		.switch {
+			width: 16px;
+			height: 16px;
+			background: #fff;
+			border: 2px solid;
+			border-color: var(--sunken);
+		}
+
+		.knob {
+			top: 1px;
+			left: 3px;
+			width: 5px;
+			height: 9px;
+			background: none;
+			border: solid transparent;
+			border-width: 0 2px 2px 0;
+			border-radius: 0;
+			transform: rotate(45deg);
+			transition: none;
+		}
+
+		.toggle[aria-pressed='true'] .switch {
+			background: #fff;
+		}
+
+		.toggle[aria-pressed='true'] .knob {
+			background: none;
+			border-color: #000;
+			transform: rotate(45deg);
+		}
+	}
+
+	.time-machine {
+		.dial {
+			appearance: auto;
+			accent-color: #000;
+			transform: none;
+			transition: none;
+		}
+
+		.stops::before {
+			border-top-color: #808080;
+		}
+	}
+
+	/* ---------- The header's time machine: a button and a little window ---------- */
+
+	.site-header {
+		.era-button {
+			font-family: var(--font-ui);
+			font-weight: 400;
+			color: #000;
+			background: #c0c0c0;
+			border: 0;
+			box-shadow: var(--button);
+		}
+
+		.era-button[aria-expanded='true'] {
+			box-shadow: var(--button-pressed);
+		}
+
+		.era-button:focus-visible {
+			outline-offset: -5px;
+		}
+
+		.era-panel {
+			background: #c0c0c0;
+			border: 0;
+			box-shadow:
+				var(--button),
+				4px 4px 0 rgb(0 0 0 / 0.5);
+		}
+	}
+
+	@media (min-width: 541px) {
+		.site-header .era-panel {
+			right: 50%;
+			transform: translateX(50%);
+		}
+	}
+
+	/* ---------- The toast: a dialog box ---------- */
+
+	.region {
+		.toast {
+			color: #000;
+			background: #c0c0c0;
+			box-shadow: var(--button);
+			--focus: #000;
+		}
+
+		.toast a {
+			color: var(--link);
+		}
+	}
+
+	/* ---------- A case study's own page ---------- */
+
+	.study {
+		.frame,
+		.glance {
+			border: 2px solid;
+			border-color: var(--raised);
+		}
+
+		.tradeoff {
+			background: #fff;
+			border-left-color: #000080;
+		}
+	}
+
+	/* ---------- Layout: a centred masthead, then a page that reads down the left ----------
+	   Made for an 800×600 screen: one column about 800px wide, in the middle of the window.
+	   Only the top is wrapped in <center> (my name, a row of links in brackets, the hit
+	   counter). After that it reads like a document: headings and paragraphs on the left, an
+	   etched <hr> over each part, and pictures beside their words, the way align=left and
+	   align=right placed them. Nothing stays put as you scroll. */
+
+	& {
+		scroll-padding-top: 8px; /* the header scrolls away with the page */
+	}
+
+	.container {
+		max-width: 800px;
+		padding-inline: clamp(16px, 4vw, 20px);
+	}
+
+	/* The masthead: my name, then my links, then the year and the counter side by side */
+	.site-header {
+		position: relative; /* not sticky, but still what the menu and time machine hang from */
+
+		.inner {
+			display: grid;
+			grid-template-columns: auto auto;
+			justify-content: center;
+			align-items: center;
+			gap: 10px 12px;
+			height: auto;
+			padding-block: 20px 16px;
+		}
+
+		:is(.brand, .nav) {
+			grid-column: 1 / -1;
+			justify-self: center;
+		}
+
+		/* The year and the counter meet in the middle */
+		.control {
+			justify-self: end;
+		}
+
+		.hunt {
+			justify-self: start;
+		}
+
+		.brand {
+			flex-direction: column;
+			gap: 4px;
+			margin: 0;
+		}
+
+		.brand-name {
+			display: block;
+			font-size: clamp(1.8rem, 6vw, 2.4rem);
+		}
+
+		.indicator {
+			display: none;
+		}
+	}
+
+	@media (min-width: 541px) {
+		.site-header {
+			.nav ul {
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 4px 14px;
+			}
+
+			.nav li::before {
+				content: '[ ';
+				content: '[ ' / '';
+			}
+
+			.nav li::after {
+				content: ' ]';
+				content: ' ]' / '';
+			}
+
+			.nav :is(li, a) {
+				display: inline;
+			}
+		}
+	}
+
+	/* On a phone the links still fold into the Menu button, which opens under it, centred */
+	@media (max-width: 540px) {
+		.site-header .nav ul {
+			right: 50%;
+			transform: translateX(50%);
+		}
+	}
+
+	/* Hello on the left, and my picture beside it on the right */
+	.hero {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+		align-items: start;
+		gap: 28px;
+		min-height: 0;
+		padding-block: 32px 0;
+
+		.name {
+			font-size: clamp(2.8rem, 9vw, 4rem);
+		}
+	}
+
+	/* A phone has room for one thing across: the words, then the picture under them */
+	@media (max-width: 640px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+
+			.wall {
+				width: min(100%, 380px);
+			}
+		}
+	}
+
+	.section {
+		padding-top: 40px;
+	}
+
+	.section-head {
+		margin-bottom: 28px;
+	}
+
+	/* Work: one case study a row, its picture on the left, like a table */
+	.slots {
+		grid-template-columns: 1fr;
+		gap: 16px;
+
+		.card {
+			flex-direction: row;
+		}
+
+		.shot {
+			align-self: stretch;
+			width: 42%;
+			aspect-ratio: auto;
+			border-right: 2px solid #808080;
+			border-bottom: 0;
+		}
+
+		.slot {
+			flex-direction: row;
+			align-items: center;
+			gap: 16px;
+			aspect-ratio: auto;
+			min-height: 0;
+			padding: 14px 18px;
+		}
+
+		.slot-num {
+			order: -1;
+			font-size: 3rem;
+		}
+
+		.slot-status {
+			align-self: center;
+			margin-left: auto;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.slots {
+			.card {
+				flex-direction: column;
+			}
+
+			.shot {
+				width: auto;
+				aspect-ratio: 1434 / 660;
+				border-right: 0;
+				border-bottom: 2px solid #808080;
+			}
+		}
+	}
+
+	/* The rest reads down the page, one thing under another. Except my workbench, a picture
+	   beside the words about it (on screens wide enough for both). */
+	:is(#experience .xp, #experience .crafts, #about .about-grid) {
+		grid-template-columns: 1fr;
+	}
+
+	#experience .closing {
+		font-size: clamp(1.5rem, 4vw, 2rem);
+	}
+
+	.site-footer {
+		margin-top: 64px;
+	}
 }
 
 @keyframes era-1996-blink {
 	50% {
 		visibility: hidden;
 	}
-}
-
-:root[data-era='1996'].reduce-motion .era-banner .name {
-	animation: none;
-}
-
-/* ---------- Header ---------- */
-
-:root[data-era='1996'] .site-header {
-	background: #c0c0c0;
-	backdrop-filter: none;
-	-webkit-backdrop-filter: none;
-	border-bottom: 2px solid;
-	border-color: var(--raised);
-	box-shadow: 0 1px 0 #000;
-}
-
-:root[data-era='1996'] .site-header .nav a {
-	font-weight: 400;
-}
-
-/* A hit counter, as every homepage had */
-:root[data-era='1996'] .site-header .hunt {
-	padding: 3px 8px;
-	font-family: var(--font-mono);
-	color: #0f0;
-	background: #000;
-	border: 2px solid;
-	border-color: var(--sunken);
-}
-
-:root[data-era='1996'] .site-header .hunt-icon {
-	color: #0f0;
-}
-
-:root[data-era='1996'] .site-header .nav ul {
-	box-shadow: none;
-	border-color: var(--raised);
-}
-
-/* ---------- Sections: an etched <hr> over each one ---------- */
-
-:root[data-era='1996'] .section-head {
-	border-top: 1px solid #808080;
-	box-shadow: inset 0 1px 0 #fff;
-}
-
-:root[data-era='1996'] .site-footer .inner {
-	border-top: 1px solid #808080;
-	box-shadow: inset 0 1px 0 #fff;
-}
-
-:root[data-era='1996'] .site-footer .time-machine {
-	border-top-style: solid;
-	border-top-color: #808080;
-	box-shadow: inset 0 1px 0 #fff;
-}
-
-/* ---------- Hero and my portrait wall ---------- */
-
-:root[data-era='1996'] #top .lede,
-:root[data-era='1996'] #top .format {
-	color: var(--ink);
-}
-
-:root[data-era='1996'] #family .tile {
-	border: 2px solid;
-	border-color: var(--raised);
-	transition: none;
-}
-
-:root[data-era='1996'] #family .tile:hover {
-	transform: none;
-}
-
-:root[data-era='1996'] #family .frame.found .tile,
-:root[data-era='1996'] #family .frame.active .tile {
-	border-style: solid;
-	border-color: var(--sunken);
-	background: #fff;
-}
-
-:root[data-era='1996'] #family .me .tile {
-	border: 2px solid;
-	border-color: var(--raised);
-}
-
-:root[data-era='1996'] #family .tag {
-	letter-spacing: 0;
-	color: var(--ink);
-}
-
-:root[data-era='1996'] #family .again {
-	background: #c0c0c0;
-}
-
-/* ---------- Work: the empty slots are under construction ---------- */
-
-:root[data-era='1996'] .slots .card {
-	border: 2px solid;
-	border-color: var(--raised);
-	transition: none;
-}
-
-:root[data-era='1996'] .slots .card:hover {
-	transform: none;
-	box-shadow: none;
-}
-
-:root[data-era='1996'] .slots .card:hover .shot img {
-	scale: 1;
-}
-
-:root[data-era='1996'] .slots .shot {
-	border-bottom: 2px solid #808080;
-}
-
-:root[data-era='1996'] .slots .slot {
-	background: #c0c0c0;
-	border: 10px solid;
-	border-image: repeating-linear-gradient(-45deg, #000 0 10px, #ffd800 10px 20px) 10;
-}
-
-:root[data-era='1996'] .slots .slot-num {
-	color: #404040;
-}
-
-:root[data-era='1996'] .slots .slot-status {
-	color: #000;
-	background: #ffd800;
-	border: 2px solid #000;
-}
-
-/* ---------- Experience, About and Say hello ---------- */
-
-:root[data-era='1996'] .workshop {
-	border: 2px solid;
-	border-color: var(--sunken);
-}
-
-:root[data-era='1996'] #about .facts {
-	background: #fff;
-	border: 2px solid;
-	border-color: var(--sunken);
-}
-
-:root[data-era='1996'] #about .fact {
-	padding-inline: 10px;
-	border-bottom: 1px solid #c0c0c0;
-}
-
-:root[data-era='1996'] #contact .card {
-	border: 2px solid;
-	border-color: var(--raised);
-	--focus: #fff;
-}
-
-:root[data-era='1996'] #contact .btn {
-	--focus: #000;
-}
-
-/* ---------- Footer: the switches become a checkbox, the time machine real radio buttons ---------- */
-
-:root[data-era='1996'] .site-footer .switch {
-	width: 16px;
-	height: 16px;
-	background: #fff;
-	border: 2px solid;
-	border-color: var(--sunken);
-}
-
-:root[data-era='1996'] .site-footer .knob {
-	top: 1px;
-	left: 3px;
-	width: 5px;
-	height: 9px;
-	background: none;
-	border: solid transparent;
-	border-width: 0 2px 2px 0;
-	border-radius: 0;
-	transform: rotate(45deg);
-	transition: none;
-}
-
-:root[data-era='1996'] .site-footer .toggle[aria-pressed='true'] .switch {
-	background: #fff;
-}
-
-:root[data-era='1996'] .site-footer .toggle[aria-pressed='true'] .knob {
-	background: none;
-	border-color: #000;
-	transform: rotate(45deg);
-}
-
-:root[data-era='1996'] .time-machine .dial {
-	appearance: auto;
-	accent-color: #000;
-	transform: none;
-	transition: none;
-}
-
-:root[data-era='1996'] .time-machine .stops::before {
-	border-top-color: #808080;
-}
-
-/* ---------- The header's time machine: a button and a little window ---------- */
-
-:root[data-era='1996'] .site-header .era-button {
-	font-family: var(--font-ui);
-	font-weight: 400;
-	color: #000;
-	background: #c0c0c0;
-	border: 0;
-	box-shadow: var(--button);
-}
-
-:root[data-era='1996'] .site-header .era-button[aria-expanded='true'] {
-	box-shadow: var(--button-pressed);
-}
-
-:root[data-era='1996'] .site-header .era-button:focus-visible {
-	outline-offset: -5px;
-}
-
-:root[data-era='1996'] .site-header .era-panel {
-	background: #c0c0c0;
-	border: 0;
-	box-shadow:
-		var(--button),
-		4px 4px 0 rgb(0 0 0 / 0.5);
-}
-
-@media (min-width: 541px) {
-	:root[data-era='1996'] .site-header .era-panel {
-		right: 50%;
-		transform: translateX(50%);
-	}
-}
-
-/* ---------- The toast: a dialog box ---------- */
-
-:root[data-era='1996'] .region .toast {
-	color: #000;
-	background: #c0c0c0;
-	box-shadow: var(--button);
-	--focus: #000;
-}
-
-:root[data-era='1996'] .region .toast a {
-	color: var(--link);
-}
-
-/* ---------- A case study's own page ---------- */
-
-:root[data-era='1996'] .study .frame,
-:root[data-era='1996'] .study .glance {
-	border: 2px solid;
-	border-color: var(--raised);
-}
-
-:root[data-era='1996'] .study .tradeoff {
-	background: #fff;
-	border-left-color: #000080;
-}
-
-/* ---------- Layout: one narrow column, everything centred ----------
-   A page from before layout: <center> around it all, a name at the top, a row of links in
-   brackets, a picture, and an <hr> between each part. Nothing stays put as you scroll. */
-
-:root[data-era='1996'] {
-	scroll-padding-top: 8px; /* the header scrolls away with the page */
-}
-
-:root[data-era='1996'] .container {
-	max-width: 760px;
-}
-
-:root[data-era='1996'] .site-header {
-	position: relative; /* not sticky, but still what the menu and time machine hang from */
-}
-
-:root[data-era='1996'] .site-header .inner {
-	flex-direction: column;
-	gap: 10px;
-	height: auto;
-	padding-block: 20px 16px;
-}
-
-:root[data-era='1996'] .site-header .brand {
-	flex-direction: column;
-	gap: 4px;
-	margin: 0;
-}
-
-:root[data-era='1996'] .site-header .brand-name {
-	display: block;
-	font-size: clamp(1.8rem, 6vw, 2.4rem);
-}
-
-:root[data-era='1996'] .site-header .indicator {
-	display: none;
-}
-
-@media (min-width: 541px) {
-	:root[data-era='1996'] .site-header .nav ul {
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 4px 14px;
-	}
-
-	:root[data-era='1996'] .site-header .nav li::before {
-		content: '[ ';
-		content: '[ ' / '';
-	}
-
-	:root[data-era='1996'] .site-header .nav li::after {
-		content: ' ]';
-		content: ' ]' / '';
-	}
-
-	:root[data-era='1996'] .site-header .nav :is(li, a) {
-		display: inline;
-	}
-}
-
-/* On a phone the links still fold into the Menu button, which opens under it, centred */
-@media (max-width: 540px) {
-	:root[data-era='1996'] .site-header .nav ul {
-		right: 50%;
-		transform: translateX(50%);
-	}
-}
-
-/* My name, then my picture under it, all down the middle */
-:root[data-era='1996'] .hero {
-	grid-template-columns: 1fr;
-	justify-items: center;
-	gap: 28px;
-	min-height: 0;
-	padding-block: 32px 0;
-	text-align: center;
-}
-
-:root[data-era='1996'] .hero .lede {
-	margin-inline: auto;
-}
-
-:root[data-era='1996'] .hero :is(.actions, .resume) {
-	justify-content: center;
-}
-
-:root[data-era='1996'] .hero .wall {
-	justify-self: center;
-	width: min(100%, 380px);
-	text-align: left;
-}
-
-:root[data-era='1996'] .hero .name {
-	font-size: clamp(3rem, 12vw, 5rem);
-}
-
-:root[data-era='1996'] .section {
-	padding-top: 40px;
-}
-
-:root[data-era='1996'] .section-head {
-	grid-template-columns: 1fr;
-	justify-items: center;
-	margin-bottom: 32px;
-	text-align: center;
-}
-
-:root[data-era='1996'] .section-note {
-	grid-column: 1;
-}
-
-/* Work: one case study a row, picture on the left, like a table */
-:root[data-era='1996'] .slots {
-	grid-template-columns: 1fr;
-	gap: 16px;
-}
-
-:root[data-era='1996'] .slots .card {
-	flex-direction: row;
-}
-
-:root[data-era='1996'] .slots .shot {
-	align-self: stretch;
-	width: 42%;
-	aspect-ratio: auto;
-	border-right: 2px solid #808080;
-	border-bottom: 0;
-}
-
-:root[data-era='1996'] .slots .slot {
-	flex-direction: row;
-	align-items: center;
-	gap: 16px;
-	aspect-ratio: auto;
-	min-height: 0;
-	padding: 14px 18px;
-}
-
-:root[data-era='1996'] .slots .slot-num {
-	order: -1;
-	font-size: 3rem;
-}
-
-:root[data-era='1996'] .slots .slot-status {
-	align-self: center;
-	margin-left: auto;
-}
-
-@media (max-width: 560px) {
-	:root[data-era='1996'] .slots .card {
-		flex-direction: column;
-	}
-
-	:root[data-era='1996'] .slots .shot {
-		width: auto;
-		aspect-ratio: 1434 / 660;
-		border-right: 0;
-		border-bottom: 2px solid #808080;
-	}
-}
-
-/* Everything else stacks, one thing under another */
-:root[data-era='1996'] :is(#experience .xp, #experience .crafts, #experience .finale, #about .about-grid) {
-	grid-template-columns: 1fr;
-}
-
-:root[data-era='1996'] :is(#experience .off-title, #experience .off-intro, #about .statement, #experience .closing) {
-	margin-inline: auto;
-	text-align: center;
-}
-
-:root[data-era='1996'] #contact .card {
-	justify-items: center;
-	text-align: center;
-}
-
-:root[data-era='1996'] #contact .links {
-	justify-content: center;
-}
-
-:root[data-era='1996'] .site-footer {
-	margin-top: 64px;
-}
-
-:root[data-era='1996'] .site-footer .inner {
-	justify-content: center;
-	text-align: center;
-}
-
-:root[data-era='1996'] .site-footer .time-machine {
-	flex-direction: column;
-	align-items: center;
-}
-
-:root[data-era='1996'] .site-footer .tracking-note {
-	text-align: left;
-}
-
-/* A case study's page, down the middle like the rest */
-:root[data-era='1996'] .study :is(.intro, .end) {
-	text-align: center;
-}
-
-:root[data-era='1996'] .study :is(.lede, .end-body) {
-	margin-inline: auto;
-}
-
-:root[data-era='1996'] .study :is(.tags, .actions) {
-	justify-content: center;
 }

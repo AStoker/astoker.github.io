@@ -1,0 +1,294 @@
+/* ---------- 1991: dawn of the web ----------
+   The first web page had no stylesheet, no pictures and no layout. The browser drew every
+   heading, paragraph, list and link its own way, black on white, from one edge of the window
+   to the other. So this year mostly gets out of the way: everything on my page goes back to
+   the browser's own styles, and all I put back is what keeps it working. Buttons become links,
+   the time machine is a row of them, and the hunt sits this one out: with no pictures, there
+   are no mustaches to find. */
+
+:root[data-era='1991'] {
+	color-scheme: light;
+
+	--paper: #fff;
+	--paper-raised: #fff;
+	--ink: #000;
+	--ink-soft: #000;
+	--red: #000;
+	--red-text: #000;
+	--on-red: #fff;
+	--card: #fff;
+	--on-card: #000;
+	--focus: #000;
+	--focus-width: 2px;
+	--focus-style: solid;
+	--rule: #000;
+	--rule-strong: #000;
+	--hatch: transparent;
+	--link: #0000ee; /* the browser's own blue, and its purple once you've been */
+	--visited: #551a8b;
+
+	--font-display: 'Times New Roman', Times, serif;
+	--font-body: 'Times New Roman', Times, serif;
+	--font-mono: 'Courier New', Courier, monospace;
+
+	--line: 1px;
+	--radius-small: 0;
+	--radius: 0;
+	--radius-large: 0;
+	--radius-round: 0;
+
+	scroll-behavior: auto;
+	scroll-padding-top: 8px; /* nothing sticks to the top of the window */
+
+	/* A page with no CSS at all: 8px in from the edges, Times at 16px, black on white */
+	body {
+		margin: 8px;
+		font: 16px / normal var(--font-body);
+		color: #000;
+		background: #fff;
+		-webkit-font-smoothing: auto;
+		text-rendering: auto;
+	}
+
+	body::after {
+		display: none; /* no paper grain */
+	}
+
+	::selection {
+		color: revert;
+		background: revert;
+	}
+
+	/* ---------- The browser's own stylesheet ----------
+	   Everything on the page forgets my styles and goes back to the browser's, except the words
+	   only screen readers hear and the skip link. The #app outranks any class, so this beats
+	   every component's styles; :where() keeps it from outranking the rules below it. */
+	#app :where(*:not(.visually-hidden, .skip-link)) {
+		&,
+		&::before,
+		&::after {
+			all: revert;
+		}
+	}
+
+	/* ---------- And what I put back ---------- */
+
+	#app {
+		/* No pictures yet. Inline images came two years later. */
+		:is(img, svg) {
+			display: none;
+		}
+
+		/* Nor anything that was only ever decoration */
+		:is(.section-num, .slot-num, .more, figure.cover, .figures .frame) {
+			display: none;
+		}
+
+		/* The hunt: my portrait wall and its counter, every cousin's hiding spot (the face behind
+		   the Work heading, the Pencil over my facts, the Horseshoe by Say hello, the Walrus in the
+		   footer), the workbench the Dalí sits on, and the toasts and confetti for finding them */
+		:is(#family, .hunt, .rail, .dweller, .napper, .workshop, .region, .confetti) {
+			display: none;
+		}
+
+		/* Forms hadn't been invented, so every button is a link */
+		button {
+			appearance: none;
+			padding: 0;
+			font: inherit;
+			color: var(--link);
+			text-align: inherit;
+			text-decoration: underline;
+			background: none;
+			border: 0;
+			cursor: pointer;
+		}
+
+		/* A link or button on a line of its own is still a target at least 24px tall, on lines far
+		   enough apart not to overlap (WCAG 2.5.8). One inside a sentence needn't be, and the
+		   paragraphs keep the browser's tight lines. */
+		:is(a, button):not(p > *) {
+			padding-block: 4px;
+		}
+
+		:is(.site-header, .era-banner, .actions, .links, .site-footer .inner) {
+			line-height: 1.6;
+		}
+
+		:focus-visible {
+			outline: var(--focus-width) var(--focus-style) var(--focus);
+			outline-offset: 2px;
+		}
+
+		/* Links side by side, with a space between them */
+		:is(.actions, .links:not(ul)) > * + * {
+			margin-left: 1ch;
+		}
+
+		/* Tags as a plain list, commas and all */
+		:is(.tags, .chips) {
+			padding: 0;
+			list-style: none;
+		}
+
+		.chip {
+			display: inline;
+
+			&:not(:last-child)::after {
+				content: ', ';
+			}
+		}
+
+		/* ---------- The banner and the header: lines of links ---------- */
+
+		.era-banner {
+			margin-bottom: 1em;
+
+			.text {
+				margin-top: 0;
+				line-height: normal;
+			}
+		}
+
+		/* My name and my links on one line, and the time machine's years on the next. No button to
+		   open it: there were no buttons to press (see openTimeline in content.ts). */
+		.site-header {
+			margin-bottom: 1em;
+
+			:is(.inner > *, .nav, .nav ul, .nav li, .control) {
+				display: inline;
+			}
+
+			.nav ul {
+				padding: 0;
+			}
+
+			:is(.brand, .nav li) {
+				margin-right: 1ch;
+			}
+
+			.menu-toggle {
+				display: none; /* the links are all there, even on a phone */
+			}
+
+			.time-machine legend {
+				float: left;
+				margin-right: 1ch;
+
+				&::after {
+					content: ':';
+				}
+			}
+		}
+
+		/* ---------- The time machine: years as links, and the one you're in as plain text ---------- */
+
+		.time-machine {
+			min-inline-size: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+
+			legend {
+				padding: 0;
+			}
+		}
+
+		.site-footer .time-machine {
+			margin-top: 1em;
+		}
+
+		.stop {
+			margin-right: 1ch;
+			color: var(--link);
+			text-decoration: underline;
+			cursor: pointer;
+
+			&:has(:checked) {
+				color: inherit;
+				font-weight: bold;
+				text-decoration: none;
+				cursor: default;
+			}
+
+			&:has(.dial:focus-visible) {
+				outline: var(--focus-width) var(--focus-style) var(--focus);
+				outline-offset: 2px;
+			}
+		}
+
+		/* Still a real radio button underneath, for the keyboard and screen readers */
+		.dial {
+			appearance: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			margin: 0;
+			opacity: 0;
+		}
+
+		/* ---------- Hero, Experience and Work ---------- */
+
+		#top {
+			.name span + span::before {
+				content: ' ';
+			}
+
+			.format {
+				&::before {
+					content: ' (';
+				}
+
+				&::after {
+					content: ')';
+				}
+			}
+		}
+
+		.path {
+			list-style: none;
+
+			.years::after {
+				content: ': ';
+			}
+
+			.role::after {
+				content: ', ';
+			}
+		}
+
+		.slot-label::after {
+			content: ': ';
+		}
+
+		/* ---------- Footer ---------- */
+
+		.site-footer .inner > button + button {
+			margin-left: 1ch;
+		}
+
+		/* The switches: a box to tick, typed out */
+		.toggle {
+			.switch {
+				display: inline-block;
+				font-family: var(--font-mono);
+				color: #000;
+
+				&::before {
+					content: '[ ]';
+				}
+			}
+
+			&[aria-pressed='true'] .switch::before {
+				content: '[x]';
+			}
+		}
+
+		/* ---------- A case study's own page ---------- */
+
+		.study .number {
+			margin-right: 1ch;
+			font-weight: bold;
+		}
+	}
+}

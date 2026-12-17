@@ -93,7 +93,8 @@ Any kind can be used as `<MustacheIcon kind="walrus" />` or
 ## The hunt
 
 Five cousins hide on my page, each with a different mustache. Every reveal is the same
-each time; nothing is random.
+each time; nothing is random. (In 1991 of the time machine they sit it out: a page with no
+pictures has no mustaches to find.)
 
 | Cousin | Where | How it's revealed |
 | --- | --- | --- |
@@ -147,22 +148,25 @@ how the cousin hides.
 
 ## The time machine
 
-At the bottom of my footer is a little timeline of years: **1996**, **2003**, **2010**, **2014**
-and **Today**. Pick one and the whole site is dressed as it might have looked then. It's a
+At the bottom of my footer is a little timeline of years: **1991**, **1996**, **2003**, **2010**,
+**2014** and **Today**. Pick one and the whole site is dressed as it might have looked then. It's a
 reminder of where the web came from, and of how much fun it was.
 
 Each year has its own look and its own layout, so things sit where they would have then:
 
 | Year | The look | The layout |
 | --- | --- | --- |
-| 1996 | The first homepages: grey, Times, bevelled buttons, blue links, an under-construction sign, a hit counter | One narrow column, everything centred. My name, then `[ bracketed ]` links, then the counter, and the header scrolls away with the page. Work is a table of rows. |
+| 1991 | The first web page: plain HTML, black Times on white, blue underlined links, and no pictures, so no portrait wall and no hunt | None at all. Everything runs edge to edge, 8px in from the window, the way the browser draws a page with no CSS. Buttons are links, and the time machine is a row of them, always showing in the header. |
+| 1996 | The first homepages: grey, Times, bevelled buttons, blue links, an under-construction sign, a hit counter | A column about 800px wide in the middle of the window. Only the masthead is centred (my name, `[ bracketed ]` links, then the year and the counter), and it scrolls away with the page. After that it reads like a document, down the left, with an etched rule over each section and pictures beside their words. Work is a table of rows. |
 | 2003 | The wild web: polka dots, Comic Sans, rainbow borders, WordArt, stickers, wiggling buttons | A page in a box on the tiled background, with my links down a sidebar of big buttons (on wide screens; narrower ones keep the bar across the top) |
 | 2010 | Skeuomorphism: linen, stitched leather, wooden frames, legal pads, glossy gel buttons | A sheet of paper on the linen, the header a strap across it, headings on ribbons that wrap round its edges, my work as taped-on polaroids, my portraits hung crooked |
 | 2014 | Flat design: bold flat colour, thin Lato, long shadows, Metro tiles, an iOS 7 switch | One long page of full-width bands, everything centred, my portraits in a single row of tiles, and a dark footer |
 
 While the site is in another year, the header has a time machine too: a button with the year
 on it (`HeaderTimeMachine.vue`) that opens the same timeline, so you can hop between years
-without scrolling to the bottom. Back in today it goes away.
+without scrolling to the bottom. Back in today it goes away. A year from before there were
+buttons to press (`openTimeline` in `content.ts`, so far only 1991) shows the timeline itself
+instead.
 
 Nothing on the page is rebuilt. `setEra()` in `composables/era.ts` puts the year on the page
 as `<html data-era="2003">`, and that year's stylesheet takes it from there. The trip is kept
@@ -183,6 +187,16 @@ included: 2003 makes `#app` a grid to put the header in a sidebar, 2010 makes `<
 sheet of paper. The year stylesheets load after the components, and `:root[data-era]`
 outweighs a scoped class, so a year's rule wins without `!important`.
 
+1991 goes the other way. It sends everything inside `#app` back to the browser's own
+stylesheet with `all: revert`, which is exactly how a page with no CSS looks, then puts back
+only what keeps the page working: buttons drawn as links, and a time machine you can still
+use. Everything to do with the hunt is hidden, cousins, wall, counter and all.
+
+Each year's stylesheet is one `:root[data-era='<year>'] { … }` block with its rules nested
+inside it. That's CSS's own nesting, no Sass needed: browsers read it, and the build flattens it
+for the older ones the site supports. Animations are the exception: `@keyframes` can't sit inside
+a rule, so they go after the block.
+
 The page changes height from year to year, so `setEra()` takes an `anchor` to keep in place
 on screen: the time machine itself in the footer, whatever's in the middle of the window in
 the header. It puts it back once more when a year's fonts arrive, the first time it's visited.
@@ -191,10 +205,12 @@ To add a year:
 
 1. Add its id to `EraId` in `src/types.ts`.
 2. Give it a name and a note in `timeMachine.eras` in `content.ts`, in order (oldest first).
+   Add `still: true` if its pages should hold still unless the visitor turns motion back on,
+   and `openTimeline: true` if the header should show the timeline rather than a button.
 3. Write `src/styles/eras/<year>.css`, and `@import` it in `src/styles/eras/index.css`.
-   Start every selector with `:root[data-era='<year>']` and every `@keyframes` name with
-   `era-<year>-`, so nothing leaks into today or another year. `src/styles/eras.test.ts`
-   checks both.
+   Put every rule inside one `:root[data-era='<year>'] { … }` block, and start every
+   `@keyframes` name with `era-<year>-` (outside the block), so nothing leaks into today or
+   another year. `src/styles/eras.test.ts` checks all of that.
 4. Hold it to the same accessibility bar as today (below): contrast in light and dark, a focus
    ring you can see, and still under `:root.reduce-motion`. Anything that blinks stops after
    a few seconds. Moving things around is fine, but keep them in the page's order (no
@@ -214,6 +230,10 @@ year of the time machine as well as today.
 - Motion follows the system's reduced-motion setting, and the **Reduce motion** switch in my
   footer stills every blink, breath and wiggle (WCAG 2.2.2). Components hook in with
   `:root.reduce-motion .thing { ... }` in CSS or `reducedMotion` from `composables/media.ts`.
+  1991 and 1996 reduce motion on their own (`still` in `content.ts`): pages from then never
+  moved, and blinking eyes on them looked uncanny. A visitor who has used the switch still
+  gets their choice there, and the cross-fade there and back follows their setting, not the
+  year's.
 - Focus rings use `--focus`, `--focus-width` and `--focus-style`. Anything on a dark or inverted surface (the Say hello card, the
   toast) sets its own. Buttons drawn as something else (a mustache, a frame) use the
   `.bare-button` class, which keeps the focus ring.
