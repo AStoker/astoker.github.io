@@ -43,3 +43,15 @@ describe('the time machine', () => {
 		expect(checked.map((d) => d.element.value)).toEqual(['2010'])
 	})
 })
+
+describe('two time machines on one page', () => {
+	it('are each their own group, with their own ids', () => {
+		const wrapper = mount({ components: { TimeMachine }, template: '<TimeMachine /><TimeMachine compact />' })
+		const [footer, header] = wrapper.findAll('fieldset')
+		const name = (machine: typeof footer) => machine!.find('input').attributes('name')
+		expect(name(footer)).not.toBe(name(header))
+		expect(header!.find('.why').exists()).toBe(false)
+		expect(header!.attributes('aria-describedby')).toBeUndefined()
+	})
+})
+

@@ -346,6 +346,40 @@
 	border-top-color: #808080;
 }
 
+/* ---------- The header's time machine: a button and a little window ---------- */
+
+:root[data-era='1996'] .site-header .era-button {
+	font-family: var(--font-ui);
+	font-weight: 400;
+	color: #000;
+	background: #c0c0c0;
+	border: 0;
+	box-shadow: var(--button);
+}
+
+:root[data-era='1996'] .site-header .era-button[aria-expanded='true'] {
+	box-shadow: var(--button-pressed);
+}
+
+:root[data-era='1996'] .site-header .era-button:focus-visible {
+	outline-offset: -5px;
+}
+
+:root[data-era='1996'] .site-header .era-panel {
+	background: #c0c0c0;
+	border: 0;
+	box-shadow:
+		var(--button),
+		4px 4px 0 rgb(0 0 0 / 0.5);
+}
+
+@media (min-width: 541px) {
+	:root[data-era='1996'] .site-header .era-panel {
+		right: 50%;
+		transform: translateX(50%);
+	}
+}
+
 /* ---------- The toast: a dialog box ---------- */
 
 :root[data-era='1996'] .region .toast {
@@ -370,4 +404,215 @@
 :root[data-era='1996'] .study .tradeoff {
 	background: #fff;
 	border-left-color: #000080;
+}
+
+/* ---------- Layout: one narrow column, everything centred ----------
+   A page from before layout: <center> around it all, a name at the top, a row of links in
+   brackets, a picture, and an <hr> between each part. Nothing stays put as you scroll. */
+
+:root[data-era='1996'] {
+	scroll-padding-top: 8px; /* the header scrolls away with the page */
+}
+
+:root[data-era='1996'] .container {
+	max-width: 760px;
+}
+
+:root[data-era='1996'] .site-header {
+	position: relative; /* not sticky, but still what the menu and time machine hang from */
+}
+
+:root[data-era='1996'] .site-header .inner {
+	flex-direction: column;
+	gap: 10px;
+	height: auto;
+	padding-block: 20px 16px;
+}
+
+:root[data-era='1996'] .site-header .brand {
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+
+:root[data-era='1996'] .site-header .brand-name {
+	display: block;
+	font-size: clamp(1.8rem, 6vw, 2.4rem);
+}
+
+:root[data-era='1996'] .site-header .indicator {
+	display: none;
+}
+
+@media (min-width: 541px) {
+	:root[data-era='1996'] .site-header .nav ul {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 4px 14px;
+	}
+
+	:root[data-era='1996'] .site-header .nav li::before {
+		content: '[ ';
+		content: '[ ' / '';
+	}
+
+	:root[data-era='1996'] .site-header .nav li::after {
+		content: ' ]';
+		content: ' ]' / '';
+	}
+
+	:root[data-era='1996'] .site-header .nav :is(li, a) {
+		display: inline;
+	}
+}
+
+/* On a phone the links still fold into the Menu button, which opens under it, centred */
+@media (max-width: 540px) {
+	:root[data-era='1996'] .site-header .nav ul {
+		right: 50%;
+		transform: translateX(50%);
+	}
+}
+
+/* My name, then my picture under it, all down the middle */
+:root[data-era='1996'] .hero {
+	grid-template-columns: 1fr;
+	justify-items: center;
+	gap: 28px;
+	min-height: 0;
+	padding-block: 32px 0;
+	text-align: center;
+}
+
+:root[data-era='1996'] .hero .lede {
+	margin-inline: auto;
+}
+
+:root[data-era='1996'] .hero :is(.actions, .resume) {
+	justify-content: center;
+}
+
+:root[data-era='1996'] .hero .wall {
+	justify-self: center;
+	width: min(100%, 380px);
+	text-align: left;
+}
+
+:root[data-era='1996'] .hero .name {
+	font-size: clamp(3rem, 12vw, 5rem);
+}
+
+:root[data-era='1996'] .section {
+	padding-top: 40px;
+}
+
+:root[data-era='1996'] .section-head {
+	grid-template-columns: 1fr;
+	justify-items: center;
+	margin-bottom: 32px;
+	text-align: center;
+}
+
+:root[data-era='1996'] .section-note {
+	grid-column: 1;
+}
+
+/* Work: one case study a row, picture on the left, like a table */
+:root[data-era='1996'] .slots {
+	grid-template-columns: 1fr;
+	gap: 16px;
+}
+
+:root[data-era='1996'] .slots .card {
+	flex-direction: row;
+}
+
+:root[data-era='1996'] .slots .shot {
+	align-self: stretch;
+	width: 42%;
+	aspect-ratio: auto;
+	border-right: 2px solid #808080;
+	border-bottom: 0;
+}
+
+:root[data-era='1996'] .slots .slot {
+	flex-direction: row;
+	align-items: center;
+	gap: 16px;
+	aspect-ratio: auto;
+	min-height: 0;
+	padding: 14px 18px;
+}
+
+:root[data-era='1996'] .slots .slot-num {
+	order: -1;
+	font-size: 3rem;
+}
+
+:root[data-era='1996'] .slots .slot-status {
+	align-self: center;
+	margin-left: auto;
+}
+
+@media (max-width: 560px) {
+	:root[data-era='1996'] .slots .card {
+		flex-direction: column;
+	}
+
+	:root[data-era='1996'] .slots .shot {
+		width: auto;
+		aspect-ratio: 1434 / 660;
+		border-right: 0;
+		border-bottom: 2px solid #808080;
+	}
+}
+
+/* Everything else stacks, one thing under another */
+:root[data-era='1996'] :is(#experience .xp, #experience .crafts, #experience .finale, #about .about-grid) {
+	grid-template-columns: 1fr;
+}
+
+:root[data-era='1996'] :is(#experience .off-title, #experience .off-intro, #about .statement, #experience .closing) {
+	margin-inline: auto;
+	text-align: center;
+}
+
+:root[data-era='1996'] #contact .card {
+	justify-items: center;
+	text-align: center;
+}
+
+:root[data-era='1996'] #contact .links {
+	justify-content: center;
+}
+
+:root[data-era='1996'] .site-footer {
+	margin-top: 64px;
+}
+
+:root[data-era='1996'] .site-footer .inner {
+	justify-content: center;
+	text-align: center;
+}
+
+:root[data-era='1996'] .site-footer .time-machine {
+	flex-direction: column;
+	align-items: center;
+}
+
+:root[data-era='1996'] .site-footer .tracking-note {
+	text-align: left;
+}
+
+/* A case study's page, down the middle like the rest */
+:root[data-era='1996'] .study :is(.intro, .end) {
+	text-align: center;
+}
+
+:root[data-era='1996'] .study :is(.lede, .end-body) {
+	margin-inline: auto;
+}
+
+:root[data-era='1996'] .study :is(.tags, .actions) {
+	justify-content: center;
 }

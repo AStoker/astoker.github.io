@@ -180,6 +180,23 @@
 	box-shadow: none;
 }
 
+/* The header's time machine: a ghost button, filled while it's open */
+:root[data-era='2014'] .site-header .era-button {
+	font-weight: 700;
+	border-width: 2px;
+}
+
+:root[data-era='2014'] .site-header .era-button:hover,
+:root[data-era='2014'] .site-header .era-button[aria-expanded='true'] {
+	color: #2c3e50;
+	background: #fff;
+}
+
+:root[data-era='2014'] .site-header .era-panel {
+	border: 0;
+	box-shadow: none;
+}
+
 /* ---------- Sections: lower-case and light, the number on a little block ---------- */
 
 :root[data-era='2014'] .section-head {
@@ -466,4 +483,114 @@
 
 :root[data-era='2014'].reduce-motion :is(.btn, .slots .card, #family .tile) {
 	transition: none;
+}
+
+/* ---------- Layout: one long page of bands ----------
+   The one-page site: everything down the middle, every section a band of colour from edge
+   to edge (white, then clouds, then white again), my portraits in a single row of tiles,
+   and a dark footer to finish on. */
+
+/* A band behind a section, out to both edges of the window */
+:root[data-era='2014'] :is(#work, #about) {
+	--paper: #ecf0f1; /* for anything that has to match the band */
+	--paper-raised: #fff;
+	border-image: linear-gradient(#ecf0f1 0 0) fill 0 / 0 / 0 100vw;
+}
+
+:root[data-era='2014'] main > .section {
+	padding-block: clamp(56px, 8vw, 104px);
+}
+
+:root[data-era='2014'] #about .fact {
+	background: #fff;
+	border-bottom-color: #ecf0f1;
+}
+
+/* My name in the middle, my portraits in a row under it */
+:root[data-era='2014'] .hero {
+	grid-template-columns: 1fr;
+	justify-items: center;
+	gap: clamp(36px, 5vw, 56px);
+	min-height: 0;
+	padding-block: clamp(48px, 8vw, 104px);
+	text-align: center;
+}
+
+:root[data-era='2014'] .hero .lede {
+	margin-inline: auto;
+}
+
+:root[data-era='2014'] .hero :is(.actions, .resume) {
+	justify-content: center;
+}
+
+:root[data-era='2014'] .hero .wall {
+	justify-self: center;
+	width: min(100%, 820px);
+}
+
+@media (min-width: 700px) {
+	:root[data-era='2014'] #family .frames {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	:root[data-era='2014'] #family .me {
+		grid-column: auto;
+		grid-row: auto;
+	}
+}
+
+/* Every heading in the middle, its number on top */
+:root[data-era='2014'] .section-head {
+	grid-template-columns: 1fr;
+	justify-items: center;
+	row-gap: 16px;
+	text-align: center;
+}
+
+:root[data-era='2014'] .section-note {
+	grid-column: 1;
+	margin-top: 0;
+}
+
+:root[data-era='2014'] #experience :is(.off-title, .off-intro) {
+	margin-inline: auto;
+	text-align: center;
+}
+
+:root[data-era='2014'] #experience .crafts {
+	margin-top: 40px;
+}
+
+:root[data-era='2014'] #contact .card {
+	justify-items: center;
+	text-align: center;
+}
+
+:root[data-era='2014'] #contact .links {
+	justify-content: center;
+}
+
+/* The footer: midnight blue, edge to edge, with the Walrus asleep on it */
+:root[data-era='2014'] .site-footer {
+	--ink: #ecf0f1;
+	--ink-soft: #bdc3c7;
+	--paper: #2c3e50;
+	--paper-raised: #34495e;
+	--rule: rgb(255 255 255 / 0.15);
+	--rule-strong: rgb(255 255 255 / 0.35);
+	--focus: var(--turquoise);
+	--stache: #ecf0f1; /* the Walrus's, light on the dark */
+	margin-top: 0;
+	padding-block: 76px 28px;
+	color: var(--ink);
+	background: #2c3e50;
+}
+
+:root[data-era='2014'] .site-footer .inner {
+	border-top: 2px solid var(--rule);
+}
+
+:root[data-era='2014'] .site-footer .tracking-note a {
+	color: #fff;
 }

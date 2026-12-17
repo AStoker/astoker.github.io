@@ -35,6 +35,7 @@ yarn coverage    # the tests, plus a report of what they cover (in coverage/)
 | Microsoft Clarity (heatmaps, recordings, errors; no cookies, live site only) | `src/composables/tracking.ts`, with the footer note in `tracking` in `src/content.ts` |
 | My mustache and note in the browser's developer console | `src/devConsole.ts` (art) and `devConsole` in `src/content.ts` (words) |
 | The time machine in my footer, and the banner while it's in another year | `src/components/TimeMachine.vue`, `src/components/EraBanner.vue`, with the words in `timeMachine` in `src/content.ts` |
+| The time machine in my header, while the site's in another year | `src/components/HeaderTimeMachine.vue` |
 | Which year the site is dressed as | `src/composables/era.ts` |
 | How each year looks | `src/styles/eras/` (one stylesheet a year) |
 
@@ -150,12 +151,18 @@ At the bottom of my footer is a little timeline of years: **1996**, **2003**, **
 and **Today**. Pick one and the whole site is dressed as it might have looked then. It's a
 reminder of where the web came from, and of how much fun it was.
 
-| Year | The look |
-| --- | --- |
-| 1996 | The first homepages: grey, Times, bevelled buttons, blue links, an under-construction sign, a hit counter |
-| 2003 | The wild web: polka dots, Comic Sans, rainbow borders, WordArt, stickers, wiggling buttons |
-| 2010 | Skeuomorphism: linen, stitched leather, wooden frames, legal pads, glossy gel buttons |
-| 2014 | Flat design: bold flat colour, thin Lato, long shadows, Metro tiles, an iOS 7 switch |
+Each year has its own look and its own layout, so things sit where they would have then:
+
+| Year | The look | The layout |
+| --- | --- | --- |
+| 1996 | The first homepages: grey, Times, bevelled buttons, blue links, an under-construction sign, a hit counter | One narrow column, everything centred. My name, then `[ bracketed ]` links, then the counter, and the header scrolls away with the page. Work is a table of rows. |
+| 2003 | The wild web: polka dots, Comic Sans, rainbow borders, WordArt, stickers, wiggling buttons | A page in a box on the tiled background, with my links down a sidebar of big buttons (on wide screens; narrower ones keep the bar across the top) |
+| 2010 | Skeuomorphism: linen, stitched leather, wooden frames, legal pads, glossy gel buttons | A sheet of paper on the linen, the header a strap across it, headings on ribbons that wrap round its edges, my work as taped-on polaroids, my portraits hung crooked |
+| 2014 | Flat design: bold flat colour, thin Lato, long shadows, Metro tiles, an iOS 7 switch | One long page of full-width bands, everything centred, my portraits in a single row of tiles, and a dark footer |
+
+While the site is in another year, the header has a time machine too: a button with the year
+on it (`HeaderTimeMachine.vue`) that opens the same timeline, so you can hop between years
+without scrolling to the bottom. Back in today it goes away.
 
 Nothing on the page is rebuilt. `setEra()` in `composables/era.ts` puts the year on the page
 as `<html data-era="2003">`, and that year's stylesheet takes it from there. The trip is kept
@@ -171,9 +178,14 @@ classes:
 - **`.display`** on anything set in the display font (headings, my name, the big numbers), and
   **`.chip`** on the little tag pills.
 
-Everything else a year wants to change, it reaches with an ordinary selector. The year
-stylesheets load after the components, and `:root[data-era]` outweighs a scoped class, so a
-year's rule wins without `!important`.
+Everything else a year wants to change, it reaches with an ordinary selector, layout
+included: 2003 makes `#app` a grid to put the header in a sidebar, 2010 makes `<main>` the
+sheet of paper. The year stylesheets load after the components, and `:root[data-era]`
+outweighs a scoped class, so a year's rule wins without `!important`.
+
+The page changes height from year to year, so `setEra()` takes an `anchor` to keep in place
+on screen: the time machine itself in the footer, whatever's in the middle of the window in
+the header. It puts it back once more when a year's fonts arrive, the first time it's visited.
 
 To add a year:
 
@@ -185,7 +197,9 @@ To add a year:
    checks both.
 4. Hold it to the same accessibility bar as today (below): contrast in light and dark, a focus
    ring you can see, and still under `:root.reduce-motion`. Anything that blinks stops after
-   a few seconds.
+   a few seconds. Moving things around is fine, but keep them in the page's order (no
+   swapping columns), so the order you read in is the order you tab in. Check it at 320px:
+   nothing may stick out past the window.
 
 A year's fonts come from [Fontsource](https://fontsource.org) like mine, and the browser only
 downloads them once someone visits that year.

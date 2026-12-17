@@ -1,29 +1,47 @@
 <script setup lang="ts">
-// The time machine in my footer: a little timeline of years to dress my site in, oldest first,
-// with today at the end. They're radio buttons underneath, so the arrow keys step through time.
-import { useTemplateRef } from 'vue'
+// The time machine: a little timeline of years to dress my site in, oldest first, with today
+// at the end. They're radio buttons underneath, so the arrow keys step through time. It sits
+// at the bottom of my footer, and in the header while the site is in another year.
+import { useId, useTemplateRef } from 'vue'
 import { timeMachine } from '../content'
 import { era, setEra } from '../composables/era'
 import type { EraId } from '../types'
+
+const { compact = false, anchor } = defineProps<{
+	/** Just the timeline, without the line about why it's there (for the header's). */
+	compact?: boolean
+	/**
+	 * What to keep in place on screen while the page changes height around it. Leave it out
+	 * to keep the time machine itself under the pointer.
+	 */
+	anchor?: () => Element | null | undefined
+}>()
 
 const stops: { id: EraId; label: string }[] = [
 	...timeMachine.eras.map(({ id }) => ({ id, label: id })),
 	{ id: 'now', label: timeMachine.today },
 ]
 
-// The page changes height with each year, so the time machine stays put under the pointer.
+// There can be two on the page (footer and header), each its own group of radio buttons
+const id = useId()
+
 const machine = useTemplateRef<HTMLElement>('machine')
-const travel = (id: EraId) => setEra(id, { anchor: machine.value })
+const travel = (to: EraId) => setEra(to, { anchor: anchor ? anchor() : machine.value })
 </script>
 
 <template>
-	<fieldset ref="machine" class="time-machine" aria-describedby="time-machine-why">
+	<fieldset
+		ref="machine"
+		class="time-machine"
+		:class="{ compact }"
+		:aria-describedby="compact ? undefined : `${id}-why`"
+	>
 		<legend class="kicker title">{{ timeMachine.title }}</legend>
 		<div class="stops">
 			<label v-for="stop in stops" :key="stop.id" class="stop">
 				<input
 					type="radio"
-					name="era"
+					:name="`${id}-era`"
 					class="dial"
 					:value="stop.id"
 					:checked="era === stop.id"
@@ -32,7 +50,7 @@ const travel = (id: EraId) => setEra(id, { anchor: machine.value })
 				<span class="year">{{ stop.label }}</span>
 			</label>
 		</div>
-		<p id="time-machine-why" class="why">{{ timeMachine.why }}</p>
+		<p v-if="!compact" :id="`${id}-why`" class="why">{{ timeMachine.why }}</p>
 	</fieldset>
 </template>
 
@@ -52,6 +70,12 @@ const travel = (id: EraId) => setEra(id, { anchor: machine.value })
 .title {
 	float: left;
 	padding: 0;
+}
+
+/* The header's: the title over the timeline */
+.compact {
+	flex-direction: column;
+	align-items: flex-start;
 }
 
 /* The stops sit on a line, joined dot to dot */

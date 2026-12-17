@@ -200,6 +200,29 @@
 	border-color: #2a1a10;
 }
 
+/* The header's time machine: a glossy button, and a panel of the same leather */
+:root[data-era='2010'] .site-header .era-button {
+	font-family: var(--font-body);
+	font-weight: 700;
+	color: var(--ink-fixed);
+	text-shadow: 0 1px 0 #fff;
+	background: linear-gradient(#fff, #f2efe9 50%, #e2ded5 50%, #ebe7df);
+	background-color: #ebe7df;
+	border: 1px solid #2a1a10;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+:root[data-era='2010'] .site-header .era-button[aria-expanded='true'] {
+	background: linear-gradient(#d9d3c7, #ebe7df);
+	box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+}
+
+:root[data-era='2010'] .site-header .era-panel {
+	background: var(--pebbled), linear-gradient(#5e412e, #4a3122);
+	background-color: #4e3424;
+	border-color: #2a1a10;
+}
+
 /* ---------- Sections: an engraved line, and a little button for the number ---------- */
 
 :root[data-era='2010'] :is(.section-head, .site-footer .inner) {
@@ -443,4 +466,211 @@
 :root[data-era='2010'] .study .tradeoff {
 	background: #fdf8d2;
 	box-shadow: var(--paper-shadow);
+}
+
+/* ---------- Layout: a sheet of paper on the linen ----------
+   The 960 grid: one sheet of paper down the middle of the linen with the site on it, the
+   leather header as a strap across the top, ribbons for headings that wrap round the edges
+   of the sheet, my work as polaroids pinned to it, and my portraits hung a little crooked,
+   the way real frames always are. */
+
+:root[data-era='2010'] {
+	--sheet: 1000px;
+	--sheet-pad: clamp(20px, 5vw, 56px);
+	--fold: 14px; /* how far a ribbon wraps round the edge, and so the least linen beside the sheet */
+}
+
+/* A phone has only a sliver of linen beside the sheet, and the ribbons wrap into it */
+@media (max-width: 600px) {
+	:root[data-era='2010'] {
+		--fold: 6px;
+	}
+}
+
+/* The strap is a little narrower than the window, so it holds everything a little closer */
+@media (max-width: 400px) {
+	:root[data-era='2010'] .site-header .inner {
+		gap: 8px;
+		padding-inline: 12px;
+	}
+}
+
+:root[data-era='2010'] .container {
+	max-width: calc(var(--sheet) + 2 * var(--sheet-pad));
+}
+
+:root[data-era='2010'] .site-header {
+	width: min(100% - 2 * var(--fold), var(--sheet) + 32px);
+	margin-inline: auto;
+	border-radius: 0 0 12px 12px;
+}
+
+:root[data-era='2010'] main {
+	--paper: #fbf8f1; /* the sheet, for anything that needs to match it */
+	width: min(100% - 2 * var(--fold), var(--sheet));
+	margin: 36px auto 0;
+	padding-bottom: 64px;
+	background: var(--paper);
+	border-radius: 3px;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.2),
+		0 22px 40px -24px rgb(0 0 0 / 0.55);
+}
+
+:root[data-era='2010'] main .container {
+	max-width: none;
+	padding-inline: var(--sheet-pad);
+}
+
+:root[data-era='2010'] .site-footer {
+	margin-top: 40px;
+}
+
+/* The ribbon: the number and title together make one band of red leather, out past both
+   edges of the sheet, with the ends folded back under it */
+:root[data-era='2010'] main .section-head {
+	align-items: stretch;
+	column-gap: 0;
+	padding-top: 0;
+	border: 0;
+	box-shadow: none;
+}
+
+:root[data-era='2010'] main :is(.section-num, .section-title) {
+	position: relative;
+	color: var(--on-red);
+	text-shadow: var(--embossed);
+	background: var(--pebbled), linear-gradient(#c8493c, #a2302a);
+	background-color: var(--red);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.2),
+		0 4px 6px -3px rgb(0 0 0 / 0.5);
+}
+
+:root[data-era='2010'] main .section-num {
+	display: flex;
+	align-items: center;
+	width: auto;
+	height: auto;
+	margin-left: calc(-1 * (var(--sheet-pad) + var(--fold)));
+	padding: 0 16px 0 calc(var(--sheet-pad) + var(--fold));
+	border-radius: 0;
+}
+
+:root[data-era='2010'] main .section-title {
+	margin: 0 calc(-1 * (var(--sheet-pad) + var(--fold))) 0 0;
+	padding: 0.12em calc(var(--sheet-pad) + var(--fold)) 0.2em 0;
+	font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+/* The folds: a dark triangle under each end, back to the edge of the sheet */
+:root[data-era='2010'] main .section-num::before,
+:root[data-era='2010'] main .section-title::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	border-top: 10px solid #5e1a14;
+}
+
+:root[data-era='2010'] main .section-num::before {
+	left: 0;
+	border-left: var(--fold) solid transparent;
+}
+
+:root[data-era='2010'] main .section-title::after {
+	right: 0;
+	border-right: var(--fold) solid transparent;
+}
+
+:root[data-era='2010'] main .section-note {
+	margin-top: 18px;
+}
+
+/* My portraits, hung by hand */
+:root[data-era='2010'] #family .frames {
+	gap: 16px;
+}
+
+:root[data-era='2010'] #family .frame:nth-child(1) .tile {
+	rotate: -1deg;
+}
+
+:root[data-era='2010'] #family .frame:nth-child(2) .tile {
+	rotate: 2.5deg;
+}
+
+:root[data-era='2010'] #family .frame:nth-child(3) .tile {
+	rotate: -2deg;
+}
+
+:root[data-era='2010'] #family .frame:nth-child(4) .tile {
+	rotate: 1.5deg;
+}
+
+:root[data-era='2010'] #family .frame:nth-child(5) .tile {
+	rotate: -2.5deg;
+}
+
+:root[data-era='2010'] #family .frame:nth-child(6) .tile {
+	rotate: 2deg;
+}
+
+/* My work: polaroids, taped to the sheet at a slant */
+:root[data-era='2010'] .slots {
+	gap: clamp(28px, 4vw, 44px);
+	padding-top: 10px;
+}
+
+:root[data-era='2010'] .slots .card {
+	overflow: visible;
+	padding: 12px 12px 0;
+	background: #fff;
+	border: 0;
+	border-radius: 2px;
+	rotate: -2deg;
+}
+
+:root[data-era='2010'] .slots li:nth-child(2) :is(.card, .slot) {
+	rotate: 1.5deg;
+}
+
+:root[data-era='2010'] .slots li:nth-child(3) :is(.card, .slot) {
+	rotate: -1deg;
+}
+
+:root[data-era='2010'] .slots .card:hover {
+	rotate: 0deg;
+}
+
+:root[data-era='2010'] .slots .shot {
+	border: 0;
+	box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+:root[data-era='2010'] .slots .body {
+	padding-inline: 6px;
+}
+
+/* A strip of tape across the top */
+:root[data-era='2010'] .slots .card::before {
+	content: '';
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	z-index: 2;
+	width: 96px;
+	height: 26px;
+	background: rgb(255 250 225 / 0.7);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+	translate: -50% 0;
+	rotate: -3deg;
+	pointer-events: none;
+}
+
+:root[data-era='2010'].reduce-motion .slots .card:hover {
+	rotate: -2deg;
+}
+
+:root[data-era='2010'].reduce-motion .slots li:nth-child(2) .card:hover {
+	rotate: 1.5deg;
 }

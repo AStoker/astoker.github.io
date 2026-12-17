@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount, useTemplateRef, type ComponentPublicInstance } from 'vue'
 import MustacheIcon from './MustacheIcon.vue'
+import HeaderTimeMachine from './HeaderTimeMachine.vue'
 import { hunt } from '../composables/stacheHunt'
 import { useCurrentSection } from '../composables/currentSection'
 import { useReplay } from '../composables/timers'
@@ -142,6 +143,9 @@ onBeforeUnmount(() => {
 					<MustacheIcon />
 				</span>
 			</nav>
+
+			<!-- Only while the time machine has my site in another year -->
+			<HeaderTimeMachine />
 
 			<!-- Always visible, so it's clear there's something to find. Jumps to my portrait wall. -->
 			<a

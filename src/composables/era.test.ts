@@ -14,7 +14,28 @@ afterEach(() => {
 	// A fresh copy may have dressed the page in its own year; put today back.
 	document.documentElement.dataset.era = era.value
 	delete (document as Partial<Document>).startViewTransition
+	Reflect.deleteProperty(document, 'fonts')
 })
+
+/** A stand-in for document.fonts, whose fonts land when the test says so. */
+function fontsOnTheWay() {
+	let land!: () => void
+	const ready = new Promise<void>((resolve) => (land = resolve))
+	Object.defineProperty(document, 'fonts', { value: { ready }, configurable: true })
+	return async () => {
+		land()
+		await ready
+		await Promise.resolve()
+	}
+}
+
+/** An element whose place on screen the test moves by hand. */
+function anchorAt(top: number) {
+	const anchor = document.createElement('div')
+	const place = { top }
+	vi.spyOn(anchor, 'getBoundingClientRect').mockImplementation(() => ({ top: place.top }) as DOMRect)
+	return { anchor, place }
+}
 
 describe('the time machine', () => {
 	it('starts in today', () => {
@@ -58,14 +79,34 @@ describe('the time machine', () => {
 	})
 
 	it('keeps the anchor where it was on screen as the page changes height', async () => {
-		const anchor = document.createElement('div')
-		let top = 500
-		vi.spyOn(anchor, 'getBoundingClientRect').mockImplementation(() => ({ top }) as DOMRect)
+		const { anchor, place } = anchorAt(500)
 		const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
 		const trip = setEra('2014', { anchor })
-		top = 620 // the new year's fonts pushed it down
+		place.top = 620 // the new year's layout pushed it down
 		await trip
 		expect(scrollBy).toHaveBeenCalledWith({ top: 120, behavior: 'instant' })
+	})
+
+	it('puts it back again once the year’s fonts have landed', async () => {
+		const land = fontsOnTheWay()
+		const { anchor, place } = anchorAt(500)
+		const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
+		await setEra('2003', { anchor })
+		expect(scrollBy).not.toHaveBeenCalled()
+		place.top = 540 // Comic Sans arrives, and the words take more room
+		await land()
+		expect(scrollBy).toHaveBeenCalledWith({ top: 40, behavior: 'instant' })
+	})
+
+	it('leaves the page alone if the visitor has scrolled on before the fonts land', async () => {
+		const land = fontsOnTheWay()
+		const { anchor, place } = anchorAt(500)
+		const scrollBy = vi.spyOn(window, 'scrollBy').mockImplementation(() => {})
+		await setEra('2003', { anchor })
+		vi.spyOn(window, 'scrollY', 'get').mockReturnValue(300)
+		place.top = 200
+		await land()
+		expect(scrollBy).not.toHaveBeenCalled()
 	})
 
 	it('cross-fades where the browser can', async () => {

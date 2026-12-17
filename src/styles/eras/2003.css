@@ -184,10 +184,16 @@
 	box-shadow: 0 4px 0 #1b1464;
 }
 
+/* Yellow, outlined all the way round in navy, so it reads on every part of the blue */
 :root[data-era='2003'] .site-header .brand-name {
 	font-size: 1.35rem;
 	color: var(--yellow);
-	text-shadow: 2px 2px 0 #1b1464;
+	text-shadow:
+		-1px -1px 0 #1b1464,
+		1px -1px 0 #1b1464,
+		-1px 1px 0 #1b1464,
+		1px 1px 0 #1b1464,
+		3px 3px 0 #1b1464;
 }
 
 :root[data-era='2003'] .site-header .nav a {
@@ -212,6 +218,24 @@
 
 :root[data-era='2003'] .site-header .hunt-icon {
 	color: #1b1464;
+}
+
+/* The header's time machine: a sky-blue button, and a panel that drops down like the menu */
+:root[data-era='2003'] .site-header .era-button {
+	font-weight: 700;
+	color: #1b1464;
+	background: #ccf2ff;
+	border: 3px solid #1b1464;
+}
+
+:root[data-era='2003'] .site-header .era-button:hover,
+:root[data-era='2003'] .site-header .era-button[aria-expanded='true'] {
+	background: #fff;
+}
+
+:root[data-era='2003'] .site-header .era-panel {
+	border: 3px solid #1b1464;
+	box-shadow: 5px 5px 0 var(--yellow);
 }
 
 /* ---------- Sections: a rainbow line, and the title on a sticker ---------- */
@@ -505,4 +529,148 @@
 
 :root[data-era='2003'].reduce-motion :is(.btn, .btn:hover, .btn:active, .slots .card:hover, #family .tile:hover) {
 	transform: none;
+}
+
+/* ---------- Layout: a page in a box, with the links down the side ----------
+   The portal look: the whole site in one box down the middle of the tiled background, my
+   links stacked down the left as big buttons, and the footer across the bottom. On anything
+   narrower than a laptop there's no room for a sidebar, so the bar stays across the top. */
+
+@media (min-width: 960px) {
+	:root[data-era='2003'] {
+		--sidebar: 210px;
+		scroll-padding-top: 16px;
+	}
+
+	:root[data-era='2003'] #app {
+		display: grid;
+		grid-template-columns: var(--sidebar) minmax(0, 1fr);
+		align-items: start;
+		width: min(100% - 48px, 1080px);
+		margin: 28px auto;
+		overflow: clip;
+		background:
+			linear-gradient(90deg, transparent calc(var(--sidebar) - 4px), var(--yellow) 0 var(--sidebar), transparent 0),
+			linear-gradient(#4f8ef7, #2a5bbf 30%, #1f47a0) 0 0 / var(--sidebar) 100% no-repeat,
+			var(--paper);
+		border: 3px solid #1b1464;
+		border-radius: var(--radius-large);
+		box-shadow: 10px 10px 0 var(--red);
+	}
+
+	:root[data-era='2003'] .era-banner {
+		grid-column: 1 / -1;
+	}
+
+	:root[data-era='2003'] main {
+		grid-column: 2;
+	}
+
+	:root[data-era='2003'] .site-footer {
+		grid-column: 1 / -1;
+		margin-top: 0;
+		padding-bottom: 8px;
+		background: var(--paper);
+		border-top: 3px solid #1b1464;
+	}
+
+	:root[data-era='2003'] .site-footer .inner {
+		border-top: 0;
+	}
+
+	:root[data-era='2003'] .container {
+		max-width: none;
+		padding-inline: 32px;
+	}
+
+	/* The header, turned on its side */
+	:root[data-era='2003'] .site-header {
+		grid-column: 1;
+		top: 0;
+		padding-right: 4px; /* clear of the yellow trim */
+		background: none;
+		border: 0;
+		box-shadow: none;
+	}
+
+	:root[data-era='2003'] .site-header .inner {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 18px;
+		height: auto;
+		padding: 24px 16px 28px;
+	}
+
+	:root[data-era='2003'] .site-header .brand {
+		flex-direction: column;
+		gap: 6px;
+		margin: 0;
+		text-align: center;
+	}
+
+	:root[data-era='2003'] .site-header .brand-mark {
+		width: 64px;
+	}
+
+	:root[data-era='2003'] .site-header .nav ul {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	:root[data-era='2003'] .site-header .nav a {
+		padding: 7px 12px;
+		color: #1b1464;
+		text-shadow: none;
+		background: linear-gradient(#fff6c2, #ffd23f);
+		background-color: #ffe066;
+		border: 3px solid #1b1464;
+		border-radius: 12px;
+		box-shadow: 0 4px 0 #1b1464;
+		transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	:root[data-era='2003'] .site-header .nav a::before {
+		content: '» ';
+		content: '» ' / '';
+	}
+
+	:root[data-era='2003'] .site-header .nav a:hover {
+		color: #1b1464;
+		transform: translateX(4px) rotate(-2deg);
+	}
+
+	/* Where you are: a white button with a pink shadow */
+	:root[data-era='2003'] .site-header .nav a[aria-current] {
+		background: #fff;
+		box-shadow: 0 4px 0 var(--red);
+	}
+
+	:root[data-era='2003'] .site-header .indicator {
+		display: none;
+	}
+
+	:root[data-era='2003'] .site-header :is(.hunt, .era-button) {
+		align-self: center;
+	}
+
+	/* The time machine opens out over the page, beside the sidebar */
+	:root[data-era='2003'] .site-header .era-panel {
+		left: 0;
+		right: auto;
+	}
+
+	/* My name and wall share a narrower page */
+	:root[data-era='2003'] .hero {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+		min-height: 0;
+		padding-top: 36px;
+	}
+
+	:root[data-era='2003'] #top .name {
+		font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+	}
+
+	:root[data-era='2003'].reduce-motion .site-header .nav a:hover {
+		transform: none;
+	}
 }

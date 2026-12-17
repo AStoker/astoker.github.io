@@ -46,12 +46,20 @@ export async function setEra(id: EraId, { anchor }: { anchor?: Element | null } 
 		// Storage blocked: the trip lasts until the next page.
 	}
 
+	// Scroll the anchor back to where it was on screen
+	const before = anchor?.getBoundingClientRect().top
+	let settled: number | undefined // where that left the page
+	const keepAnchor = () => {
+		if (!anchor || before === undefined) return
+		const moved = anchor.getBoundingClientRect().top - before
+		if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: 'instant' })
+		settled = window.scrollY
+	}
+
 	const travel = async () => {
-		const before = anchor?.getBoundingClientRect().top
 		current.value = id
 		await nextTick()
-		const moved = anchor && before !== undefined ? anchor.getBoundingClientRect().top - before : 0
-		if (moved) window.scrollBy({ top: moved, behavior: 'instant' })
+		keepAnchor()
 	}
 
 	if (document.startViewTransition && !reducedMotion.value) {
@@ -59,6 +67,10 @@ export async function setEra(id: EraId, { anchor }: { anchor?: Element | null } 
 	} else {
 		await travel()
 	}
+
+	// The first visit to a year downloads its fonts, which move things again when they land.
+	// Unless the visitor has scrolled on by then.
+	document.fonts?.ready.then(() => window.scrollY === settled && keepAnchor())
 }
 
 // Synchronous, so the new year is on the page the moment it's set (and inside the cross-fade).
