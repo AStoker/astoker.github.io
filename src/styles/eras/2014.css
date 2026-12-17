@@ -512,6 +512,11 @@
 		padding-block: clamp(56px, 8vw, 104px);
 	}
 
+	/* A case study ends the same way, with room under its last buttons before the dark footer */
+	.study .end {
+		padding-bottom: clamp(56px, 8vw, 104px);
+	}
+
 	/* There's no line over a heading here, so the Handlebar hides behind the Work band itself:
 	   the heading starts right at the band's top edge, and its eyebrows peek over that */
 	#work {

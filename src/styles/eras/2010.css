@@ -43,11 +43,15 @@
 
 	body {
 		text-shadow: var(--letterpress);
+		/* The linen's weave: fine lines across and down, and a faint diagonal, each drawn once on a
+		   tiny tile and repeated. Not repeating-linear-gradient: Safari draws one of those stripe
+		   by stripe across the whole page, every time anything moves on it, and 2010 crawled. */
 		background-color: var(--paper);
 		background-image:
-			repeating-linear-gradient(0deg, rgb(255 255 255 / 0.2) 0 1px, transparent 1px 3px),
-			repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 3px),
-			repeating-linear-gradient(45deg, rgb(0 0 0 / 0.015) 0 2px, transparent 2px 5px);
+			linear-gradient(0deg, rgb(255 255 255 / 0.2) 0 1px, transparent 1px),
+			linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px),
+			linear-gradient(45deg, rgb(0 0 0 / 0.015) 0 20%, transparent 20% 50%, rgb(0 0 0 / 0.015) 50% 70%, transparent 70%);
+		background-size: 3px 3px, 3px 3px, 7px 7px;
 
 		/* The paper grain, a little stronger, and the same in dark mode (there was no dark mode yet) */
 		&::after {
