@@ -132,6 +132,16 @@ const RUN_MS = 520
 const STAGGER_MS = 80
 const scatterTimers = useTimers()
 
+// Pressed here, the button vanishes under you, so focus lands on the caption afterwards.
+// Pressed in the toast, you might be far down the page: focus is left alone, so the next
+// Tab doesn't haul you back up to the wall.
+let pressedHere = false
+
+function hideFromWall() {
+	pressedHere = true
+	hunt.requestHide()
+}
+
 function scatter() {
 	if (scattering.value) return
 	selection.clear()
@@ -150,8 +160,10 @@ async function finish() {
 	phase.value = 'idle'
 	selection.clear()
 	meMood.value = 'idle'
+	const refocus = pressedHere
+	pressedHere = false
 	await nextTick()
-	caption.value?.focus({ preventScroll: true }) // the button is gone, so land somewhere sensible
+	if (refocus) caption.value?.focus({ preventScroll: true }) // the button is gone, so land somewhere sensible
 }
 
 // Either "Hide them again" button asks through the hunt, so both get the same send-off.
@@ -256,7 +268,7 @@ const sentence = (text: string) => (/[.!?]$/.test(text) ? text : `${text}.`)
 			<button
 				type="button"
 				class="btn btn-ghost again"
-				@click="hunt.requestHide()"
+				@click="hideFromWall"
 				@pointerenter="tease(true)"
 				@pointerleave="tease(false)"
 				@focus="tease(true)"

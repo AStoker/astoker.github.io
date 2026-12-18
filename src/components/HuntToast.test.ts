@@ -103,29 +103,15 @@ describe('once everyone is found', () => {
 })
 
 describe('Hide them again from further down the page', () => {
-	it('scrolls back up to the wall first, and sends everyone off once it lands', async () => {
+	it("sends everyone off without scrolling you back up to the wall", async () => {
 		const wrapper = mountToast()
 		await findTheLastOne()
 		vi.spyOn(window, 'scrollY', 'get').mockReturnValue(2000)
 		const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
 		const before = hunt.hideRequests
 		await press(wrapper.find('.link'))
-		expect(scrollTo).toHaveBeenCalledWith({ top: 0 })
-		expect(hunt.hideRequests).toBe(before)
-		window.dispatchEvent(new Event('scrollend'))
 		expect(hunt.hideRequests).toBe(before + 1)
-		await wait(1200) // the fallback for browsers without scrollend doesn't ask twice
-		expect(hunt.hideRequests).toBe(before + 1)
-	})
-
-	it('still sends them off in browsers without scrollend', async () => {
-		const wrapper = mountToast()
-		await findTheLastOne()
-		vi.spyOn(window, 'scrollY', 'get').mockReturnValue(2000)
-		vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
-		const before = hunt.hideRequests
-		await press(wrapper.find('.link'))
-		await wait(1200)
-		expect(hunt.hideRequests).toBe(before + 1)
+		expect(scrollTo).not.toHaveBeenCalled()
+		expect(celebrating(wrapper)).toBe(false)
 	})
 })

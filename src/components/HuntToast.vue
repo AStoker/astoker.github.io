@@ -44,20 +44,10 @@ watchEffect(() => {
 	if (settled.value && wallCaptionInView.value) celebrating.value = false
 })
 
-// Back up to the portrait wall, where they all run off before the hunt resets.
-// The send-off waits until the scroll lands, so it isn't over before you get there.
+// The portrait wall sends them all off and resets the hunt. You stay right where you are.
 function hideAgain() {
 	celebrating.value = false
-	if (window.scrollY < 10) return hunt.requestHide()
-	let sent = false
-	const send = () => {
-		if (sent) return
-		sent = true
-		hunt.requestHide()
-	}
-	window.addEventListener('scrollend', send, { once: true })
-	setTimeout(send, 1200) // for browsers without scrollend
-	window.scrollTo({ top: 0 })
+	hunt.requestHide()
 }
 </script>
 

@@ -191,6 +191,14 @@ describe('once everyone is found', () => {
 		expect(wrapper.find('.frames').classes()).toContain('scattering')
 	})
 
+	it("after the toast's button, focus stays put rather than jumping up to the wall", async () => {
+		const wrapper = mountWall()
+		hunt.requestHide()
+		await wait(650 + 520 + 80 * 4 + 60)
+		expect(hunt.count).toBe(0)
+		expect(document.activeElement).not.toBe(wrapper.find('.caption').element)
+	})
+
 	it('with motion reduced, nobody runs: they just go once the fright is over', async () => {
 		setReducedMotion(true)
 		const wrapper = mountWall()
